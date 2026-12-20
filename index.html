@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>China – Lernbank Geographie</title>
+<meta name="claude:search" content="Lern-App zum Thema China für Geographie Klasse 8: Gelber Fluss Huang He, Bevölkerungsentwicklung, Bevölkerungsdiagramme und Bevölkerungsverteilung. Mit Lernzettel, Karteikarten zum Umdrehen und Eintippen, Quiz, Lückentexten, Sortier- und Zuordnungsübungen und einem Probetest mit KI-Korrektur. Helle Karten-Oberfläche mit roten Akzenten, auch als Lernkartei oder Quizlet-ähnliches Übungstool nutzbar.">
 <style>
 :root{
   --bg:#faf7f2; --card:#ffffff; --ink:#1f2328; --mut:#6b7280; --line:#e6e0d6;
@@ -603,6 +604,42 @@ function checkAnswer(input,k){
   return {ok:hit===groups.length,part:hit,total:groups.length};
 }
 
+/* ---------- KI-Korrektur (nur wenn die Seite in Claude geöffnet ist) ---------- */
+let AI=null;
+try{ if(window.claude&&typeof window.claude.use==="function"){ window.claude.use("sample").then(s=>{AI=s||null;if(current==="test"||current==="setup")rerenderAiHints()}).catch(()=>{}) } }catch(e){}
+if(settings.ai===undefined)settings.ai=true;
+function aiOn(){return !!AI&&settings.ai}
+function rerenderAiHints(){document.querySelectorAll("[data-aihint]").forEach(e=>e.innerHTML=aiHintText())}
+function aiHintText(){return AI?(settings.ai?"🤖 An: Claude korrigiert deine eingetippten Antworten – mit Teilpunkten und Rückmeldung.":"Aus: Antworten werden nur über Stichworte geprüft."):"Nur verfügbar, wenn du die Lernbank in Claude geöffnet hast. Hier wird über Stichworte geprüft."}
+function aiToggleRow(){return `<div class="trow" style="border-top:none"><span><b>🤖 KI-Korrektur</b><br><span class="small" data-aihint>${aiHintText()}</span></span><button class="sw2 ${settings.ai?"on":""}" id="aisw" aria-label="KI-Korrektur"></button></div>`}
+function bindAiToggle(redraw){const b=$("#aisw");if(b)b.onclick=()=>{settings.ai=!settings.ai;store.set("settings",settings);redraw()}}
+const AI_RULES=`Du bist eine faire, freundliche Geographie-Lehrkraft (Gymnasium Sachsen, Klasse 8) und korrigierst Antworten aus einem Übungstest zum Thema China.
+Regeln:
+- Bewerte nur den Inhalt. Rechtschreibung, Grammatik und Stichwortform sind egal.
+- Eigene Formulierungen und Synonyme zählen, wenn sie inhaltlich dasselbe meinen wie die Musterantwort.
+- Die Musterantwort zeigt, was erwartet wird; sie muss nicht wörtlich getroffen werden. Zusätzliche richtige Details sind kein Fehler.
+- Verlangt die Frage eine Anzahl ("Nenne drei …"), gibt es die volle Punktzahl nur, wenn so viele richtige Punkte genannt sind.
+- Inhaltlich falsche Aussagen kosten Punkte.
+- punkte: 1 = vollständig richtig, 0.5 = teilweise richtig (wichtige Teile fehlen oder ein Teil ist falsch), 0 = falsch, leer oder am Thema vorbei.
+- rueckmeldung: 1–2 kurze Sätze in Du-Form, ermutigend, auf Deutsch.
+- fehlt: kurz, was gefehlt hat oder falsch war (leer, wenn alles stimmt).`;
+async function aiGradeMany(items){ // items: [{q,a,given}]
+  const list=items.map((it,i)=>`Aufgabe ${i+1}:\nFrage: ${it.q}\nMusterantwort: ${it.a}\nSchülerantwort: ${it.given||"(leer)"}`).join("\n\n");
+  const prompt=`${AI_RULES}\n\n${list}\n\nAntworte NUR mit JSON in genau dieser Form:\n{"ergebnisse":[{"nr":1,"punkte":1,"rueckmeldung":"…","fehlt":"…"}]}\nEin Eintrag pro Aufgabe, in derselben Reihenfolge.`;
+  const v=await AI.json(prompt,{modelTier:"default"});
+  const arr=(v&&v.ergebnisse)||[];
+  return items.map((it,i)=>{const e=arr.find(x=>+x.nr===i+1)||arr[i]||{};let p=+e.punkte;p=p>=0.75?1:p>=0.25?0.5:0;
+    return {score:p,ok:p===1,ai:{fb:String(e.rueckmeldung||""),miss:String(e.fehlt||"")}}});
+}
+async function gradeTyped(x,given){ // -> {ok,score,given,ai?,note?}
+  if(!given.trim())return {ok:false,score:0,given};
+  if(aiOn()){try{const [r]=await aiGradeMany([{q:x.q,a:x.a,given}]);return {...r,given}}catch(e){
+      const c=checkAnswer(given,x.k);return {ok:c.ok,score:c.ok?1:0,given,note:"KI gerade nicht erreichbar – über Stichworte geprüft."}}}
+  const c=checkAnswer(given,x.k);return {ok:c.ok,score:c.ok?1:0,given,part:c.part,total:c.total};
+}
+function aiBox(r){return r.ai?`<br>🤖 ${esc(r.ai.fb)}${r.ai.miss?`<br><span class="small"><b>Fehlt/falsch:</b> ${esc(r.ai.miss)}</span>`:""}`:(r.note?`<br><span class="small">${esc(r.note)}</span>`:"")}
+const loadingHTML=t=>`<div class="fb mid" id="aiload">🤖 ${t}<span id="dots">…</span></div>`;
+
 /* ---------- Header chips ---------- */
 function renderChips(){
   const c=$("#chips");c.innerHTML="";
@@ -671,11 +708,13 @@ function setup(mode){
   <div class="setrow"><label>Auswahl</label>${seg("pool",[["all","Alle"],["new","Noch nie geübt"],["wrong","Zuletzt falsch"],["h","Nur Hefter"]],settings.pool)}</div>
   ${mode==="flip"?`<div class="setrow"><label>Richtung</label>${seg("dir",[["qa","Frage → Antwort"],["aq","Antwort → Frage"],["rnd","Zufällig"]],settings.dir)}</div>`:""}
   ${mode==="flip"||mode==="type"?`<div class="setrow"><label>Falsche Karten</label>${seg("retry",[[true,"Später nochmal zeigen"],[false,"Nicht wiederholen"]],settings.retry)}</div>`:""}
+  ${mode==="type"?aiToggleRow():""}
   ${mode==="type"?`<p class="small">Tipp: Es reicht, die wichtigsten Stichworte zu schreiben. Kleine Tippfehler werden erkannt. Wenn die Prüfung dich falsch bewertet, kannst du es mit „Ich hatte recht“ korrigieren.</p>`:""}
   <div class="row" style="margin-top:14px"><button class="btn big" id="go">Los geht's</button></div></div>`;
   app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     let v=b.dataset.v;if(v==="true")v=true;else if(v==="false")v=false;else if(!isNaN(v))v=+v;
     settings[s.dataset.s]=v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+  bindAiToggle(()=>setup(mode));
   $("#go").onclick=()=>{
     let src=mode==="mc"?MC:mode==="tf"?TF:CARDS;
     let pool=inTopics(src);
@@ -758,9 +797,10 @@ function typeCard(it,head,done){
   $("#hint").onclick=()=>{hintLvl++;const k=firstKw();const shown=k.slice(0,Math.min(k.length,hintLvl*2));
     $("#hintbox").innerHTML=`Stichwort beginnt mit: <span class="kbd">${esc(shown)}…</span>`+(Array.isArray(it.k[0])?` · Es werden ${it.k.length} Stichworte erwartet.`:"")};
   const show=(r)=>{
-    const cls=r.ok?"ok":r.part?"mid":"bad";
-    const msg=r.ok?"✓ Richtig!":r.part?`Teilweise (${r.part}/${r.total} Stichworte)`:"✗ Leider nicht";
-    $("#res").innerHTML=`<div class="fb ${cls}"><b>${msg}</b><br>Musterantwort: ${esc(it.a)}</div>
+    const half=r.score===0.5||(!r.ai&&r.part&&!r.ok);
+    const cls=r.ok?"ok":half?"mid":"bad";
+    const msg=r.ok?"✓ Richtig!":r.ai&&r.score===0.5?"🟡 Teilweise richtig":r.part?`Teilweise (${r.part}/${r.total} Stichworte)`:"✗ Leider nicht";
+    $("#res").innerHTML=`<div class="fb ${cls}"><b>${msg}</b>${aiBox(r)}<br>Musterantwort: ${esc(it.a)}</div>
      <div class="row">${r.ok?`<button class="btn sec" id="ovr">Doch falsch</button>`:`<button class="btn sec" id="ovr">Ich hatte recht ✓</button>`}<button class="btn big" id="nx">Weiter →</button></div>`;
     $("#chk").disabled=true;$("#skip").disabled=true;
     let final=r.ok;
@@ -768,7 +808,10 @@ function typeCard(it,head,done){
     $("#nx").onclick=()=>done(final);
     $("#nx").focus();
   };
-  $("#chk").onclick=()=>{if(!inp.value.trim()){toast("Erst etwas eintippen");return}show(checkAnswer(inp.value,it.k))};
+  $("#chk").onclick=async()=>{if(!inp.value.trim()){toast("Erst etwas eintippen");return}
+    $("#chk").disabled=true;$("#skip").disabled=true;inp.readOnly=true;
+    if(aiOn())$("#res").innerHTML=loadingHTML("Claude korrigiert");
+    show(await gradeTyped(it,inp.value))};
   $("#skip").onclick=()=>show({ok:false,part:0,total:1});
   inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!$("#chk").disabled)$("#chk").click();else $("#nx")&&$("#nx").click()}};
 }
@@ -952,9 +995,11 @@ function testSetup(){
   app.innerHTML=`<h1>📝 Probetest</h1><div class="card"><p>Gemischte Aufgaben (Multiple Choice, Richtig/Falsch, Eintippen, Sortieren) aus den gewählten Themen. </p>
   <div class="setrow"><label>Anzahl Aufgaben</label>${seg("tn",[[10,"10"],[15,"15"],[25,"25"]],settings.tn||15)}</div>
   <div class="trow" style="border-top:none"><span><b>Lösung nach jeder Aufgabe zeigen</b><br><span class="small" id="fbtxt">${settings.testFb?"An: Nach jeder Abgabe siehst du sofort, ob es richtig war, und die Musterantwort.":"Aus: Wie in einer echten Kontrolle – die Lösungen siehst du erst am Ende."}</span></span><button class="sw2 ${settings.testFb?"on":""}" id="fbsw" aria-label="Lösung nach jeder Aufgabe zeigen"></button></div>
+  ${aiToggleRow()}
   <div class="row"><button class="btn big" id="go">Test starten</button></div></div>`;
   app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings.tn=+b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
   $("#fbsw").onclick=()=>{settings.testFb=!settings.testFb;store.set("settings",settings);testSetup()};
+  bindAiToggle(testSetup);
   $("#go").onclick=()=>{
     const pool=[...inTopics(MC).map(x=>({k:"mc",x})),...inTopics(TF).map(x=>({k:"tf",x})),...inTopics(CARDS).filter(c=>c.k).map(x=>({k:"type",x})),
       ...inTopics(SORTS).flatMap(s=>s.items.filter(it=>extra[s.t]||!it[2]).map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
@@ -968,39 +1013,62 @@ function testRun(list){
     if(i>=list.length)return testEnd(res);
     const {k,x}=list[i];
     const head=`<div class="meta"><span>${tag(x.t)}</span><span>Aufgabe ${i+1}/${list.length}</span></div><div class="progress"><div style="width:${i/list.length*100}%"></div></div>`;
-    const rec=(ok,given)=>{
-      if(!settings.testFb){res.push({k,x,ok,given});i++;nextQ();return}
+    const finish=(r)=>{
+      if(!settings.testFb){res.push({k,x,...r});i++;nextQ();return}
       app.querySelectorAll("button.opt,[data-v],[data-c],#ok").forEach(b=>b.disabled=true);
-      if(k==="mc")app.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===x.o[0])b.classList.add("right");else if(b.dataset.o===given)b.classList.add("wrong")});
+      const old=$("#aiload");if(old)old.remove();
+      if(k==="mc")app.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===x.o[0])b.classList.add("right");else if(b.dataset.o===r.given)b.classList.add("wrong")});
       const corr=k==="mc"?x.o[0]:k==="tf"?(x.v?"Richtig":"Falsch"):k==="type"?x.a:x.cats[x.c];
-      const expl=k==="mc"||k==="tf"?(x.e||""):"";
-      let final=ok;
+      const expl=(k==="mc"||k==="tf")&&x.e?`<br>${esc(x.e)}`:"";
+      let score=r.score;
+      const head2=score===1?"✓ Richtig!":score===0.5?"🟡 Teilweise richtig (½ Punkt)":"✗ Leider falsch";
       const box=document.createElement("div");
-      box.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Richtig!":"✗ Leider falsch"}</b>${!ok&&given?`<br>Deine Antwort: ${esc(given)}`:""}<br><b>Lösung:</b> ${esc(corr)}${expl&&k!=="tf"?`<br>${esc(expl)}`:k==="tf"?`<br>${esc(expl)}`:""}</div>
-        <div class="row">${k==="type"?`<button class="btn sec" id="ovr">${ok?"Doch falsch":"Ich hatte recht ✓"}</button>`:""}<button class="btn big" id="nx">${i+1<list.length?"Nächste Aufgabe →":"Zur Auswertung →"}</button></div>`;
+      box.innerHTML=`<div class="fb ${score===1?"ok":score===0.5?"mid":"bad"}"><b>${head2}</b>${score<1&&r.given&&k!=="type"?`<br>Deine Antwort: ${esc(r.given)}`:""}${k==="type"?aiBox(r):""}<br><b>${k==="type"?"Musterantwort":"Lösung"}:</b> ${esc(corr)}${expl}</div>
+        <div class="row">${k==="type"?`<span class="small">Bewertung ändern:</span>${[[1,"✓ 1"],[0.5,"🟡 ½"],[0,"✗ 0"]].map(([v,l])=>`<button class="btn sec" data-sc="${v}" style="${v===score?"outline:2px solid var(--acc2)":""}">${l}</button>`).join("")}`:""}<button class="btn big" id="nx">${i+1<list.length?"Nächste Aufgabe →":"Zur Auswertung →"}</button></div>`;
       app.appendChild(box);box.scrollIntoView({behavior:"smooth",block:"nearest"});
-      const o=box.querySelector("#ovr");if(o)o.onclick=()=>{final=!final;o.textContent=final?"✓ als richtig gewertet":"✗ als falsch gewertet";o.disabled=true};
-      box.querySelector("#nx").onclick=()=>{res.push({k,x,ok:final,given});i++;nextQ()};
+      box.querySelectorAll("[data-sc]").forEach(bt=>bt.onclick=()=>{score=+bt.dataset.sc;box.querySelectorAll("[data-sc]").forEach(z=>z.style.outline=+z.dataset.sc===score?"2px solid var(--acc2)":"")});
+      box.querySelector("#nx").onclick=()=>{res.push({k,x,...r,score,ok:score===1,manual:score!==r.score});i++;nextQ()};
     };
+    const simple=(ok,given)=>finish({ok,score:ok?1:0,given});
     if(k==="mc"){const opts=shuffle(x.o);app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b></div>${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}`;
-      app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>rec(b.dataset.o===x.o[0],b.dataset.o))}
+      app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>simple(b.dataset.o===x.o[0],b.dataset.o))}
     if(k==="tf"){app.innerHTML=head+`<p style="font-weight:700;font-size:18px;margin:10px 0 0">Ist diese Aussage richtig oder falsch?</p><div class="card sortcard">„${esc(x.s)}“</div><div class="row"><button class="btn ok big" data-v="1">Richtig</button><button class="btn bad big" data-v="0">Falsch</button></div>`;
-      app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>rec((b.dataset.v==="1")===x.v,b.dataset.v==="1"?"Richtig":"Falsch"))}
-    if(k==="type"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b><p class="small" style="margin:8px 0 0">Antworte in Stichworten – die wichtigsten Fachbegriffe reichen.</p></div><input type="text" id="inp" placeholder="Antwort …" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:10px"><button class="btn big" id="ok">Abgeben →</button></div>`;
-      const inp=$("#inp");setTimeout(()=>inp.focus(),50);let sent=false;const go=()=>{if(sent)return;sent=true;inp.readOnly=true;rec(checkAnswer(inp.value,x.k).ok,inp.value)};$("#ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!sent)go();else{const n=$("#nx");if(n)n.click()}}}}
+      app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>simple((b.dataset.v==="1")===x.v,b.dataset.v==="1"?"Richtig":"Falsch"))}
+    if(k==="type"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b><p class="small" style="margin:8px 0 0">Antworte in Stichworten oder ganzen Sätzen.${aiOn()?" 🤖 Claude korrigiert.":""}</p></div><textarea id="inp" placeholder="Antwort …" autocapitalize="off" spellcheck="false" style="min-height:80px"></textarea><div class="row" style="margin-top:10px"><button class="btn big" id="ok">Abgeben →</button></div>`;
+      const inp=$("#inp");setTimeout(()=>inp.focus(),50);let sent=false;
+      const go=async()=>{if(sent)return;sent=true;inp.readOnly=true;$("#ok").disabled=true;const given=inp.value;
+        if(!settings.testFb){ if(aiOn()&&given.trim()){finish({given,pending:true,score:0,ok:false});return}
+          finish(await gradeTyped(x,given));return}
+        if(aiOn()&&given.trim())app.insertAdjacentHTML("beforeend",loadingHTML("Claude korrigiert"));
+        finish(await gradeTyped(x,given))};
+      $("#ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!sent)go();else{const n=$("#nx");if(n)n.click()}}}}
     if(k==="sort"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.title)}</b></div><div class="card sortcard" style="font-weight:600">„${esc(x.q)}“</div><div class="row">${x.cats.map((n,j)=>`<button class="btn sec big" data-c="${j}">${esc(n)}</button>`).join("")}</div>`;
-      app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>rec(+b.dataset.c===x.c,x.cats[+b.dataset.c]))}
+      app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>simple(+b.dataset.c===x.c,x.cats[+b.dataset.c]))}
   };nextQ();
 }
-function testEnd(res){
+async function testEnd(res){
   window.scrollTo(0,0);
-  const ok=res.filter(r=>r.ok).length,pct=Math.round(ok/res.length*100);
+  const pend=res.filter(r=>r.pending);
+  if(pend.length){
+    app.innerHTML=`<h1>📝 Auswertung</h1>${loadingHTML(`Claude korrigiert deine ${pend.length} eingetippten Antworten`)}`;
+    try{const g=await aiGradeMany(pend.map(r=>({q:r.x.q,a:r.x.a,given:r.given})));pend.forEach((r,j)=>Object.assign(r,g[j],{pending:false}))}
+    catch(e){pend.forEach(r=>{const c=checkAnswer(r.given,r.x.k);Object.assign(r,{ok:c.ok,score:c.ok?1:0,pending:false,note:"KI gerade nicht erreichbar – über Stichworte geprüft."})})}
+  }
+  drawEnd(res);
+}
+function drawEnd(res){
+  const pts=res.reduce((s,r)=>s+r.score,0),pct=Math.round(pts/res.length*100);
   const note=pct>=92?1:pct>=81?2:pct>=67?3:pct>=50?4:pct>=30?5:6;
-  res.forEach(r=>{if(r.x.id&&r.k!=="sort")mark(r.x.id,r.ok)});
+  res.forEach(r=>{if(r.x.id&&r.k!=="sort")mark(r.x.id,r.score===1)});
   const corr=r=>r.k==="mc"?r.x.o[0]:r.k==="tf"?(r.x.v?"Richtig":"Falsch")+" – "+r.x.e:r.k==="type"?r.x.a:r.x.cats[r.x.c];
-  app.innerHTML=`<h1>📝 Auswertung</h1><div class="card center"><div style="font-size:46px;font-weight:800">${ok}/${res.length}</div><div>${pct} % · ungefähre Note: <b>${note}</b></div><p class="small">Notenschlüssel nur geschätzt – dein Lehrer kann anders bewerten.</p></div>
-  ${res.filter(r=>!r.ok).map(r=>`<div class="card"><b>${r.k==="sort"?esc(r.x.title)+"<br>„"+esc(r.x.q)+"“":esc(r.x.q||r.x.s)}</b><br><span style="color:var(--bad)">Deine Antwort: ${esc(r.given||"–")}</span><br><span style="color:var(--ok)">Richtig: ${esc(corr(r))}</span></div>`).join("")}
+  const fmt=n=>String(n).replace(".",",");
+  app.innerHTML=`<h1>📝 Auswertung</h1><div class="card center"><div style="font-size:46px;font-weight:800">${fmt(pts)}/${res.length}</div><div>Punkte · ${pct} % · ungefähre Note: <b>${note}</b></div><p class="small">Notenschlüssel nur geschätzt – dein Lehrer kann anders bewerten.${res.some(r=>r.ai)?" Eingetippte Antworten hat Claude korrigiert – du kannst die Bewertung unten ändern.":""}</p></div>
+  ${res.map((r,idx)=>r.score===1?"":`<div class="card"><b>${r.k==="sort"?esc(r.x.title)+"<br>„"+esc(r.x.q)+"“":esc(r.x.q||r.x.s)}</b>
+    <div style="margin-top:4px">${r.score===0.5?"🟡 ½ Punkt":"✗ 0 Punkte"}</div>
+    <span style="color:var(--bad)">Deine Antwort: ${esc(r.given||"–")}</span>${r.k==="type"?aiBox(r):""}<br><span style="color:var(--ok)">${r.k==="type"?"Musterantwort":"Richtig"}: ${esc(corr(r))}</span>
+    ${r.k==="type"?`<div class="row" style="margin-top:8px"><span class="small">Bewertung ändern:</span>${[[1,"✓ 1"],[0.5,"🟡 ½"],[0,"✗ 0"]].map(([v,l])=>`<button class="btn sec" data-ix="${idx}" data-sc="${v}" style="${v===r.score?"outline:2px solid var(--acc2)":""}">${l}</button>`).join("")}</div>`:""}</div>`).join("")}
   <div class="row"><button class="btn big" onclick="testSetup()">Neuer Test</button><button class="btn sec big" onclick="home()">Start</button></div>`;
+  app.querySelectorAll("[data-ix]").forEach(b=>b.onclick=()=>{const r=res[+b.dataset.ix];r.score=+b.dataset.sc;r.ok=r.score===1;const y=window.scrollY;drawEnd(res);window.scrollTo(0,y)});
 }
 
 /* ---------- Statistik ---------- */
