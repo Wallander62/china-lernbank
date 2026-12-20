@@ -949,10 +949,12 @@ function diagQuiz(){
 /* ---------- Probetest ---------- */
 function testSetup(){
   current="test";window.scrollTo(0,0);
-  app.innerHTML=`<h1>📝 Probetest</h1><div class="card"><p>Gemischte Aufgaben (Multiple Choice, Richtig/Falsch, Eintippen, Sortieren) aus den gewählten Themen. Erst am Ende siehst du die Auswertung – wie in einer echten Kontrolle.</p>
+  app.innerHTML=`<h1>📝 Probetest</h1><div class="card"><p>Gemischte Aufgaben (Multiple Choice, Richtig/Falsch, Eintippen, Sortieren) aus den gewählten Themen. </p>
   <div class="setrow"><label>Anzahl Aufgaben</label>${seg("tn",[[10,"10"],[15,"15"],[25,"25"]],settings.tn||15)}</div>
+  <div class="trow" style="border-top:none"><span><b>Lösung nach jeder Aufgabe zeigen</b><br><span class="small" id="fbtxt">${settings.testFb?"An: Nach jeder Abgabe siehst du sofort, ob es richtig war, und die Musterantwort.":"Aus: Wie in einer echten Kontrolle – die Lösungen siehst du erst am Ende."}</span></span><button class="sw2 ${settings.testFb?"on":""}" id="fbsw" aria-label="Lösung nach jeder Aufgabe zeigen"></button></div>
   <div class="row"><button class="btn big" id="go">Test starten</button></div></div>`;
   app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings.tn=+b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+  $("#fbsw").onclick=()=>{settings.testFb=!settings.testFb;store.set("settings",settings);testSetup()};
   $("#go").onclick=()=>{
     const pool=[...inTopics(MC).map(x=>({k:"mc",x})),...inTopics(TF).map(x=>({k:"tf",x})),...inTopics(CARDS).filter(c=>c.k).map(x=>({k:"type",x})),
       ...inTopics(SORTS).flatMap(s=>s.items.filter(it=>extra[s.t]||!it[2]).map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
@@ -966,13 +968,26 @@ function testRun(list){
     if(i>=list.length)return testEnd(res);
     const {k,x}=list[i];
     const head=`<div class="meta"><span>${tag(x.t)}</span><span>Aufgabe ${i+1}/${list.length}</span></div><div class="progress"><div style="width:${i/list.length*100}%"></div></div>`;
-    const rec=(ok,given)=>{res.push({k,x,ok,given});i++;nextQ()};
+    const rec=(ok,given)=>{
+      if(!settings.testFb){res.push({k,x,ok,given});i++;nextQ();return}
+      app.querySelectorAll("button.opt,[data-v],[data-c],#ok").forEach(b=>b.disabled=true);
+      if(k==="mc")app.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===x.o[0])b.classList.add("right");else if(b.dataset.o===given)b.classList.add("wrong")});
+      const corr=k==="mc"?x.o[0]:k==="tf"?(x.v?"Richtig":"Falsch"):k==="type"?x.a:x.cats[x.c];
+      const expl=k==="mc"||k==="tf"?(x.e||""):"";
+      let final=ok;
+      const box=document.createElement("div");
+      box.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Richtig!":"✗ Leider falsch"}</b>${!ok&&given?`<br>Deine Antwort: ${esc(given)}`:""}<br><b>Lösung:</b> ${esc(corr)}${expl&&k!=="tf"?`<br>${esc(expl)}`:k==="tf"?`<br>${esc(expl)}`:""}</div>
+        <div class="row">${k==="type"?`<button class="btn sec" id="ovr">${ok?"Doch falsch":"Ich hatte recht ✓"}</button>`:""}<button class="btn big" id="nx">${i+1<list.length?"Nächste Aufgabe →":"Zur Auswertung →"}</button></div>`;
+      app.appendChild(box);box.scrollIntoView({behavior:"smooth",block:"nearest"});
+      const o=box.querySelector("#ovr");if(o)o.onclick=()=>{final=!final;o.textContent=final?"✓ als richtig gewertet":"✗ als falsch gewertet";o.disabled=true};
+      box.querySelector("#nx").onclick=()=>{res.push({k,x,ok:final,given});i++;nextQ()};
+    };
     if(k==="mc"){const opts=shuffle(x.o);app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b></div>${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}`;
       app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>rec(b.dataset.o===x.o[0],b.dataset.o))}
     if(k==="tf"){app.innerHTML=head+`<p style="font-weight:700;font-size:18px;margin:10px 0 0">Ist diese Aussage richtig oder falsch?</p><div class="card sortcard">„${esc(x.s)}“</div><div class="row"><button class="btn ok big" data-v="1">Richtig</button><button class="btn bad big" data-v="0">Falsch</button></div>`;
       app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>rec((b.dataset.v==="1")===x.v,b.dataset.v==="1"?"Richtig":"Falsch"))}
     if(k==="type"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b><p class="small" style="margin:8px 0 0">Antworte in Stichworten – die wichtigsten Fachbegriffe reichen.</p></div><input type="text" id="inp" placeholder="Antwort …" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:10px"><button class="btn big" id="ok">Abgeben →</button></div>`;
-      const inp=$("#inp");setTimeout(()=>inp.focus(),50);const go=()=>rec(checkAnswer(inp.value,x.k).ok,inp.value);$("#ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()}}
+      const inp=$("#inp");setTimeout(()=>inp.focus(),50);let sent=false;const go=()=>{if(sent)return;sent=true;inp.readOnly=true;rec(checkAnswer(inp.value,x.k).ok,inp.value)};$("#ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!sent)go();else{const n=$("#nx");if(n)n.click()}}}}
     if(k==="sort"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.title)}</b></div><div class="card sortcard" style="font-weight:600">„${esc(x.q)}“</div><div class="row">${x.cats.map((n,j)=>`<button class="btn sec big" data-c="${j}">${esc(n)}</button>`).join("")}</div>`;
       app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>rec(+b.dataset.c===x.c,x.cats[+b.dataset.c]))}
   };nextQ();
