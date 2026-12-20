@@ -119,6 +119,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--acc2)}
 .center{text-align:center}
 .sortcard{font-size:21px;font-weight:700;text-align:center;padding:28px 18px;min-height:130px;display:flex;align-items:center;justify-content:center}
 .kbd{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.xbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw2{position:relative;width:52px;height:30px;border-radius:99px;background:var(--line);border:none;flex:none;transition:background .2s}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw2.on{background:var(--blue)} .sw2.on::after{left:25px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:70px 14px 14px}
+.modal .card{max-width:520px;width:100%;margin:0;max-height:85vh;overflow:auto}
+.xw-hide{display:none!important}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -129,6 +137,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--acc2)}
     <button class="iconbtn" id="homeBtn" aria-label="Start">🏠</button>
     <div class="logo"><div class="dot">中</div>China – Lernbank</div>
     <div class="spacer"></div>
+    <button class="iconbtn" id="xBtn">🌐</button>
     <button class="iconbtn" id="statBtn">📊</button>
   </div>
   <div class="chips" id="chips"></div>
@@ -156,7 +165,7 @@ const CARDS = [
  {id:"hh1",t:"hh",src:"h",q:"Wie lautet die deutsche Übersetzung des chinesischen Flussnamens „Huang He“?",a:"Gelber Fluss",k:["gelber fluss"]},
  {id:"hh2",t:"hh",src:"h",q:"Der Huang He wird oft mit einem Fabeltier verglichen. Wie lautet dieser Beiname („Gelber …“)?",a:"„Gelber Drache“",k:["drache"]},
  {id:"hh3",t:"hh",src:"w",q:"Der Huang He hat einen Beinamen, der auf seine vielen Überschwemmungskatastrophen hinweist. Wie lautet er?",a:"„Kummer Chinas“ – wegen der vielen verheerenden Überschwemmungen",k:["kummer"]},
- {id:"hh4",t:"hh",src:"w",q:"Erkläre, warum das Wasser des Huang He gelb ist.",a:"Er transportiert riesige Mengen feiner Lössteilchen (Schwebstoffe), die er im Lössbergland abträgt.",k:["loess"]},
+ {id:"hh4",t:"hh",src:"h",q:"Erkläre, warum das Wasser des Huang He gelb ist.",a:"Er transportiert riesige Mengen feiner Lössteilchen (Schwebstoffe), die er im Lössbergland abträgt.",k:["loess"]},
  {id:"hh5",t:"hh",src:"w",q:"Wie lang ist der Huang He ungefähr (in km)?",a:"ca. 5 464 km – der zweitlängste Fluss Chinas (nach dem Jangtsekiang)",k:["5464","5 464","5500","5 500"]},
  {id:"hh6",t:"hh",src:"w",q:"In welchem Hochland entspringt der Huang He?",a:"Im Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai), in über 4 000 m Höhe",k:["tibet","qinghai","bayan"]},
  {id:"hh7",t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",a:"In das Bohai-Meer (Golf von Bohai, Teil des Gelben Meeres) in der Provinz Shandong",k:["bohai","gelbe meer","gelbes meer"]},
@@ -166,9 +175,9 @@ const CARDS = [
  {id:"hh11",t:"hh",src:"h",q:"Erkläre den Begriff Aufschüttungsebene und nenne ein Beispiel in China.",a:"Eine Ebene, die durch die Ablagerung (Aufschüttung) von Flussmaterial – beim Huang He von Schwemmlöss – über sehr lange Zeit entstanden ist (z. B. die Große Ebene / Nordchinesische Tiefebene)",k:["ablager","aufschuett","abgelagert"]},
  {id:"hh12",t:"hh",src:"h",q:"Erkläre den Begriff Dammuferfluss: Wie liegt der Fluss im Vergleich zu seiner Umgebung, und warum?",a:"Ein Fluss, dessen Bett durch Ablagerungen und den Bau immer höherer Dämme höher liegt als das umliegende Land – er fließt zwischen Dämmen über der Umgebung",k:["hoeher","ueber"]},
  {id:"hh13",t:"hh",src:"h",q:"Erkläre den Begriff Mündungsgebiet und beschreibe, was dort beim Huang He passiert.",a:"Den Bereich, in dem der Fluss ins Meer mündet. Beim Huang He lagern sich dort viele Sedimente ab, das Delta wächst immer weiter ins Meer hinaus.",k:["meer","muendet"]},
- {id:"hh14",t:"hh",src:"w",q:"Begründe, warum der Huang He in seinem Unterlauf (in der Ebene) so viel Löss ablagert.",a:"Das Gefälle ist gering → das Wasser fließt langsamer → die Transportkraft nimmt ab → die Schwebstoffe sinken ab.",k:["gefaelle","langsam","geschwindigkeit","transportkraft"]},
- {id:"hh15",t:"hh",src:"w",q:"Erkläre, warum das Flussbett des Huang He im Unterlauf jedes Jahr weiter ansteigt.",a:"Weil sich jedes Jahr Schwemmlöss im Flussbett ablagert.",k:["ablager","schwemmloess","abgelagert"]},
- {id:"hh16",t:"hh",src:"w",q:"Erkläre, warum die Menschen am Unterlauf des Huang He ihre Dämme immer weiter erhöhen müssen.",a:"Weil das Flussbett durch Ablagerungen ständig ansteigt – sie wollen sich vor Überschwemmungen schützen.",k:["ueberschwemm","hochwasser","flussbett"]},
+ {id:"hh14",t:"hh",src:"h",q:"Begründe, warum der Huang He in seinem Unterlauf (in der Ebene) so viel Löss ablagert.",a:"Das Gefälle ist gering → das Wasser fließt langsamer → die Transportkraft nimmt ab → die Schwebstoffe sinken ab.",k:["gefaelle","langsam","geschwindigkeit","transportkraft"]},
+ {id:"hh15",t:"hh",src:"h",q:"Erkläre, warum das Flussbett des Huang He im Unterlauf jedes Jahr weiter ansteigt.",a:"Weil sich jedes Jahr Schwemmlöss im Flussbett ablagert.",k:["ablager","schwemmloess","abgelagert"]},
+ {id:"hh16",t:"hh",src:"h",q:"Erkläre, warum die Menschen am Unterlauf des Huang He ihre Dämme immer weiter erhöhen müssen.",a:"Weil das Flussbett durch Ablagerungen ständig ansteigt – sie wollen sich vor Überschwemmungen schützen.",k:["ueberschwemm","hochwasser","flussbett"]},
  {id:"hh17",t:"hh",src:"h",q:"Was passiert, wenn am Huang He bei Hochwasser die Dämme brechen? Nenne mehrere Folgen.",a:"Große Überschwemmungen: Felder und Dörfer werden zerstört, viele Menschen sterben, der Fluss verlagert oft seinen Lauf. Gleichzeitig wird Schwemmlöss auf großer Fläche abgelagert.",k:["ueberschwemm","flut"]},
  {id:"hh18",t:"hh",src:"w",q:"Nenne die drei großen Landschaften, die der Huang He von der Quelle bis zur Mündung durchfließt – in der richtigen Reihenfolge.",a:"Hochland von Tibet → Lössbergland (Lössplateau) → Große Ebene (Nordchinesische Tiefebene) → Bohai-Meer",k:[["tibet"],["loess"],["ebene","tiefebene","tiefland"]]},
  {id:"hh19",t:"hh",src:"w",q:"Begründe, warum am Huang He schon sehr früh Siedlungen und Ackerbau entstanden („Wiege der chinesischen Kultur“).",a:"Die fruchtbaren Lössböden und das Flusswasser ermöglichten schon sehr früh Ackerbau – hier entstanden frühe chinesische Siedlungen und Reiche.",k:["fruchtbar","ackerbau","landwirtschaft"]},
@@ -240,10 +249,10 @@ const CARDS = [
 /* ---------- Multiple Choice: o[0] ist immer richtig (wird gemischt) ---------- */
 const MC = [
  {id:"m1",t:"hh",src:"h",q:"Was bedeutet „Huang He“?",o:["Gelber Fluss","Langer Fluss","Roter Drache","Großer Strom"],e:"Huang = gelb, He = Fluss."},
- {id:"m2",t:"hh",src:"w",q:"Woher hat der Huang He seine gelbe Farbe?",o:["Von mitgeführtem Löss","Von Algen","Von gelbem Gestein im Flussbett","Von Industrieabwässern"],e:"Er trägt im Lössbergland riesige Mengen Löss ab und transportiert ihn als Schwebstoffe."},
+ {id:"m2",t:"hh",src:"h",q:"Woher hat der Huang He seine gelbe Farbe?",o:["Von mitgeführtem Löss","Von Algen","Von gelbem Gestein im Flussbett","Von Industrieabwässern"],e:"Er trägt im Lössbergland riesige Mengen Löss ab und transportiert ihn als Schwebstoffe."},
  {id:"m3",t:"hh",src:"h",q:"Wie nennt man Löss, der vom Wind abgelagert wurde?",o:["Fluglöss","Schwemmlöss","Windsand","Flusslöss"],e:"Fluglöss = vom Wind herangeweht. Schwemmlöss = vom Fluss angeschwemmt."},
  {id:"m4",t:"hh",src:"h",q:"Was ist ein Dammuferfluss?",o:["Ein Fluss, der höher als seine Umgebung zwischen Dämmen fließt","Ein Fluss, der in einem Stausee endet","Ein Fluss mit natürlichen Sandbänken","Ein Fluss, der unter der Erde fließt"],e:"Ablagerungen heben das Flussbett, die Menschen erhöhen die Dämme – der Fluss liegt schließlich über dem Umland."},
- {id:"m5",t:"hh",src:"w",q:"Warum lagert der Huang He im Unterlauf so viel ab?",o:["Geringes Gefälle – das Wasser fließt langsamer","Weil es dort mehr regnet","Weil das Wasser dort gefriert","Weil dort Staudämme fehlen"],e:"Weniger Gefälle → geringere Fließgeschwindigkeit → weniger Transportkraft → Ablagerung."},
+ {id:"m5",t:"hh",src:"h",q:"Warum lagert der Huang He im Unterlauf so viel ab?",o:["Geringes Gefälle – das Wasser fließt langsamer","Weil es dort mehr regnet","Weil das Wasser dort gefriert","Weil dort Staudämme fehlen"],e:"Weniger Gefälle → geringere Fließgeschwindigkeit → weniger Transportkraft → Ablagerung."},
  {id:"m6",t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",o:["Bohai-Meer (Gelbes Meer)","Südchinesisches Meer","Ostchinesisches Meer","Japanisches Meer"],e:"Er mündet in der Provinz Shandong in den Golf von Bohai."},
  {id:"m7",t:"hh",src:"w",q:"Wo entspringt der Huang He?",o:["Im Hochland von Tibet","In der Wüste Gobi","Im Himalaya in Nepal","In der Mongolei"],e:"Im Bayan-Har-Gebirge in der Provinz Qinghai (Hochland von Tibet)."},
  {id:"m8",t:"hh",src:"h",q:"Wie entsteht eine Aufschüttungsebene?",o:["Durch Ablagerung von Flussmaterial über lange Zeit","Durch Hebung der Erdkruste","Durch Gletscher","Durch Vulkanausbrüche"],e:"Beim Huang He: Schwemmlöss wird bei Überschwemmungen großflächig abgelagert → Große Ebene."},
@@ -278,7 +287,7 @@ const TF = [
  {id:"t1",t:"hh",src:"h",s:"Schwemmlöss ist Löss, den der Wind abgelagert hat.",v:false,e:"Falsch – das ist Fluglöss. Schwemmlöss wird vom Fluss angeschwemmt."},
  {id:"t2",t:"hh",src:"h",s:"Ein Dammuferfluss fließt höher als seine Umgebung.",v:true,e:"Richtig – zwischen Dämmen, über dem Umland."},
  {id:"t3",t:"hh",src:"w",s:"Der Huang He ist der längste Fluss Chinas.",v:false,e:"Falsch – er ist der zweitlängste, der längste ist der Jangtsekiang."},
- {id:"t4",t:"hh",src:"w",s:"In seinem Unterlauf (in der Ebene) hat der Huang He ein starkes Gefälle.",v:false,e:"Falsch – das Gefälle ist gering, deshalb lagert er ab."},
+ {id:"t4",t:"hh",src:"h",s:"In seinem Unterlauf (in der Ebene) hat der Huang He ein starkes Gefälle.",v:false,e:"Falsch – das Gefälle ist gering, deshalb lagert er ab."},
  {id:"t5",t:"hh",src:"h",s:"Bei Dammbrüchen kann der Huang He seinen Lauf verlagern.",v:true,e:"Richtig – das ist in der Geschichte oft passiert."},
  {id:"t6",t:"hh",src:"w",s:"Das Delta des Huang He wächst durch Ablagerungen ins Meer hinaus.",v:true,e:"Richtig – im Mündungsgebiet entsteht ständig neues Land."},
  {id:"t7",t:"hh",src:"w",s:"Löss ist ein grober, unfruchtbarer Kies.",v:false,e:"Falsch – Löss ist sehr feiner, fruchtbarer Gesteinsstaub."},
@@ -307,7 +316,7 @@ const TF = [
 
 /* ---------- Lückentexte: {{Lösung|Alternative}} ---------- */
 const GAPS = [
- {id:"g1",t:"hh",src:"w",title:"Entstehung der Aufschüttungsebene am Huang He (Musterlösung)",text:"Aus den Wüsten und Steppen Zentralasiens weht der Wind feinen Staub nach China. Dort lagert er sich als {{Fluglöss}} ab und bildet das Lössbergland. Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe – deshalb ist das Wasser {{gelb}}. Im Unterlauf hat der Fluss nur noch ein geringes {{Gefälle}}, er fließt langsamer und lagert den Löss als {{Schwemmlöss}} ab. Dadurch erhöht sich das Flussbett ständig. Die Menschen bauen immer höhere {{Dämme|Deiche}}, sodass der Fluss schließlich höher als seine Umgebung fließt – er wird zum {{Dammuferfluss}}. Brechen bei Hochwasser die Dämme, kommt es zu verheerenden {{Überschwemmungen|Überschwemmung}}; der Fluss verlagert oft seinen Lauf und lagert Schwemmlöss auf großen Flächen ab. Über Jahrtausende entsteht so eine {{Aufschüttungsebene}}, die Große Ebene. Im {{Mündungsgebiet}} am Bohai-Meer wächst durch die Ablagerungen ein Delta immer weiter ins Meer hinaus."},
+ {id:"g1",t:"hh",src:"h",title:"Entstehung der Aufschüttungsebene am Huang He (Musterlösung)",text:"Aus den Wüsten und Steppen Zentralasiens weht der Wind feinen Staub nach China. Dort lagert er sich als {{Fluglöss}} ab und bildet das Lössbergland. Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe – deshalb ist das Wasser {{gelb}}. Im Unterlauf hat der Fluss nur noch ein geringes {{Gefälle}}, er fließt langsamer und lagert den Löss als {{Schwemmlöss}} ab. Dadurch erhöht sich das Flussbett ständig. Die Menschen bauen immer höhere {{Dämme|Deiche}}, sodass der Fluss schließlich höher als seine Umgebung fließt – er wird zum {{Dammuferfluss}}. Brechen bei Hochwasser die Dämme, kommt es zu verheerenden {{Überschwemmungen|Überschwemmung}}; der Fluss verlagert oft seinen Lauf und lagert Schwemmlöss auf großen Flächen ab. Über Jahrtausende entsteht so eine {{Aufschüttungsebene}}, die Große Ebene. Im {{Mündungsgebiet}} am Bohai-Meer wächst durch die Ablagerungen ein Delta immer weiter ins Meer hinaus."},
  {id:"g2",t:"be",src:"h",title:"Bevölkerungsentwicklung in China (Hefter)",text:"Nach der Gründung der Volksrepublik China im Jahr {{1949}} wuchs die Einwohnerzahl schnell, da sich die medizinische Versorgung und die {{Ernährung}} verbesserten. Die {{Sterberate}} sank, während die {{Geburtenrate}} auf hohem Niveau blieb und die {{Lebenserwartung}} stieg. Um 1960 stieg die Sterberate wegen einer {{Hungersnot}} kurzzeitig stark an. {{1980}} führte China die {{Ein-Kind-Politik|Einkindpolitik|Ein Kind Politik}} ein. Paare mit nur einem Kind erhielten {{Vergünstigungen}} wie kostenlose medizinische Betreuung, eine höhere Altersversorgung und Prämien. Die Geburtenrate konnte gesenkt werden, doch es entstanden neue Probleme: {{Überalterung}}, Belastung des {{Rentensystems}} und eine Veränderung der Bevölkerungsstruktur. {{2016}} wurde die Zwei-Kind-Politik ausgerufen. Seit {{2021}} dürfen verheiratete Paare {{drei|3}} Kinder bekommen."},
  {id:"g3",t:"be",src:"h",title:"Warum heute nur ein Kind? (Hefter)",text:"Viele Familien in China möchten heute nur ein Kind. Gründe sind der {{Zeitaufwand}} für Betreuung und Erziehung, die {{finanzielle}} Belastung durch hohe Kosten für Ernährung, Kleidung und {{Bildung}}, der begrenzte {{Wohnraum}} mit hohen Wohnkosten und der Wunsch, den eigenen {{Lebensstandard}} zu erhalten."},
  {id:"g4",t:"bs",src:"h",title:"Grundformen von Bevölkerungsdiagrammen",text:"Die {{Pyramide}} steht für Bevölkerungswachstum: Jedes Jahr werden mehr Kinder geboren, die {{Lebenserwartung}} ist gering. Der {{Bienenkorb}} steht für {{Stagnation}}: Die Zahl der Geburten nimmt ab, der obere Teil ist breit und abgeflacht. Die {{Urne}} steht für Bevölkerungs{{rückgang}}: Es werden immer weniger Kinder geboren und es gibt mehr {{ältere}} Menschen als Kinder und Jugendliche."},
@@ -319,7 +328,7 @@ const GAPS = [
 
 /* ---------- Reihenfolge ---------- */
 const ORDERS = [
- {id:"o1",t:"hh",src:"w",title:"Entstehung der Aufschüttungsebene – bring die Schritte in die richtige Reihenfolge",items:[
+ {id:"o1",t:"hh",src:"h",title:"Entstehung der Aufschüttungsebene – bring die Schritte in die richtige Reihenfolge",items:[
   "Der Wind weht feinen Staub aus den Wüsten und Steppen Zentralasiens heran.",
   "Der Staub lagert sich als Fluglöss ab – das Lössbergland entsteht.",
   "Der Huang He trägt den lockeren Löss ab und transportiert ihn (gelbes Wasser).",
@@ -434,7 +443,7 @@ const NOTES = {
  <tr><td><b>Aufschüttungsebene</b></td><td>Ebene, die durch Ablagerung von Flussmaterial entstanden ist (Große Ebene)</td></tr></table>
  <h3>So sieht ein Dammuferfluss aus</h3>
  <div class="center">${damSVG}</div>
- <h3>Musterlösung zur Aufgabe ${W}</h3>
+ <h3>Musterlösung zur Aufgabe <span class="small">(von mir formuliert – vergleiche mit dem Lehrbuch)</span></h3>
  <div class="box">
  <p>Der Wind weht feinen Staub aus den Wüsten und Steppen Zentralasiens nach China. Dort lagert er sich als <b>Fluglöss</b> ab und bildet das Lössbergland.</p>
  <p>Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe. Deshalb ist das Wasser gelb.</p>
@@ -549,7 +558,33 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1400)}
 function tag(t){return `<span class="tag" style="background:${TOPICS[t].color}">${TOPICS[t].ic} ${TOPICS[t].name}</span>`}
 function srcTag(it){return it.src==="w"?W:""}
-function inTopics(list){return list.filter(x=>active.has(x.t))}
+let extra=Object.assign({hh:true,be:true,bs:true,bv:true},store.get("extra",{}));
+function okItem(x){return active.has(x.t)&&(extra[x.t]||x.src!=="w")}
+function inTopics(list){return list.filter(okItem)}
+const isWebStr=t=>String(t).includes("🌐");
+function keepStr(t,topic){return extra[topic]||!isWebStr(t)}
+function xMode(){const v=Object.values(extra);return v.every(Boolean)?"on":v.some(Boolean)?"mix":"off"}
+function xLabel(){return {on:"🌐 Mit Zusatzwissen",off:"📌 Nur Merkwissen (Hefter)",mix:"🔀 Gemischt"}[xMode()]}
+function extraPanelHTML(){
+  return `<div class="setrow" style="margin-top:0"><label>Lernumfang – für die ganze App</label>
+   <div class="seg" id="xglob"><button data-x="off" class="${xMode()==="off"?"on":""}">📌 Nur Merkwissen (Hefter)</button><button data-x="on" class="${xMode()==="on"?"on":""}">🌐 Mit Zusatzwissen</button></div>
+   <span class="small">„Nur Merkwissen“ = nur das, was in deinem Hefter steht und du für die LK können musst. „Zusatzwissen“ = zusätzlich die 🌐-Inhalte aus dem Internet (aktuelle Zahlen, Steckbrief, Hintergründe).</span></div>
+   <div class="setrow"><label>Zusatzwissen je Thema</label>
+   ${Object.entries(TOPICS).map(([k,v])=>`<div class="trow"><span>${v.ic} <b>${v.name}</b><br><span class="small">${extra[k]?"mit Zusatzwissen 🌐":"nur Merkwissen 📌"}</span></span><button class="sw2 ${extra[k]?"on":""}" data-xt="${k}" aria-label="Zusatzwissen ${v.name}"></button></div>`).join("")}</div>`;
+}
+function bindExtraPanel(root,rerender){
+  root.querySelectorAll("#xglob [data-x]").forEach(b=>b.onclick=()=>{const v=b.dataset.x==="on";Object.keys(extra).forEach(k=>extra[k]=v);saveExtra();rerender()});
+  root.querySelectorAll("[data-xt]").forEach(b=>b.onclick=()=>{extra[b.dataset.xt]=!extra[b.dataset.xt];saveExtra();rerender()});
+}
+function saveExtra(){store.set("extra",extra);updXBtn();toast(xLabel())}
+function updXBtn(){const b=$("#xBtn");b.textContent={on:"🌐 Zusatz",off:"📌 Hefter",mix:"🔀 Gemischt"}[xMode()]}
+function openExtra(){
+  const m=document.createElement("div");m.className="modal";
+  const draw=()=>{m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Lernumfang</h2><button class="iconbtn" id="xclose">✕</button></div>${extraPanelHTML()}<p class="small">Gilt sofort für Karteikarten, Quiz, Lückentexte, Sortieren, Probetest und Lernzettel.</p></div>`;
+    bindExtraPanel(m,draw);m.querySelector("#xclose").onclick=close};
+  const close=()=>{m.remove();if(current==="home")home();else if(current==="notes")notes()};
+  m.onclick=e=>{if(e.target===m)close()};draw();document.body.appendChild(m);
+}
 function norm(s){return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9,]+/g," ").replace(/\s+/g," ").trim()}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function fuzzyHas(input,kw){
@@ -582,6 +617,7 @@ function renderChips(){
 let current="home";
 $("#homeBtn").onclick=()=>home();
 $("#statBtn").onclick=()=>stats();
+$("#xBtn").onclick=()=>openExtra();
 
 /* ---------- Startseite ---------- */
 const MODES=[
@@ -601,12 +637,14 @@ const MODES=[
 function home(){
   current="home";window.scrollTo(0,0);
   const nC=inTopics(CARDS).length,nM=inTopics(MC).length,nT=inTopics(TF).length;
-  const hard=CARDS.filter(c=>active.has(c.t)&&prog[c.id]&&prog[c.id].last===0).length;
+  const hard=inTopics(CARDS).filter(c=>prog[c.id]&&prog[c.id].last===0).length;
   app.innerHTML=`<h1>China 🇨🇳 – Lernbank</h1>
   <p class="sub">Huang He · Bevölkerungsentwicklung · Bevölkerungsstruktur · Bevölkerungsverteilung<br>
   <span class="small">Oben Themen an-/abwählen. Inhalte aus deinem Hefter; ${W} = aus dem Internet ergänzt.</span></p>
+  <div class="card" id="xpanel">${extraPanelHTML()}</div>
   <div class="grid">${MODES.map(m=>`<button class="tile" data-m="${m.k}"><div class="ic">${m.ic}</div><b>${m.n}</b><span>${m.d}</span>
    ${m.k==="flip"||m.k==="type"?`<span>${nC} Karten</span>`:m.k==="mc"?`<span>${nM} Fragen</span>`:m.k==="tf"?`<span>${nT} Aussagen</span>`:m.k==="hard"?`<span>${hard} offen</span>`:""}</button>`).join("")}</div>`;
+  bindExtraPanel($("#xpanel"),home);
   app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const m=b.dataset.m;
     ({notes,flip:()=>setup("flip"),type:()=>setup("type"),mc:()=>setup("mc"),tf:()=>setup("tf"),gap:()=>pickList("gap"),match:()=>pickList("match"),order:()=>pickList("order"),sort:()=>pickList("sort"),diag:diagQuiz,test:testSetup,hard:hardMode})[m]()});
 }
@@ -619,6 +657,11 @@ function notes(){
   <div class="notes">${keys.map(k=>`<section id="n_${k}">${NOTES[k]}</section>`).join("<hr style='border:none;border-top:1px solid var(--line);margin:28px 0'>")}</div>
   <div class="row c" style="margin-top:24px"><button class="btn" onclick="setup('flip')">Jetzt mit Karteikarten üben →</button></div>`;
   app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>document.getElementById("n_"+b.dataset.j).scrollIntoView({behavior:"smooth"}));
+  keys.forEach(k=>{if(extra[k])return;const sec=document.getElementById("n_"+k);
+    sec.querySelectorAll(".web").forEach(w=>{const p=w.parentElement;
+      if(p.tagName==="H3"){p.classList.add("xw-hide");let n=p.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){n.classList.add("xw-hide");n=n.nextElementSibling}}
+      else (w.closest("li,tr,p")||p).classList.add("xw-hide")});
+    sec.insertAdjacentHTML("afterbegin",`<p class="small" style="margin-top:14px">📌 Nur Merkwissen – Zusatzwissen ist für dieses Thema ausgeblendet.</p>`)});
 }
 
 /* ---------- Einstellungen vor einer Runde ---------- */
@@ -823,7 +866,7 @@ function gapRun(g){
 /* ---------- Zuordnen ---------- */
 function matchRun(m){
   window.scrollTo(0,0);
-  const pairs=m.pairs.map((p,i)=>({l:p[0],r:p[1],i}));
+  const pairs=m.pairs.filter(p=>keepStr(p[0]+p[1],m.t)).map((p,i)=>({l:p[0],r:p[1],i}));
   const L=shuffle(pairs),R=shuffle(pairs);let sel=null,errors=0,found=0;
   app.innerHTML=`<h2>${esc(m.title)}</h2>${tag(m.t)} <p class="small">Tippe links einen Begriff und rechts die passende Erklärung an.</p>
   <div class="meta"><span id="mst">0/${pairs.length}</span><span id="mer">Fehler: 0</span></div>
@@ -845,7 +888,7 @@ function matchRun(m){
 /* ---------- Reihenfolge ---------- */
 function orderRun(o){
   window.scrollTo(0,0);
-  let cur=shuffle(o.items.map((t,i)=>({t,i})));
+  const oItems=o.items.filter(t=>keepStr(t,o.t));let cur=shuffle(oItems.map((t,i)=>({t,i})));
   if(cur.every((x,k)=>x.i===k))cur.reverse();
   const draw=(checked)=>{
     app.innerHTML=`<h2>${esc(o.title)}</h2>${tag(o.t)} ${srcTag(o)}<p class="small">Mit ▲ ▼ verschieben, dann „Prüfen“.</p>
@@ -855,7 +898,7 @@ function orderRun(o){
     app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=+b.dataset.d;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw()}});
     $("#chk").onclick=()=>{const ok=cur.filter((x,k)=>x.i===k).length;const pct=Math.round(ok/cur.length*100);saveBest(o.id,pct);draw(true);
       $("#res").innerHTML=`<div class="fb ${pct===100?"ok":"mid"}"><b>${ok}/${cur.length} an der richtigen Stelle</b>${pct===100?" 🎉":" – grün = richtig, rot = noch verschieben"}</div>`};
-    $("#sol").onclick=()=>{cur=o.items.map((t,i)=>({t,i}));draw(true)};
+    $("#sol").onclick=()=>{cur=oItems.map((t,i)=>({t,i}));draw(true)};
     $("#rst").onclick=()=>orderRun(o);
   };draw();
 }
@@ -863,7 +906,7 @@ function orderRun(o){
 /* ---------- Sortieren ---------- */
 function sortRun(s){
   window.scrollTo(0,0);
-  const items=shuffle(s.items);let k=0,ok=0;const wrong=[];
+  const items=shuffle(s.items.filter(([t])=>keepStr(t,s.t)));let k=0,ok=0;const wrong=[];
   const step=()=>{
     if(k>=items.length){const pct=Math.round(ok/items.length*100);saveBest(s.id,pct);
       app.innerHTML=`<h2>${esc(s.title)}</h2><div class="card center"><div style="font-size:40px;font-weight:800">${pct} %</div>${ok}/${items.length} richtig</div>
@@ -916,7 +959,7 @@ function testSetup(){
   app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings.tn=+b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
   $("#go").onclick=()=>{
     const pool=[...inTopics(MC).map(x=>({k:"mc",x})),...inTopics(TF).map(x=>({k:"tf",x})),...inTopics(CARDS).filter(c=>c.k).map(x=>({k:"type",x})),
-      ...inTopics(SORTS).flatMap(s=>s.items.map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
+      ...inTopics(SORTS).flatMap(s=>s.items.filter(([t])=>keepStr(t,s.t)).map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
     testRun(shuffle(pool).slice(0,settings.tn||15));
   };
 }
@@ -952,7 +995,7 @@ function testEnd(res){
 /* ---------- Statistik ---------- */
 function stats(){
   current="stats";window.scrollTo(0,0);
-  const all=[...CARDS,...MC,...TF];
+  const all=[...CARDS,...MC,...TF].filter(x=>extra[x.t]||x.src!=="w");
   const rows=Object.entries(TOPICS).map(([k,v])=>{const items=all.filter(x=>x.t===k);const seen=items.filter(x=>prog[x.id]);const good=items.filter(x=>prog[x.id]&&prog[x.id].last===1);
     return `<div class="statbar"><span class="lab">${v.ic} ${v.name}</span><div class="bar"><div style="width:${good.length/items.length*100}%;background:var(--ok)"></div><div style="width:${(seen.length-good.length)/items.length*100}%;background:var(--bad)"></div></div><span class="small">${good.length}/${items.length}</span></div>`}).join("");
   app.innerHTML=`<h1>📊 Dein Fortschritt</h1><div class="card">${rows}<p class="small">Grün = zuletzt richtig · Rot = zuletzt falsch · Grau = noch nicht geübt</p></div>
@@ -961,7 +1004,7 @@ function stats(){
   $("#reset").onclick=()=>{if(confirm("Wirklich den ganzen Fortschritt löschen?")){prog={};saveProg();stats()}};
 }
 
-renderChips();home();
+renderChips();updXBtn();home();
 </script>
 </body>
 </html>
