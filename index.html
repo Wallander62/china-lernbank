@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>China – Lernbank Geographie</title>
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#1f2328; --mut:#6b7280; --line:#e6e0d6;
+  --acc:#c0392b; --acc2:#e67e22; --ok:#1e8e3e; --okbg:#e6f4ea; --bad:#c62828; --badbg:#fdecea;
+  --mid:#b26a00; --midbg:#fff4e0; --blue:#3b6fd8; --pink:#e07a9b;
+  --hh:#d4a017; --be:#c0392b; --bs:#2e86c1; --bv:#27ae60;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16181c; --card:#20242a; --ink:#eef0f3; --mut:#9aa3ae; --line:#2f353d;
+    --okbg:#173a22; --badbg:#3d1c1c; --midbg:#3a2c12; }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px calc(10px) 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.hrow{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-size:16px}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;max-width:980px;margin:10px auto 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;user-select:none}
+.chip .sw{width:10px;height:10px;border-radius:50%}
+.chip.off{opacity:.45}
+main{max-width:980px;margin:0 auto;padding:16px;padding-bottom:80px}
+h1{font-size:26px;margin:6px 0 4px} h2{font-size:21px;margin:22px 0 8px} h3{font-size:18px;margin:16px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:118px;transition:transform .1s}
+.tile:active{transform:scale(.98)}
+.tile .ic{font-size:28px}
+.tile b{font-size:17px}
+.tile span{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0}
+.btn{border:none;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--ink);color:var(--bg);font-size:16px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff} .btn.bad{background:var(--bad);color:#fff} .btn.mid{background:#d08a00;color:#fff}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}
+.big{font-size:20px;padding:16px 22px;flex:1;min-width:130px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;margin:8px 0;font-size:17px}
+.opt.right{border-color:var(--ok);background:var(--okbg)} .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:none;background:none;padding:9px 13px;font-size:15px}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.setrow{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.setrow label{font-weight:700;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;vertical-align:middle}
+.web{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid var(--blue);color:var(--blue);vertical-align:middle;margin-left:4px}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)} .fb.bad{background:var(--badbg);border:1px solid var(--bad)} .fb.mid{background:var(--midbg);border:1px solid #d08a00}
+/* flip card */
+.scene{perspective:1400px;margin:10px 0}
+.flip{position:relative;width:100%;min-height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.turned{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.06);overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .q{font-size:23px;font-weight:700;line-height:1.35}
+.face .a{font-size:19px;line-height:1.45}
+.face .hint{position:absolute;bottom:12px;color:var(--mut);font-size:13px}
+.face .lbl{position:absolute;top:12px;left:16px;font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase}
+input[type=text],textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:90px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc2)}
+/* gaps */
+.gaptext{font-size:18px;line-height:2.25}
+.gap{display:inline-block;min-width:110px;border:none;border-bottom:2px dashed var(--acc2);background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:0 6px;text-align:center;border-radius:6px 6px 0 0}
+.gap.input{width:auto}
+.gap.right{background:var(--okbg);border-bottom-color:var(--ok)} .gap.wrong{background:var(--badbg);border-bottom-color:var(--bad)}
+.gap.reveal{background:var(--midbg);border-bottom:2px solid var(--acc2);cursor:pointer;color:transparent;user-select:none}
+.gap.reveal.shown{color:var(--ink);background:var(--okbg)}
+.gap.slot{cursor:pointer;min-height:1.6em}
+.gap.slot.active{outline:2px solid var(--acc2)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.word{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:16px}
+.word.used{opacity:.25}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mi{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font-size:15px;text-align:left;min-height:58px}
+.mi.sel{border-color:var(--acc2);background:var(--midbg)}
+.mi.done{border-color:var(--ok);background:var(--okbg);opacity:.55}
+.mi.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* order */
+.oi{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px;margin:8px 0}
+.oi .n{font-weight:800;color:var(--mut);min-width:20px}
+.oi .t{flex:1}
+.oi .mv{display:flex;flex-direction:column;gap:4px}
+.oi .mv button{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:40px;height:30px}
+.oi.right{border-color:var(--ok);background:var(--okbg)} .oi.wrong{border-color:var(--bad);background:var(--badbg)}
+/* notes */
+.notes p,.notes li{font-size:17px}
+.notes ul{padding-left:22px}
+.notes .box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc2);border-radius:12px;padding:12px 16px;margin:12px 0}
+.notes table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+.notes td,.notes th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.notes th{background:var(--bg)}
+.toc{display:flex;gap:8px;flex-wrap:wrap}
+.statbar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.statbar .lab{min-width:170px;font-weight:600}
+.statbar .bar{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.statbar .bar div{height:100%}
+.svgwrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.svgwrap figure{margin:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.svgwrap figcaption{font-weight:700;font-size:15px}
+.small{font-size:14px;color:var(--mut)}
+.center{text-align:center}
+.sortcard{font-size:21px;font-weight:700;text-align:center;padding:28px 18px;min-height:130px;display:flex;align-items:center;justify-content:center}
+.kbd{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button class="iconbtn" id="homeBtn" aria-label="Start">🏠</button>
+    <div class="logo"><div class="dot">中</div>China – Lernbank</div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="statBtn">📊</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   INHALTE
+   src: 'h' = aus deinem Hefter, 'w' = aus dem Internet ergänzt
+   ========================================================= */
+const TOPICS = {
+  hh:{name:"Huang He",      color:"var(--hh)", ic:"🌊"},
+  be:{name:"Bev.-entwicklung", color:"var(--be)", ic:"📈"},
+  bs:{name:"Bev.-struktur",  color:"var(--bs)", ic:"👥"},
+  bv:{name:"Bev.-verteilung",color:"var(--bv)", ic:"🗺️"}
+};
+
+/* ---------- Karteikarten (auch für Eintippen) ----------
+   k = Schlüsselwörter fürs Eintippen. Einfache Liste = eins davon reicht.
+   Liste von Listen = aus jeder Gruppe muss eins vorkommen. */
+const CARDS = [
+ // ===== HUANG HE =====
+ {id:"hh1",t:"hh",src:"h",q:"Was bedeutet „Huang He“ auf Deutsch?",a:"Gelber Fluss",k:["gelber fluss"]},
+ {id:"hh2",t:"hh",src:"h",q:"Welchen Beinamen hat der Huang He in deinem Hefter?",a:"„Gelber Drache“",k:["drache"]},
+ {id:"hh3",t:"hh",src:"w",q:"Welcher zweite Beiname zeigt die Gefahr, die vom Huang He ausgeht?",a:"„Kummer Chinas“ – wegen der vielen verheerenden Überschwemmungen",k:["kummer"]},
+ {id:"hh4",t:"hh",src:"w",q:"Warum ist das Wasser des Huang He gelb?",a:"Er transportiert riesige Mengen feiner Lössteilchen (Schwebstoffe), die er im Lössbergland abträgt.",k:["loess"]},
+ {id:"hh5",t:"hh",src:"w",q:"Wie lang ist der Huang He?",a:"ca. 5 464 km – der zweitlängste Fluss Chinas (nach dem Jangtsekiang)",k:["5464","5 464","5500","5 500"]},
+ {id:"hh6",t:"hh",src:"w",q:"Wo entspringt der Huang He?",a:"Im Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai), in über 4 000 m Höhe",k:["tibet","qinghai","bayan"]},
+ {id:"hh7",t:"hh",src:"w",q:"Wo mündet der Huang He?",a:"In das Bohai-Meer (Golf von Bohai, Teil des Gelben Meeres) in der Provinz Shandong",k:["bohai","gelbe meer","gelbes meer"]},
+ {id:"hh8",t:"hh",src:"w",q:"Was ist Löss?",a:"Feines, gelbliches, sehr fruchtbares Lockermaterial (Gesteinsstaub), das vom Wind herangeweht und abgelagert wurde",k:["staub","feines","fein"]},
+ {id:"hh9",t:"hh",src:"h",q:"Was ist Fluglöss?",a:"Löss, den der Wind aus den Wüsten und Steppen Zentralasiens (z. B. Gobi) herangeweht und abgelagert hat – so ist das Lössbergland entstanden",k:["wind","geweht","weht"]},
+ {id:"hh10",t:"hh",src:"h",q:"Was ist Schwemmlöss?",a:"Löss, den der Fluss abgetragen, mitgeführt und im Unterlauf wieder abgelagert (angeschwemmt) hat",k:[["fluss","wasser","geschwemmt","schwemm"],["abgelagert","ablager","angeschwemmt","abgesetzt"]]},
+ {id:"hh11",t:"hh",src:"h",q:"Was ist eine Aufschüttungsebene?",a:"Eine Ebene, die durch die Ablagerung (Aufschüttung) von Flussmaterial – beim Huang He von Schwemmlöss – über sehr lange Zeit entstanden ist (z. B. die Große Ebene / Nordchinesische Tiefebene)",k:["ablager","aufschuett","abgelagert"]},
+ {id:"hh12",t:"hh",src:"h",q:"Was ist ein Dammuferfluss?",a:"Ein Fluss, dessen Bett durch Ablagerungen und den Bau immer höherer Dämme höher liegt als das umliegende Land – er fließt zwischen Dämmen über der Umgebung",k:["hoeher","ueber"]},
+ {id:"hh13",t:"hh",src:"h",q:"Was versteht man unter dem Mündungsgebiet?",a:"Den Bereich, in dem der Fluss ins Meer mündet. Beim Huang He lagern sich dort viele Sedimente ab, das Delta wächst immer weiter ins Meer hinaus.",k:["meer","muendet"]},
+ {id:"hh14",t:"hh",src:"w",q:"Warum lagert der Huang He im Unterlauf so viel Material ab?",a:"Das Gefälle ist gering → das Wasser fließt langsamer → die Transportkraft nimmt ab → die Schwebstoffe sinken ab.",k:["gefaelle","langsam","geschwindigkeit","transportkraft"]},
+ {id:"hh15",t:"hh",src:"w",q:"Warum steigt das Flussbett im Unterlauf ständig an?",a:"Weil sich jedes Jahr Schwemmlöss im Flussbett ablagert.",k:["ablager","schwemmloess","abgelagert"]},
+ {id:"hh16",t:"hh",src:"w",q:"Warum bauen die Menschen die Dämme immer höher?",a:"Weil das Flussbett durch Ablagerungen ständig ansteigt – sie wollen sich vor Überschwemmungen schützen.",k:["ueberschwemm","hochwasser","flussbett"]},
+ {id:"hh17",t:"hh",src:"h",q:"Was passiert, wenn bei Hochwasser die Dämme brechen?",a:"Große Überschwemmungen: Felder und Dörfer werden zerstört, viele Menschen sterben, der Fluss verlagert oft seinen Lauf. Gleichzeitig wird Schwemmlöss auf großer Fläche abgelagert.",k:["ueberschwemm","flut"]},
+ {id:"hh18",t:"hh",src:"w",q:"Welche Landschaften durchfließt der Huang He von der Quelle bis zur Mündung?",a:"Hochland von Tibet → Lössbergland (Lössplateau) → Große Ebene (Nordchinesische Tiefebene) → Bohai-Meer",k:[["tibet"],["loess"],["ebene","tiefebene","tiefland"]]},
+ {id:"hh19",t:"hh",src:"w",q:"Warum gilt das Gebiet am Huang He als „Wiege der chinesischen Kultur“?",a:"Die fruchtbaren Lössböden und das Flusswasser ermöglichten schon sehr früh Ackerbau – hier entstanden frühe chinesische Siedlungen und Reiche.",k:["fruchtbar","ackerbau","landwirtschaft"]},
+ {id:"hh20",t:"hh",src:"w",q:"Hat der Huang He immer an derselben Stelle gemündet?",a:"Nein. Durch Dammbrüche hat er seinen Unterlauf oft verlagert; die Mündung lag mal nördlich, mal südlich der Halbinsel Shandong (letzte große Verlagerung 1855).",k:["nein","verlager"]},
+
+ // ===== BEVÖLKERUNGSENTWICKLUNG =====
+ {id:"be1",t:"be",src:"h",q:"In welchem Jahr wurde die Volksrepublik China gegründet?",a:"1949",k:["1949"]},
+ {id:"be2",t:"be",src:"h",q:"Warum wuchs die Bevölkerung nach 1949 so schnell?",a:"Mit der wirtschaftlichen Entwicklung verbesserten sich medizinische Versorgung und Ernährung → Sterberate sank, Geburtenrate blieb hoch, Lebenserwartung stieg.",k:[["sterbe"],["geburt"]]},
+ {id:"be3",t:"be",src:"h",q:"Was geschah um 1960 in China (sieht man im Diagramm)?",a:"Eine große Hungersnot: Die Sterberate stieg stark an, die Geburtenrate fiel. Danach stieg die Geburtenrate wieder stark an.",k:["hunger"]},
+ {id:"be4",t:"be",src:"w",q:"Wie hieß die politische Kampagne, die zur Hungersnot 1959–1961 führte?",a:"Der „Große Sprung nach vorn“ (unter Mao Zedong)",k:["grosse sprung","sprung"]},
+ {id:"be5",t:"be",src:"h",q:"Wann wurde die Ein-Kind-Politik eingeführt?",a:"1980 (laut deinem Hefter; teils wird auch 1979 genannt)",k:["1980","1979"]},
+ {id:"be6",t:"be",src:"h",q:"Warum führte China die Ein-Kind-Politik ein?",a:"Man befürchtete, dass die Zunahme der Bevölkerung die Entwicklung des Landes und die verbesserten Lebensverhältnisse gefährden könnte.",k:["entwicklung","lebensverhaeltnis","wachstum","zunahme"]},
+ {id:"be7",t:"be",src:"h",q:"Welche Vergünstigungen bekamen Paare mit nur einem Kind?",a:"Kostenlose medizinische Betreuung, höhere Altersversorgung, Prämien, Bevorzugung bei Wohnungen sowie bei Kindergarten- und Schulplätzen",k:["medizin","praemie","wohnung","alters","schul","kindergarten"]},
+ {id:"be8",t:"be",src:"h",q:"Welche drei Probleme entstanden durch die Ein-Kind-Politik?",a:"Überalterung, Belastung des Rentensystems, Veränderung der Bevölkerungsstruktur",k:[["ueberalter","alter"],["rente"],["struktur"]]},
+ {id:"be9",t:"be",src:"h",q:"Wann wurde die Zwei-Kind-Politik eingeführt – und mit welchem Ergebnis?",a:"2016. Nach einem kurzen Anstieg fiel die Geburtenrate weiter.",k:["2016"]},
+ {id:"be10",t:"be",src:"h",q:"Was ist die Drei-Kind-Politik?",a:"Seit 2021 dürfen verheiratete Paare drei Kinder bekommen; frühere Beschränkungen wurden per Gesetz aufgehoben. Ziel: die viel zu niedrige Geburtenrate anheben. Ob es hilft, ist ungewiss.",k:["2021","drei"]},
+ {id:"be11",t:"be",src:"h",q:"Nenne die vier Gründe, warum viele Familien heute nur ein Kind möchten.",a:"Zeitaufwand, finanzielle Belastung (Ernährung, Kleidung, Bildung), Wohnraum (wenig Platz, hohe Kosten), Lebensstandard (eigenen halten + Kind gute Chancen geben)",k:[["zeit"],["finanz","kosten","geld"],["wohn"],["lebensstandard","standard"]]},
+ {id:"be12",t:"be",src:"w",q:"Was ist die Geburtenrate?",a:"Zahl der Lebendgeborenen pro 1 000 Einwohner in einem Jahr (in ‰)",k:["1000","1 000","promille"]},
+ {id:"be13",t:"be",src:"w",q:"Was ist die Sterberate?",a:"Zahl der Gestorbenen pro 1 000 Einwohner in einem Jahr (in ‰)",k:["1000","1 000","promille"]},
+ {id:"be14",t:"be",src:"w",q:"Wie berechnet man das natürliche Bevölkerungswachstum?",a:"Geburtenrate minus Sterberate",k:[["geburt"],["sterbe"]]},
+ {id:"be15",t:"be",src:"w",q:"Wie viele Einwohner hatte China Ende 2025?",a:"rund 1,405 Milliarden (ca. 3,4 Mio. weniger als im Vorjahr)",k:["1,4","1.4","1,405","1405","14 milliarden","1 4"]},
+ {id:"be16",t:"be",src:"w",q:"Seit wann schrumpft Chinas Bevölkerung?",a:"Seit 2022 (2025 war das vierte Jahr in Folge mit Rückgang)",k:["2022"]},
+ {id:"be17",t:"be",src:"w",q:"Welches Land hat China 2023 als bevölkerungsreichstes Land überholt?",a:"Indien",k:["indien"]},
+ {id:"be18",t:"be",src:"w",q:"Wie hoch war Chinas Geburtenrate 2025?",a:"5,63 Geburten je 1 000 Einwohner – der niedrigste Wert seit 1949 (nur 7,92 Mio. Geburten, aber 11,31 Mio. Sterbefälle)",k:["5,63","5.63","5 63","563"]},
+ {id:"be19",t:"be",src:"h",q:"Was bedeutet Überalterung?",a:"Der Anteil älterer Menschen an der Bevölkerung wird immer größer, der Anteil junger Menschen immer kleiner.",k:[["aelter","alte","senior"],["anteil","mehr","groesser"]]},
+ {id:"be20",t:"be",src:"w",q:"Was tut China gegen die Belastung des Rentensystems?",a:"Das Renteneintrittsalter wird schrittweise angehoben (für Männer z. B. von 60 auf 63 Jahre).",k:["rentenalter","renteneintritt","anheben","angehoben","laenger arbeiten"]},
+
+ // ===== BEVÖLKERUNGSSTRUKTUR =====
+ {id:"bs1",t:"bs",src:"h",q:"Was zeigt ein Bevölkerungsdiagramm?",a:"Den Altersaufbau einer Bevölkerung, getrennt nach Männern und Frauen. Es spiegelt auch geschichtliche Ereignisse und ermöglicht Prognosen für die Zukunft.",k:[["alter"],["mann","maenner","geschlecht","frau"]]},
+ {id:"bs2",t:"bs",src:"h",q:"Welche anderen Namen gibt es für Bevölkerungsdiagramme?",a:"Altersstrukturdiagramm (auch: Alterspyramide)",k:["altersstruktur","alterspyramide"]},
+ {id:"bs3",t:"bs",src:"h",q:"Welche drei Grundformen von Bevölkerungsdiagrammen gibt es?",a:"Pyramide, Bienenkorb (Glocke), Urne",k:[["pyramide"],["bienenkorb","glocke"],["urne"]]},
+ {id:"bs4",t:"bs",src:"h",q:"Pyramide – was zeigt sie und welche Entwicklung?",a:"Jedes Jahr werden mehr Kinder geboren, die Lebenserwartung ist gering (nach oben immer weniger Menschen) → Bevölkerungswachstum",k:["wachstum","waechst"]},
+ {id:"bs5",t:"bs",src:"h",q:"Bienenkorb – was zeigt er und welche Entwicklung?",a:"Die Zahl der Geburten nimmt ab bzw. bleibt etwa gleich, breiter abgeflachter oberer Teil → Lebenserwartung steigt → Stagnation (Stillstand)",k:["stagnation","stillstand","gleich"]},
+ {id:"bs6",t:"bs",src:"h",q:"Urne – was zeigt sie und welche Entwicklung?",a:"Von Jahr zu Jahr weniger Kinder, hohe Lebenserwartung, mehr ältere Menschen als Kinder und Jugendliche → Bevölkerungsrückgang (Schrumpfung)",k:["rueckgang","schrumpf","abnahme","sinkt"]},
+ {id:"bs7",t:"bs",src:"h",q:"Welche drei Altersgruppen unterscheidet man beim Auswerten?",a:"Kinder und Jugendliche (0–14 J.), Erwerbsfähige (15–64 J.), ältere Bevölkerung (65 J. und älter)",k:[["0","14","kinder"],["15","64","erwerb"],["65","aelter","alte"]]},
+ {id:"bs8",t:"bs",src:"h",q:"Wie heißen die 4 Schritte zum Auswerten eines Bevölkerungsdiagramms?",a:"1. Sich orientieren  2. Ablesen und Berechnen  3. Beschreiben  4. Schlussfolgern",k:[["orient"],["ablesen","berechn"],["beschreib"],["schluss"]]},
+ {id:"bs9",t:"bs",src:"h",q:"Schritt 1 „Sich orientieren“ – was machst du?",a:"Land und Jahr feststellen; x-Achse prüfen (absolute Zahlen oder Prozent); ggf. Gesamtbevölkerung angeben",k:[["land","jahr"],["achse","prozent","absolut"]]},
+ {id:"bs10",t:"bs",src:"h",q:"Schritt 2 „Ablesen und Berechnen“ – was machst du?",a:"Altersaufbau ablesen (Anteile 0–14, 15–64, 65+) und Anteil der Geschlechter je Gruppe und gesamt (mehr Männer oder mehr Frauen?)",k:[["alter","anteil"],["geschlecht","maenner","frauen"]]},
+ {id:"bs11",t:"bs",src:"h",q:"Schritt 3 „Beschreiben“ – was machst du?",a:"Altersmäßige Gliederung beschreiben, Besonderheiten und größere Abweichungen einzelner Alters- und Geschlechtsgruppen erfassen; Diagramm einer Grundform zuordnen",k:[["besonder","abweich","gliederung"],["form","zuordnen","pyramide","urne","bienenkorb"]]},
+ {id:"bs12",t:"bs",src:"h",q:"Schritt 4 „Schlussfolgern“ – was machst du?",a:"Ableiten, wie sich die Bevölkerung entwickelt (Wachstum, Stagnation, Schrumpfung) und Folgen der Altersstruktur aufzeigen (Nahrung, Schulen, Arbeitsplätze, Seniorenheime, Sozial- und Gesundheitssystem …)",k:[["wachstum","stagnation","schrumpf","entwick"],["folge","schul","arbeit","senior","rente"]]},
+ {id:"bs13",t:"bs",src:"h",q:"Was ist auf der x-Achse und was auf der y-Achse eines Bevölkerungsdiagramms dargestellt?",a:"x-Achse: Anzahl bzw. Anteil der Menschen (absolute Zahlen oder Prozent), links Männer, rechts Frauen. y-Achse: Altersstufen (meist in Fünfjahresschritten)",k:[["anzahl","anteil","prozent","absolut"],["alter"]]},
+ {id:"bs14",t:"bs",src:"h",q:"Nenne Folgen der Altersstruktur, die du bei Schritt 4 aufzeigen kannst.",a:"Versorgung mit Nahrungsmitteln, Bedarf an Schulen und Arbeitsplätzen, Seniorenheime, Versorgung der Nicht-Erwerbstätigen, Auswirkungen auf Gesundheits- und Sozialsystem",k:["schul","arbeitsplae","senior","nahrung","rente","gesundheit","sozial"]},
+ {id:"bs15",t:"bs",src:"h",q:"Indien 2021: Wie viele Einwohner und welches Land/Jahr zeigt das Diagramm im Hefter?",a:"Indien, 2021, Gesamtbevölkerung 1 393 409 032 (≈ 1,39 Mrd.)",k:["1,39","1.39","1393","1 393","1,4","1.4"]},
+ {id:"bs16",t:"bs",src:"h",q:"Indien 2021: Wie groß ist der Anteil der 0–14-Jährigen (aus deiner Tabelle)?",a:"8,4 % + 8,4 % + 9,0 % = 25,8 % (gut ein Viertel)",k:["25,8","25.8","258","26","viertel"]},
+ {id:"bs17",t:"bs",src:"w",q:"Indien 2021: Welche Grundform hat das Diagramm ungefähr?",a:"Pyramide – die untersten Altersgruppen (0–9 J.) sind aber schon etwas schmaler als die 10–24-Jährigen → Übergang zum Bienenkorb. Bevölkerung wächst noch, aber langsamer.",k:["pyramide"]},
+ {id:"bs18",t:"bs",src:"h",q:"Welche Folgen hat es, wenn es immer mehr Ältere und weniger Kinder gibt (deine Schlussfolgerung)?",a:"Mehr alte Menschen, weniger Geburten → es werden mehr Seniorenheime gebraucht, aber weniger Schulen und Kindergärten; Rentensystem wird stärker belastet.",k:["senior","schul","kindergarten","rente","pflege"]},
+ {id:"bs19",t:"bs",src:"h",q:"Wie hat sich Chinas Altersstruktur 1990–2020 verändert (Säulendiagramm im Hefter)?",a:"Der Anteil der 0–14-Jährigen ist deutlich gesunken (von knapp 30 % auf unter 20 %), der Anteil der über 65-Jährigen ist gestiegen. China entwickelt sich Richtung Urnenform.",k:[["kinder","0","14","jung"],["alt","65","senior","gestiegen","steigt"]]},
+ {id:"bs20",t:"bs",src:"h",q:"Wozu braucht man Kenntnisse über die Altersstruktur?",a:"Für Planungen: Müssen weitere Schulen gebaut werden? Braucht man mehr altersgerechte Wohnungen? Reichen die Arbeitsplätze für alle?",k:["schul","wohnung","arbeitsplae","plan"]},
+
+ // ===== BEVÖLKERUNGSVERTEILUNG =====
+ {id:"bv1",t:"bv",src:"h",q:"Wie ist die Bevölkerung in China verteilt?",a:"Sehr ungleich: Der Osten ist dicht besiedelt, der Westen nur dünn.",k:[["ungleich"],["osten","ost"]]},
+ {id:"bv2",t:"bv",src:"h",q:"Durch welche zwei Gruppen von Faktoren wird die Bevölkerungsverteilung Chinas beeinflusst?",a:"Durch naturräumliche Voraussetzungen und durch die wirtschaftliche Entwicklung (menschliche Nutzung und Besiedlung)",k:[["natur"],["wirtschaft"]]},
+ {id:"bv3",t:"bv",src:"h",q:"Wie ist das Relief im Osten Chinas?",a:"Tiefland, Bergland und Becken mit geringer Höhenlage",k:["tiefland","becken","gering"]},
+ {id:"bv4",t:"bv",src:"h",q:"Wie ist das Relief im Westen Chinas?",a:"Ausgedehntes Hochland und Gebirge (z. B. Hochland von Tibet)",k:["hochland","gebirge"]},
+ {id:"bv5",t:"bv",src:"h",q:"Niederschlag und Gewässer im Osten?",a:"Vergleichsweise hohe Jahresniederschläge, breite Ströme",k:[["hoch","viel"],["niederschlag","regen","stroem","fluesse"]]},
+ {id:"bv6",t:"bv",src:"h",q:"Niederschlag und Gewässer im Westen?",a:"Vergleichsweise geringe Jahresniederschläge, Quellgebiet von Flüssen",k:[["gering","wenig","trocken"],["quell","niederschlag"]]},
+ {id:"bv7",t:"bv",src:"h",q:"Landwirtschaft: Wo liegt Ackerland/Bewässerungsland, wo kaum nutzbare Fläche?",a:"Ackerland und Bewässerungsland im Osten; landwirtschaftlich kaum nutzbare Flächen im Westen",k:[["osten","ost"],["westen","west"]]},
+ {id:"bv8",t:"bv",src:"h",q:"Wo konzentrieren sich Großstädte, Ballungsräume und Arbeitsplätze?",a:"Im Osten (besonders an der Küste)",k:["osten","ost","kueste"]},
+ {id:"bv9",t:"bv",src:"h",q:"Fehlender Begriff (AB 03): Relief und Wasserverfügbarkeit beeinflussen die landwirtschaftliche Nutzung und damit die …?",a:"Siedlungsentwicklung",k:["siedlungsentwicklung"]},
+ {id:"bv10",t:"bv",src:"h",q:"Fehlender Begriff (AB 03): Wirtschaftliche Faktoren wie das … fördern zusätzlich die Konzentration der Bevölkerung in Städten.",a:"Arbeitsplatzangebot",k:["arbeitsplatzangebot","arbeitsplatz"]},
+ {id:"bv11",t:"bv",src:"w",q:"Was ist die Hu-Linie (Heihe-Tengchong-Linie)?",a:"Eine gedachte Linie von Heihe (Nordosten) nach Tengchong (Südwesten). Östlich davon leben ca. 94 % der Bevölkerung auf nur ca. 43 % der Fläche.",k:["heihe","tengchong","94","linie"]},
+ {id:"bv12",t:"bv",src:"w",q:"Nenne drei große Ballungsräume im Osten Chinas.",a:"Z. B. Peking–Tianjin, Shanghai/Jangtsekiang-Delta, Perlflussdelta (Guangzhou, Shenzhen, Hongkong)",k:[["peking","beijing","shanghai","perlfluss","guangzhou","shenzhen","hongkong","tianjin"]]},
+ {id:"bv13",t:"bv",src:"w",q:"Warum ist der Westen Chinas so dünn besiedelt?",a:"Hochgebirge und Hochland (Tibet), Wüsten (Taklamakan, Gobi), wenig Niederschlag, kalt bzw. trocken → kaum Landwirtschaft, wenige Arbeitsplätze",k:["hochland","gebirge","trocken","wueste","niederschlag","kalt"]},
+ {id:"bv14",t:"bv",src:"w",q:"Wie viel Prozent der Chinesen lebten 2025 in Städten?",a:"Etwa 68 % (2005 waren es erst ca. 43 %)",k:["68"]},
+ {id:"bv15",t:"bv",src:"w",q:"Woher kommt der hohe Niederschlag im Osten Chinas?",a:"Vom Sommermonsun, der feuchte Luft vom Meer ins Land bringt",k:["monsun"]},
+ {id:"bv16",t:"bv",src:"h",q:"Fasse in einem Satz zusammen: Warum leben so viele Menschen im Osten?",a:"Flaches Land, viel Niederschlag und große Flüsse ermöglichen Landwirtschaft und Siedlungen; dazu kommen Großstädte mit vielen Arbeitsplätzen in Industrie und Dienstleistung.",k:[["flach","tiefland","niederschlag","fluss","wasser"],["arbeit","stadt","staedte","industrie"]]}
+];
+
+/* ---------- Multiple Choice: o[0] ist immer richtig (wird gemischt) ---------- */
+const MC = [
+ {id:"m1",t:"hh",src:"h",q:"Was bedeutet „Huang He“?",o:["Gelber Fluss","Langer Fluss","Roter Drache","Großer Strom"],e:"Huang = gelb, He = Fluss."},
+ {id:"m2",t:"hh",src:"w",q:"Woher hat der Huang He seine gelbe Farbe?",o:["Von mitgeführtem Löss","Von Algen","Von gelbem Gestein im Flussbett","Von Industrieabwässern"],e:"Er trägt im Lössbergland riesige Mengen Löss ab und transportiert ihn als Schwebstoffe."},
+ {id:"m3",t:"hh",src:"h",q:"Wie nennt man Löss, der vom Wind abgelagert wurde?",o:["Fluglöss","Schwemmlöss","Windsand","Flusslöss"],e:"Fluglöss = vom Wind herangeweht. Schwemmlöss = vom Fluss angeschwemmt."},
+ {id:"m4",t:"hh",src:"h",q:"Was ist ein Dammuferfluss?",o:["Ein Fluss, der höher als seine Umgebung zwischen Dämmen fließt","Ein Fluss, der in einem Stausee endet","Ein Fluss mit natürlichen Sandbänken","Ein Fluss, der unter der Erde fließt"],e:"Ablagerungen heben das Flussbett, die Menschen erhöhen die Dämme – der Fluss liegt schließlich über dem Umland."},
+ {id:"m5",t:"hh",src:"w",q:"Warum lagert der Huang He im Unterlauf so viel ab?",o:["Geringes Gefälle – das Wasser fließt langsamer","Weil es dort mehr regnet","Weil das Wasser dort gefriert","Weil dort Staudämme fehlen"],e:"Weniger Gefälle → geringere Fließgeschwindigkeit → weniger Transportkraft → Ablagerung."},
+ {id:"m6",t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",o:["Bohai-Meer (Gelbes Meer)","Südchinesisches Meer","Ostchinesisches Meer","Japanisches Meer"],e:"Er mündet in der Provinz Shandong in den Golf von Bohai."},
+ {id:"m7",t:"hh",src:"w",q:"Wo entspringt der Huang He?",o:["Im Hochland von Tibet","In der Wüste Gobi","Im Himalaya in Nepal","In der Mongolei"],e:"Im Bayan-Har-Gebirge in der Provinz Qinghai (Hochland von Tibet)."},
+ {id:"m8",t:"hh",src:"h",q:"Wie entsteht eine Aufschüttungsebene?",o:["Durch Ablagerung von Flussmaterial über lange Zeit","Durch Hebung der Erdkruste","Durch Gletscher","Durch Vulkanausbrüche"],e:"Beim Huang He: Schwemmlöss wird bei Überschwemmungen großflächig abgelagert → Große Ebene."},
+ {id:"m9",t:"hh",src:"w",q:"Welcher Beiname beschreibt die Gefahr des Huang He?",o:["Kummer Chinas","Stolz Chinas","Herz Chinas","Mutter des Meeres"],e:"Wegen der vielen Überschwemmungskatastrophen nennt man ihn „Kummer Chinas“."},
+ {id:"m10",t:"be",src:"h",q:"Was geschah nach 1949 mit der Sterberate in China?",o:["Sie sank","Sie stieg stark","Sie blieb gleich","Sie wurde nicht erfasst"],e:"Bessere medizinische Versorgung und Ernährung → Sterberate sank (Ausnahme: Hungersnot um 1960)."},
+ {id:"m11",t:"be",src:"h",q:"Wann wurde die Ein-Kind-Politik eingeführt?",o:["1980","1949","1960","2016"],e:"1980 laut Hefter (manche Quellen nennen 1979)."},
+ {id:"m12",t:"be",src:"h",q:"Was war KEINE Vergünstigung für Ein-Kind-Familien?",o:["Ein kostenloses Auto","Kostenlose medizinische Betreuung","Höhere Altersversorgung","Bevorzugung bei Wohnungen"],e:"Vergünstigungen: medizinische Betreuung, Altersversorgung, Prämien, Wohnungen, Kindergarten- und Schulplätze."},
+ {id:"m13",t:"be",src:"h",q:"Seit wann gilt die Drei-Kind-Politik?",o:["2021","2016","2010","1980"],e:"2016 kam die Zwei-Kind-Politik, 2021 die Drei-Kind-Politik."},
+ {id:"m14",t:"be",src:"h",q:"Was passierte nach Einführung der Zwei-Kind-Politik 2016?",o:["Kurzer Anstieg, dann fiel die Geburtenrate weiter","Die Geburtenrate verdoppelte sich","Die Bevölkerung halbierte sich","Nichts – sie wurde sofort abgeschafft"],e:"Nur kurzer Effekt – die Geburtenrate sank danach weiter."},
+ {id:"m15",t:"be",src:"h",q:"Welches Problem ist eine Folge der Ein-Kind-Politik?",o:["Überalterung","Zu viele Schulen","Zu viele junge Arbeitskräfte","Zu hohe Geburtenrate"],e:"Probleme: Überalterung, Belastung des Rentensystems, veränderte Bevölkerungsstruktur."},
+ {id:"m16",t:"be",src:"w",q:"Welches Land ist seit 2023 das bevölkerungsreichste der Welt?",o:["Indien","China","USA","Indonesien"],e:"Indien hat China 2023 überholt."},
+ {id:"m17",t:"be",src:"w",q:"Wie entwickelt sich Chinas Einwohnerzahl seit 2022?",o:["Sie sinkt","Sie steigt stark","Sie bleibt genau gleich","Sie verdoppelt sich"],e:"2025 war das vierte Jahr in Folge mit Rückgang (ca. 1,405 Mrd.)."},
+ {id:"m18",t:"be",src:"h",q:"Was ist KEIN Grund, warum Familien heute nur ein Kind wollen?",o:["Ein-Kind-Gesetz gilt noch","Hohe Kosten für Bildung","Begrenzter Wohnraum","Zeitaufwand für Erziehung"],e:"Das Gesetz ist aufgehoben – Gründe sind Zeit, Geld, Wohnraum und Lebensstandard."},
+ {id:"m19",t:"bs",src:"h",q:"Welche Form steht für Bevölkerungswachstum?",o:["Pyramide","Urne","Bienenkorb","Säule"],e:"Breite Basis: jedes Jahr mehr Kinder."},
+ {id:"m20",t:"bs",src:"h",q:"Welche Form steht für Bevölkerungsrückgang?",o:["Urne","Pyramide","Bienenkorb","Dreieck"],e:"Schmale Basis: weniger Kinder, mehr Ältere."},
+ {id:"m21",t:"bs",src:"h",q:"Welche Form steht für Stagnation?",o:["Bienenkorb","Pyramide","Urne","Trichter"],e:"Etwa gleich breite Basis, oben abgeflacht – Lebenserwartung steigt."},
+ {id:"m22",t:"bs",src:"h",q:"Welche Altersgruppe zählt zu den Erwerbsfähigen?",o:["15–64 Jahre","0–14 Jahre","18–60 Jahre","65 Jahre und älter"],e:"0–14 Kinder/Jugendliche, 15–64 Erwerbsfähige, 65+ ältere Bevölkerung."},
+ {id:"m23",t:"bs",src:"h",q:"Was ist der 1. Schritt beim Auswerten eines Bevölkerungsdiagramms?",o:["Sich orientieren","Schlussfolgern","Beschreiben","Ablesen und Berechnen"],e:"Orientieren → Ablesen/Berechnen → Beschreiben → Schlussfolgern."},
+ {id:"m24",t:"bs",src:"h",q:"Was prüfst du an der x-Achse?",o:["Ob absolute Zahlen oder Prozent dargestellt sind","Die Altersstufen","Das Jahr","Den Namen des Landes"],e:"Die y-Achse zeigt die Altersstufen; die x-Achse Anzahl oder Anteil."},
+ {id:"m25",t:"bs",src:"h",q:"Indien 2021: Anteil der 0–14-Jährigen?",o:["ca. 26 %","ca. 10 %","ca. 50 %","ca. 67 %"],e:"8,4 + 8,4 + 9,0 = 25,8 %."},
+ {id:"m26",t:"bs",src:"h",q:"Ein Land hat viel mehr Ältere als Kinder. Was wird künftig mehr gebraucht?",o:["Seniorenheime","Kindergärten","Grundschulen","Geburtskliniken"],e:"Urnenform → mehr Pflege und Seniorenheime, weniger Schulen und Kindergärten."},
+ {id:"m27",t:"bv",src:"h",q:"Welcher Teil Chinas ist dicht besiedelt?",o:["Der Osten","Der Westen","Der Norden","Das Zentrum Tibets"],e:"Tiefland, Niederschlag, Ackerland, Städte und Arbeitsplätze liegen im Osten."},
+ {id:"m28",t:"bv",src:"h",q:"Welches Merkmal trifft auf den Westen Chinas zu?",o:["Ausgedehntes Hochland und Gebirge","Breite Ströme","Konzentration vieler Großstädte","Viel Bewässerungsland"],e:"Der Westen: Hochland/Gebirge, wenig Niederschlag, Quellgebiete, kaum nutzbare Flächen."},
+ {id:"m29",t:"bv",src:"h",q:"Welcher Begriff fehlt? „… beeinflussen die landwirtschaftliche Nutzung und damit die ____.“",o:["Siedlungsentwicklung","Geburtenrate","Arbeitsplatzangebot","Industrie"],e:"Richtig ist Siedlungsentwicklung (AB 03)."},
+ {id:"m30",t:"bv",src:"h",q:"Welcher Begriff fehlt? „Wirtschaftliche Faktoren wie das ____ fördern die Konzentration der Bevölkerung in Städten.“",o:["Arbeitsplatzangebot","Relief","Niederschlag","Quellgebiet"],e:"Richtig ist Arbeitsplatzangebot (AB 03)."},
+ {id:"m31",t:"bv",src:"w",q:"Wie viel Prozent der Bevölkerung leben östlich der Hu-Linie?",o:["ca. 94 %","ca. 50 %","ca. 25 %","ca. 70 %"],e:"Ca. 94 % der Menschen auf ca. 43 % der Fläche."},
+ {id:"m32",t:"bv",src:"h",q:"Wo liegen die Quellgebiete der großen Flüsse Chinas?",o:["Im Westen","Im Osten","An der Küste","In der Großen Ebene"],e:"Im Hochland des Westens (z. B. Tibet) – z. B. Huang He und Jangtsekiang."}
+];
+
+/* ---------- Richtig / Falsch ---------- */
+const TF = [
+ {id:"t1",t:"hh",src:"h",s:"Schwemmlöss wird vom Wind abgelagert.",v:false,e:"Falsch – das ist Fluglöss. Schwemmlöss wird vom Fluss angeschwemmt."},
+ {id:"t2",t:"hh",src:"h",s:"Ein Dammuferfluss fließt höher als seine Umgebung.",v:true,e:"Richtig – zwischen Dämmen, über dem Umland."},
+ {id:"t3",t:"hh",src:"w",s:"Der Huang He ist der längste Fluss Chinas.",v:false,e:"Falsch – er ist der zweitlängste, der längste ist der Jangtsekiang."},
+ {id:"t4",t:"hh",src:"w",s:"Im Unterlauf hat der Huang He ein starkes Gefälle.",v:false,e:"Falsch – das Gefälle ist gering, deshalb lagert er ab."},
+ {id:"t5",t:"hh",src:"h",s:"Bei Dammbrüchen kann der Huang He seinen Lauf verlagern.",v:true,e:"Richtig – das ist in der Geschichte oft passiert."},
+ {id:"t6",t:"hh",src:"w",s:"Das Delta des Huang He wächst durch Ablagerungen ins Meer hinaus.",v:true,e:"Richtig – im Mündungsgebiet entsteht ständig neues Land."},
+ {id:"t7",t:"hh",src:"w",s:"Löss ist ein grober, unfruchtbarer Kies.",v:false,e:"Falsch – Löss ist sehr feiner, fruchtbarer Gesteinsstaub."},
+ {id:"t8",t:"hh",src:"h",s:"Die Große Ebene ist eine Aufschüttungsebene.",v:true,e:"Richtig – aufgebaut aus Schwemmlöss des Huang He."},
+ {id:"t9",t:"be",src:"h",s:"Nach 1949 sank die Geburtenrate stark, deshalb wuchs die Bevölkerung.",v:false,e:"Falsch – die Sterberate sank, die Geburtenrate blieb hoch."},
+ {id:"t10",t:"be",src:"h",s:"Um 1960 stieg die Sterberate wegen einer Hungersnot stark an.",v:true,e:"Richtig – danach stieg die Geburtenrate wieder stark an."},
+ {id:"t11",t:"be",src:"h",s:"Ein-Kind-Familien wurden bei Kindergarten- und Schulplätzen bevorzugt.",v:true,e:"Richtig – auch bei Wohnungen, Altersversorgung, Prämien und Medizin."},
+ {id:"t12",t:"be",src:"h",s:"Durch die Zwei-Kind-Politik stieg die Geburtenrate dauerhaft an.",v:false,e:"Falsch – nur kurzer Anstieg, dann fiel sie weiter."},
+ {id:"t13",t:"be",src:"h",s:"Die Drei-Kind-Politik gilt seit 2021.",v:true,e:"Richtig."},
+ {id:"t14",t:"be",src:"h",s:"Eine Folge der Ein-Kind-Politik ist die Belastung des Rentensystems.",v:true,e:"Richtig – immer weniger Junge müssen immer mehr Rentner versorgen."},
+ {id:"t15",t:"be",src:"w",s:"Chinas Bevölkerung wächst seit 2022 wieder.",v:false,e:"Falsch – sie schrumpft seit 2022."},
+ {id:"t16",t:"be",src:"h",s:"Hohe Kosten für Bildung sind ein Grund für Ein-Kind-Familien heute.",v:true,e:"Richtig – finanzielle Belastung."},
+ {id:"t17",t:"bs",src:"h",s:"Bei der Urne gibt es mehr Kinder als ältere Menschen.",v:false,e:"Falsch – bei der Urne gibt es mehr Ältere als Kinder."},
+ {id:"t18",t:"bs",src:"h",s:"Die Pyramide zeigt eine geringe Lebenserwartung.",v:true,e:"Richtig – nach oben werden es immer weniger Menschen."},
+ {id:"t19",t:"bs",src:"h",s:"Im Bevölkerungsdiagramm sind auf der y-Achse die Altersstufen dargestellt.",v:true,e:"Richtig – meist in Fünfjahresschritten."},
+ {id:"t20",t:"bs",src:"h",s:"Erwerbsfähige sind Menschen zwischen 18 und 60 Jahren.",v:false,e:"Falsch – im Unterricht: 15–64 Jahre."},
+ {id:"t21",t:"bs",src:"h",s:"„Schlussfolgern“ ist der letzte Schritt beim Auswerten.",v:true,e:"Richtig – Schritt 4."},
+ {id:"t22",t:"bs",src:"h",s:"Bevölkerungsdiagramme spiegeln auch geschichtliche Ereignisse wider.",v:true,e:"Richtig – z. B. Hungersnöte oder Kriege als „Einschnitte“."},
+ {id:"t23",t:"bs",src:"h",s:"Chinas Anteil der 0–14-Jährigen ist von 1990 bis 2020 gestiegen.",v:false,e:"Falsch – er ist deutlich gesunken."},
+ {id:"t24",t:"bv",src:"h",s:"Ackerland und Bewässerungsland liegen überwiegend im Westen Chinas.",v:false,e:"Falsch – im Osten. Im Westen sind Flächen kaum landwirtschaftlich nutzbar."},
+ {id:"t25",t:"bv",src:"h",s:"Im Osten Chinas gibt es vergleichsweise hohe Jahresniederschläge.",v:true,e:"Richtig – dazu breite Ströme."},
+ {id:"t26",t:"bv",src:"h",s:"Großstädte und Ballungsräume konzentrieren sich im Westen.",v:false,e:"Falsch – im Osten."},
+ {id:"t27",t:"bv",src:"h",s:"Die Bevölkerungsverteilung hängt von Naturraum UND Wirtschaft ab.",v:true,e:"Richtig – naturräumliche Voraussetzungen und wirtschaftliche Entwicklung."},
+ {id:"t28",t:"bv",src:"h",s:"Im Westen Chinas liegen die Quellgebiete vieler Flüsse.",v:true,e:"Richtig."}
+];
+
+/* ---------- Lückentexte: {{Lösung|Alternative}} ---------- */
+const GAPS = [
+ {id:"g1",t:"hh",src:"w",title:"Entstehung der Aufschüttungsebene am Huang He (Musterlösung)",text:"Aus den Wüsten und Steppen Zentralasiens weht der Wind feinen Staub nach China. Dort lagert er sich als {{Fluglöss}} ab und bildet das Lössbergland. Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe – deshalb ist das Wasser {{gelb}}. Im Unterlauf hat der Fluss nur noch ein geringes {{Gefälle}}, er fließt langsamer und lagert den Löss als {{Schwemmlöss}} ab. Dadurch erhöht sich das Flussbett ständig. Die Menschen bauen immer höhere {{Dämme|Deiche}}, sodass der Fluss schließlich höher als seine Umgebung fließt – er wird zum {{Dammuferfluss}}. Brechen bei Hochwasser die Dämme, kommt es zu verheerenden {{Überschwemmungen|Überschwemmung}}; der Fluss verlagert oft seinen Lauf und lagert Schwemmlöss auf großen Flächen ab. Über Jahrtausende entsteht so eine {{Aufschüttungsebene}}, die Große Ebene. Im {{Mündungsgebiet}} am Bohai-Meer wächst durch die Ablagerungen ein Delta immer weiter ins Meer hinaus."},
+ {id:"g2",t:"be",src:"h",title:"Bevölkerungsentwicklung in China (Hefter)",text:"Nach der Gründung der Volksrepublik China im Jahr {{1949}} wuchs die Einwohnerzahl schnell, da sich die medizinische Versorgung und die {{Ernährung}} verbesserten. Die {{Sterberate}} sank, während die {{Geburtenrate}} auf hohem Niveau blieb und die {{Lebenserwartung}} stieg. Um 1960 stieg die Sterberate wegen einer {{Hungersnot}} kurzzeitig stark an. {{1980}} führte China die {{Ein-Kind-Politik|Einkindpolitik|Ein Kind Politik}} ein. Paare mit nur einem Kind erhielten {{Vergünstigungen}} wie kostenlose medizinische Betreuung, eine höhere Altersversorgung und Prämien. Die Geburtenrate konnte gesenkt werden, doch es entstanden neue Probleme: {{Überalterung}}, Belastung des {{Rentensystems}} und eine Veränderung der Bevölkerungsstruktur. {{2016}} wurde die Zwei-Kind-Politik ausgerufen. Seit {{2021}} dürfen verheiratete Paare {{drei|3}} Kinder bekommen."},
+ {id:"g3",t:"be",src:"h",title:"Warum heute nur ein Kind? (Hefter)",text:"Viele Familien in China möchten heute nur ein Kind. Gründe sind der {{Zeitaufwand}} für Betreuung und Erziehung, die {{finanzielle}} Belastung durch hohe Kosten für Ernährung, Kleidung und {{Bildung}}, der begrenzte {{Wohnraum}} mit hohen Wohnkosten und der Wunsch, den eigenen {{Lebensstandard}} zu erhalten."},
+ {id:"g4",t:"bs",src:"h",title:"Grundformen von Bevölkerungsdiagrammen",text:"Die {{Pyramide}} steht für Bevölkerungswachstum: Jedes Jahr werden mehr Kinder geboren, die {{Lebenserwartung}} ist gering. Der {{Bienenkorb}} steht für {{Stagnation}}: Die Zahl der Geburten nimmt ab, der obere Teil ist breit und abgeflacht. Die {{Urne}} steht für Bevölkerungs{{rückgang}}: Es werden immer weniger Kinder geboren und es gibt mehr {{ältere}} Menschen als Kinder und Jugendliche."},
+ {id:"g5",t:"bs",src:"h",title:"Schrittfolge: Bevölkerungsdiagramm auswerten",text:"1. Schritt: Sich {{orientieren}} – Land und {{Jahr}} feststellen, die x-Achse prüfen (absolute Zahlen oder {{Prozent}}). 2. Schritt: {{Ablesen}} und Berechnen – Anteile der Kinder und Jugendlichen (0–{{14}} Jahre), der Erwerbsfähigen (15–{{64}} Jahre) und der älteren Bevölkerung (über 65 Jahre); Anteil der {{Geschlechter}}. 3. Schritt: {{Beschreiben}} – Besonderheiten und Abweichungen erfassen, Diagramm einer {{Form|Grundform}} zuordnen. 4. Schritt: {{Schlussfolgern}} – Entwicklung ableiten (Wachstum, Stagnation, Schrumpfung) und Folgen der Altersstruktur aufzeigen."},
+ {id:"g6",t:"bs",src:"h",title:"Indien 2021 – Orientierung (Hefter)",text:"Im Bevölkerungsdiagramm wird der Altersaufbau der Bevölkerung von {{Indien}} im Jahr {{2021}} gezeigt. Auf der x-Achse werden die {{relativen Anteile|Prozent|prozentualen Anteile}} der Bevölkerung nach Männern und Frauen aufgeteilt dargestellt. Die y-Achse bildet die Altersstufen in {{Fünfjahresschritten|5-Jahres-Schritten|Fünfjahresschritte}} ab. Der Anteil der Kinder und Jugendlichen beträgt etwa {{26|25,8}} %."},
+ {id:"g7",t:"bv",src:"h",title:"Bevölkerungsverteilung – AB 03 (Schlussfolgerung + Zusammenfassung)",text:"Die Bevölkerungsverteilung Chinas wird sowohl durch {{naturräumliche}} Voraussetzungen als auch durch die {{wirtschaftliche}} Entwicklung beeinflusst. Die {{ungleiche|ungleichmäßige}} Bevölkerungsverteilung Chinas ist auf das Zusammenwirken mehrerer Faktoren zurückzuführen. Relief und Wasserverfügbarkeit (durch Niederschlag oder das Gewässernetz) beeinflussen die Möglichkeiten der landwirtschaftlichen Nutzung und damit die {{Siedlungsentwicklung}}. Wirtschaftliche Faktoren wie das {{Arbeitsplatzangebot}} fördern zusätzlich die Konzentration der Bevölkerung in Städten."},
+ {id:"g8",t:"bv",src:"h",title:"Osten und Westen im Vergleich",text:"Im {{Osten}} Chinas findet man Tiefland, Bergland und Becken mit geringer Höhenlage, vergleichsweise hohe {{Niederschläge|Jahresniederschläge}} und breite {{Ströme}}. Hier gibt es viel {{Ackerland}} und Bewässerungsland sowie viele Großstädte und {{Ballungsräume}}. Im {{Westen}} liegen ausgedehntes {{Hochland}} und Gebirge, es fällt wenig Niederschlag und hier liegt das {{Quellgebiet}} vieler Flüsse. Große Flächen sind landwirtschaftlich kaum {{nutzbar}}."}
+];
+
+/* ---------- Reihenfolge ---------- */
+const ORDERS = [
+ {id:"o1",t:"hh",src:"w",title:"Entstehung der Aufschüttungsebene – bring die Schritte in die richtige Reihenfolge",items:[
+  "Der Wind weht feinen Staub aus den Wüsten und Steppen Zentralasiens heran.",
+  "Der Staub lagert sich als Fluglöss ab – das Lössbergland entsteht.",
+  "Der Huang He trägt den lockeren Löss ab und transportiert ihn (gelbes Wasser).",
+  "Im Unterlauf sinkt das Gefälle, das Wasser fließt langsamer.",
+  "Der Löss lagert sich als Schwemmlöss ab, das Flussbett steigt.",
+  "Die Menschen erhöhen die Dämme – der Fluss wird zum Dammuferfluss.",
+  "Dämme brechen – Überschwemmung, Schwemmlöss wird großflächig abgelagert.",
+  "Über Jahrtausende entsteht die Aufschüttungsebene, im Mündungsgebiet wächst das Delta."]},
+ {id:"o2",t:"hh",src:"w",title:"Der Weg des Huang He – von der Quelle bis zur Mündung",items:[
+  "Quelle im Hochland von Tibet (Qinghai)","Lössbergland (Lössplateau)","Große Ebene (Nordchinesische Tiefebene)","Mündung ins Bohai-Meer (Shandong)"]},
+ {id:"o3",t:"be",src:"h",title:"Zeitleiste der Bevölkerungsentwicklung",items:[
+  "1949 – Gründung der Volksrepublik China","um 1960 – Hungersnot, Sterberate steigt stark","1980 – Ein-Kind-Politik","2016 – Zwei-Kind-Politik","2021 – Drei-Kind-Politik","2022 – Bevölkerung beginnt zu schrumpfen 🌐","2023 – Indien überholt China 🌐"]},
+ {id:"o4",t:"bs",src:"h",title:"Schrittfolge zum Auswerten von Bevölkerungsdiagrammen",items:[
+  "Sich orientieren (Land, Jahr, x-Achse, Gesamtzahl)","Ablesen und Berechnen (Altersgruppen, Geschlechter)","Beschreiben (Besonderheiten, Grundform zuordnen)","Schlussfolgern (Entwicklung + Folgen)"]},
+ {id:"o5",t:"be",src:"h",title:"Ursache → Folge: Bevölkerungswachstum nach 1949",items:[
+  "Wirtschaftliche Entwicklung","Bessere medizinische Versorgung und Ernährung","Sterberate sinkt, Geburtenrate bleibt hoch","Lebenserwartung steigt","Großer Anstieg der Bevölkerung in kurzer Zeit"]}
+];
+
+/* ---------- Sortieren (Kategorien) ---------- */
+const SORTS = [
+ {id:"s1",t:"bv",src:"h",title:"Osten oder Westen?",cats:["Osten","Westen"],items:[
+  ["Tiefland, Bergland, Becken mit geringer Höhenlage",0],["Ausgedehntes Hochland und Gebirge",1],
+  ["Vergleichsweise hohe Jahresniederschläge",0],["Breite Ströme",0],
+  ["Vergleichsweise geringe Jahresniederschläge",1],["Quellgebiet von Flüssen",1],
+  ["Ackerland, Bewässerungsland",0],["Landwirtschaftlich kaum nutzbare Flächen",1],
+  ["Konzentration vieler Großstädte und Ballungsräume",0],["Konzentration von Arbeitsplätzen in Industrie und Dienstleistungen",0],
+  ["Hochland von Tibet 🌐",1],["Wüste Taklamakan 🌐",1],["Shanghai und Peking 🌐",0],["Perlflussdelta 🌐",0],["Sommermonsun bringt viel Regen 🌐",0],["Sehr dünn besiedelt",1],["Große Ebene am Huang He",0]]},
+ {id:"s2",t:"bs",src:"h",title:"Pyramide, Bienenkorb oder Urne?",cats:["Pyramide","Bienenkorb","Urne"],items:[
+  ["Jedes Jahr werden mehr Kinder geboren",0],["Geringe Lebenserwartung",0],["Bevölkerungswachstum",0],["Breite Basis, spitz nach oben",0],
+  ["Stagnation („Stillstand“)",1],["Oberer Teil breit und abgeflacht",1],["Geburten gehen zurück, Lebenserwartung steigt",1],
+  ["Mehr ältere Menschen als Kinder und Jugendliche",2],["Bevölkerungsrückgang",2],["Schmale Basis, Bauch in der Mitte",2],["Hohe Lebenserwartung, sehr wenige Geburten",2],["Typisch für China heute (Tendenz) 🌐",2]]},
+ {id:"s3",t:"hh",src:"w",title:"Oberlauf, Mittellauf oder Unterlauf des Huang He?",cats:["Oberlauf","Mittellauf","Unterlauf"],items:[
+  ["Quelle im Hochland von Tibet",0],["Starkes Gefälle, tiefe Schluchten",0],
+  ["Fließt durch das Lössbergland",1],["Nimmt riesige Mengen Löss auf (Erosion)",1],
+  ["Geringes Gefälle",2],["Ablagerung von Schwemmlöss",2],["Dammuferfluss",2],["Große Ebene (Aufschüttungsebene)",2],["Delta am Bohai-Meer",2]]},
+ {id:"s4",t:"be",src:"h",title:"Wachstum nach 1949, Folge der Ein-Kind-Politik oder Grund für Einzelkinder heute?",cats:["Grund für Wachstum nach 1949","Folge der Ein-Kind-Politik","Grund für Einzelkinder heute"],items:[
+  ["Bessere medizinische Versorgung",0],["Bessere Ernährung",0],["Sinkende Sterberate bei hoher Geburtenrate",0],
+  ["Überalterung",1],["Belastung des Rentensystems",1],["Veränderung der Bevölkerungsstruktur",1],
+  ["Hohe Kosten für Bildung",2],["Begrenzter, teurer Wohnraum",2],["Zeitaufwand für Erziehung",2],["Eigenen Lebensstandard erhalten",2]]}
+];
+
+/* ---------- Zuordnen (Paare) ---------- */
+const MATCHES = [
+ {id:"x1",t:"hh",src:"h",title:"Huang-He-Begriffe",pairs:[
+  ["Fluglöss","vom Wind abgelagerter Löss"],["Schwemmlöss","vom Fluss abgelagerter Löss"],["Dammuferfluss","fließt zwischen Dämmen höher als die Umgebung"],["Aufschüttungsebene","Ebene aus abgelagertem Flussmaterial"],["Mündungsgebiet","Bereich, wo der Fluss ins Meer fließt – Delta wächst"],["Überschwemmung","entsteht, wenn bei Hochwasser Dämme brechen"],["Huang He","„Gelber Fluss“ / „Gelber Drache“"]]},
+ {id:"x2",t:"be",src:"h",title:"Jahreszahlen",pairs:[
+  ["1949","Gründung der Volksrepublik"],["um 1960","Hungersnot"],["1980","Ein-Kind-Politik"],["2016","Zwei-Kind-Politik"],["2021","Drei-Kind-Politik"],["2023","Indien überholt China 🌐"]]},
+ {id:"x3",t:"bs",src:"h",title:"Formen & Altersgruppen",pairs:[
+  ["Pyramide","Bevölkerungswachstum"],["Bienenkorb","Stagnation"],["Urne","Bevölkerungsrückgang"],["0–14 Jahre","Kinder und Jugendliche"],["15–64 Jahre","Erwerbsfähige"],["65+ Jahre","ältere Bevölkerung"]]},
+ {id:"x4",t:"bv",src:"h",title:"Faktoren der Bevölkerungsverteilung",pairs:[
+  ["Relief","Tiefland im Osten, Hochland im Westen"],["Niederschlag","hoch im Osten, gering im Westen"],["Gewässernetz","breite Ströme im Osten, Quellgebiete im Westen"],["Landwirtschaft","Ackerland im Osten"],["Städte und Wirtschaft","Ballungsräume und Arbeitsplätze im Osten"],["Siedlungsentwicklung","hängt von der landwirtschaftlichen Nutzung ab"]]}
+];
+
+/* =========================================================
+   LERNZETTEL (HTML)
+   ========================================================= */
+const W='<span class="web">🌐 ergänzt</span>';
+function popSVG(type,w=150,h=170){
+  // 20 Altersbalken (0–99), Männer links blau, Frauen rechts rosa
+  const n=20, bh=(h-24)/n, cx=w/2, maxw=w/2-6;
+  let f=i=>1;
+  if(type==="pyr") f=i=>Math.max(0.04,1-i/19.5);
+  if(type==="bie") f=i=> i<12?0.92:Math.max(0.04,0.92-(i-12)*0.13);
+  if(type==="urn") f=i=> i<10?0.45+i*0.055:Math.max(0.04,0.95-(i-10)*0.1);
+  if(type==="ind") f=i=>{const v=[.84,.84,.9,.92,.9,.87,.82,.77,.69,.6,.53,.47,.39,.28,.2,.13,.08,.05,.02,.01];return v[i]};
+  let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+  for(let i=0;i<n;i++){const y=h-20-(i+1)*bh, bw=f(i)*maxw;
+    s+=`<rect x="${cx-bw}" y="${y}" width="${bw}" height="${bh-1}" fill="#3b6fd8" rx="1"/>`;
+    s+=`<rect x="${cx}" y="${y}" width="${bw}" height="${bh-1}" fill="#e07a9b" rx="1"/>`;}
+  s+=`<line x1="${cx}" y1="4" x2="${cx}" y2="${h-20}" stroke="#888" stroke-width="1"/>`;
+  s+=`<text x="${cx-6}" y="${h-6}" font-size="10" text-anchor="end" fill="#888">Männer</text><text x="${cx+6}" y="${h-6}" font-size="10" fill="#888">Frauen</text></svg>`;
+  return s;
+}
+const damSVG=`<svg viewBox="0 0 520 230" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+ <text x="260" y="22" font-size="14" text-anchor="middle" fill="#7a5a00" font-weight="700">Huang He – gelb von Löss</text>
+ <line x1="260" y1="28" x2="260" y2="82" stroke="#7a5a00" stroke-width="1" stroke-dasharray="3 3"/>
+ <path d="M0 170 L170 170 L205 90 L225 90 L235 120 L285 120 L295 90 L315 90 L350 170 L520 170 L520 230 L0 230 Z" fill="#d9b35e"/>
+ <path d="M228 88 C245 84,275 84,292 88 L286 120 L234 120 Z" fill="#e8c04f"/>
+ <path d="M234 108 L286 108 L284 120 L236 120 Z" fill="#b88d2c"/>
+ <text x="260" y="140" font-size="11" text-anchor="middle" fill="#5a4000">Schwemmlöss</text>
+ <text x="260" y="152" font-size="11" text-anchor="middle" fill="#5a4000">hebt das Flussbett</text>
+ <text x="160" y="80" font-size="12" text-anchor="end" fill="#444">Damm ↘</text>
+ <text x="360" y="80" font-size="12" fill="#444">↙ Damm</text>
+ <g fill="#8a5a3c"><rect x="60" y="150" width="26" height="20"/><polygon points="56,150 73,138 90,150"/><rect x="380" y="150" width="26" height="20"/><polygon points="376,150 393,138 410,150"/></g>
+ <g stroke="#2e7d32" stroke-width="2"><line x1="110" y1="170" x2="110" y2="160"/><line x1="125" y1="170" x2="125" y2="160"/><line x1="430" y1="170" x2="430" y2="160"/><line x1="445" y1="170" x2="445" y2="160"/></g>
+ <line x1="500" y1="90" x2="500" y2="168" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+ <line x1="292" y1="90" x2="500" y2="90" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3"/>
+ <text x="492" y="118" font-size="11" text-anchor="end" fill="#c0392b">Fluss liegt</text>
+ <text x="492" y="131" font-size="11" text-anchor="end" fill="#c0392b">höher als Umland</text>
+ <text x="20" y="200" font-size="12" fill="#333">Umland mit Dörfern und Feldern (tiefer) – bei Dammbruch: Überschwemmung!</text>
+</svg>`;
+
+const NOTES = {
+ hh:`<h2>🌊 Gelber Fluss – Huang He („Gelber Drache“)</h2>
+ <div class="box"><b>Aufgabe aus deinem Hefter:</b> Erläutere die Entstehung einer Aufschüttungsebene am Beispiel des Huang He. Begriffe: <b>Fluglöss, Schwemmlöss, Mündungsgebiet, Dammuferfluss, Überschwemmung</b>.</div>
+ <h3>Steckbrief ${W}</h3>
+ <ul><li><b>Name:</b> Huang He = „Gelber Fluss“; Beinamen „Gelber Drache“ und „Kummer Chinas“</li>
+ <li><b>Länge:</b> ca. 5 464 km – zweitlängster Fluss Chinas (nach dem Jangtsekiang)</li>
+ <li><b>Quelle:</b> Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai)</li>
+ <li><b>Mündung:</b> Bohai-Meer (Teil des Gelben Meeres), Provinz Shandong</li>
+ <li><b>Verlauf:</b> Hochland von Tibet → Lössbergland → Große Ebene → Bohai-Meer</li>
+ <li><b>Besonders:</b> einer der schlammreichsten Flüsse der Erde; gilt als „Wiege der chinesischen Kultur“ (fruchtbarer Löss → früher Ackerbau)</li></ul>
+ <h3>Wichtige Begriffe</h3>
+ <table><tr><th>Begriff</th><th>Bedeutung</th></tr>
+ <tr><td><b>Löss</b></td><td>feiner, gelblicher, sehr fruchtbarer Gesteinsstaub</td></tr>
+ <tr><td><b>Fluglöss</b></td><td>vom <b>Wind</b> aus den Wüsten/Steppen Zentralasiens herangeweht und abgelagert → Lössbergland</td></tr>
+ <tr><td><b>Schwemmlöss</b></td><td>vom <b>Fluss</b> abgetragen, transportiert und im Unterlauf wieder abgelagert</td></tr>
+ <tr><td><b>Dammuferfluss</b></td><td>Fluss fließt zwischen Dämmen <b>höher als das Umland</b></td></tr>
+ <tr><td><b>Überschwemmung</b></td><td>Dämme brechen bei Hochwasser → Land wird überflutet, Fluss verlagert seinen Lauf</td></tr>
+ <tr><td><b>Mündungsgebiet</b></td><td>Fluss mündet ins Meer; Ablagerungen bauen ein Delta auf, das ins Meer wächst</td></tr>
+ <tr><td><b>Aufschüttungsebene</b></td><td>Ebene, die durch Ablagerung von Flussmaterial entstanden ist (Große Ebene)</td></tr></table>
+ <h3>So sieht ein Dammuferfluss aus</h3>
+ <div class="center">${damSVG}</div>
+ <h3>Musterlösung zur Aufgabe ${W}</h3>
+ <div class="box">
+ <p>Der Wind weht feinen Staub aus den Wüsten und Steppen Zentralasiens nach China. Dort lagert er sich als <b>Fluglöss</b> ab und bildet das Lössbergland.</p>
+ <p>Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe. Deshalb ist das Wasser gelb.</p>
+ <p>In der Ebene hat der Fluss nur noch ein geringes Gefälle. Er fließt langsamer und lagert den Löss als <b>Schwemmlöss</b> ab. Dadurch steigt das Flussbett ständig an.</p>
+ <p>Um sich zu schützen, bauen die Menschen immer höhere Dämme. Der Fluss fließt schließlich höher als seine Umgebung – er ist ein <b>Dammuferfluss</b>.</p>
+ <p>Brechen bei Hochwasser die Dämme, kommt es zu großen <b>Überschwemmungen</b>. Der Fluss verlagert seinen Lauf und lagert Schwemmlöss auf großer Fläche ab.</p>
+ <p>So entstand über Jahrtausende die <b>Aufschüttungsebene</b> (Große Ebene). Im <b>Mündungsgebiet</b> am Bohai-Meer wächst durch die Ablagerungen das Delta immer weiter ins Meer.</p></div>
+ <h3>Merksatz</h3>
+ <div class="box">Wind bringt den Löss → Fluss trägt ihn ab → Fluss lagert ihn ab → Flussbett steigt → Dämme → Dammbruch → Überschwemmung → Aufschüttungsebene.</div>`,
+
+ be:`<h2>📈 Bevölkerungsentwicklung in China</h2>
+ <h3>Nach 1949: schnelles Wachstum</h3>
+ <ul><li>1949 Gründung der Volksrepublik China</li>
+ <li>Wirtschaftliche Entwicklung → bessere <b>medizinische Versorgung</b> und <b>Ernährung</b></li>
+ <li><b>Sterberate sank</b>, <b>Geburtenrate blieb hoch</b>, Lebenserwartung stieg → großer Bevölkerungsanstieg in kurzer Zeit</li></ul>
+ <h3>Deine Diagramm-Auswertung (Hefter)</h3>
+ <ul><li>Die Sterberate ist stabil – außer um <b>1960</b>, da gab es eine <b>Hungersnot</b> (Sterberate stark erhöht).</li>
+ <li>Die Bevölkerung steigt gleichmäßig an.</li>
+ <li>Die Geburtenrate geht ständig auf und ab; besonders stark steigt sie nach der Hungersnot.</li>
+ <li>${W} Die Hungersnot (1959–1961) war eine Folge des „Großen Sprungs nach vorn“ unter Mao Zedong.</li></ul>
+ <h3>1980: Ein-Kind-Politik</h3>
+ <ul><li><b>Grund:</b> Man befürchtete, dass das Bevölkerungswachstum die Entwicklung des Landes und die verbesserten Lebensverhältnisse gefährdet.</li>
+ <li><b>Vergünstigungen</b> für Ein-Kind-Familien: kostenlose medizinische Betreuung, höhere Altersversorgung, Prämien, Bevorzugung bei Wohnungen, Kindergarten- und Schulplätzen.</li>
+ <li><b>Ergebnis:</b> Geburtenrate sank – aber neue Probleme:
+  <ul><li>Überalterung</li><li>Belastung des Rentensystems</li><li>Veränderung der Bevölkerungsstruktur</li></ul></li></ul>
+ <h3>2016: Zwei-Kind-Politik</h3>
+ <p>Nach einem kurzen Anstieg fiel die Geburtenrate weiter.</p>
+ <h3>Warum heute nur ein Kind?</h3>
+ <ul><li><b>Zeitaufwand</b> für Betreuung und Erziehung</li><li><b>Finanzielle Belastung</b>: Ernährung, Kleidung, Bildung</li><li><b>Wohnraum</b>: wenig Platz, hohe Kosten</li><li><b>Lebensstandard</b>: eigenen halten, Kind gute Zukunftschancen geben</li></ul>
+ <h3>2021: Drei-Kind-Politik</h3>
+ <p>Verheiratete Paare dürfen drei Kinder bekommen; Beschränkungen per Gesetz aufgehoben. Ziel: die viel zu niedrige Geburtenrate anheben. Ob es hilft, ist ungewiss.</p>
+ <h3>Aktuelle Zahlen ${W}</h3>
+ <ul><li>Bevölkerung Ende 2025: ca. <b>1,405 Mrd.</b> – seit <b>2022</b> schrumpft sie (2025 viertes Jahr in Folge)</li>
+ <li>2023 hat <b>Indien</b> China als bevölkerungsreichstes Land überholt</li>
+ <li>2025: nur 7,92 Mio. Geburten, aber 11,31 Mio. Sterbefälle; Geburtenrate 5,63 ‰ = niedrigster Wert seit 1949</li>
+ <li>Das Rentenalter wird schrittweise angehoben (Männer von 60 auf 63 Jahre)</li></ul>
+ <h3>Grundbegriffe ${W}</h3>
+ <table><tr><td><b>Geburtenrate</b></td><td>Geburten pro 1 000 Einwohner und Jahr (‰)</td></tr>
+ <tr><td><b>Sterberate</b></td><td>Sterbefälle pro 1 000 Einwohner und Jahr (‰)</td></tr>
+ <tr><td><b>Natürliches Wachstum</b></td><td>Geburtenrate − Sterberate</td></tr>
+ <tr><td><b>Überalterung</b></td><td>Anteil Älterer wird größer, Anteil Junger kleiner</td></tr></table>`,
+
+ bs:`<h2>👥 Bevölkerungsstruktur – Bevölkerungsdiagramme</h2>
+ <p>Bevölkerungsdiagramme (Altersstrukturdiagramme) zeigen den <b>Altersaufbau</b> einer Bevölkerung, getrennt nach <b>Männern (links)</b> und <b>Frauen (rechts)</b>. Sie spiegeln auch geschichtliche Ereignisse und ermöglichen Prognosen – z. B.: Braucht man neue Schulen? Mehr altersgerechte Wohnungen? Reichen die Arbeitsplätze?</p>
+ <h3>Die drei Grundformen</h3>
+ <div class="svgwrap">
+  <figure>${popSVG("pyr")}<figcaption>Pyramide<br><span class="small">→ Wachstum</span></figcaption></figure>
+  <figure>${popSVG("bie")}<figcaption>Bienenkorb<br><span class="small">→ Stagnation</span></figcaption></figure>
+  <figure>${popSVG("urn")}<figcaption>Urne<br><span class="small">→ Rückgang</span></figcaption></figure></div>
+ <table style="margin-top:12px"><tr><th>Form</th><th>Merkmale</th><th>Entwicklung</th></tr>
+ <tr><td><b>Pyramide</b></td><td>jedes Jahr mehr Kinder; geringe Lebenserwartung (nach oben immer weniger)</td><td>Bevölkerungs<b>wachstum</b></td></tr>
+ <tr><td><b>Bienenkorb</b></td><td>Geburten werden weniger; oben breit und abgeflacht → Lebenserwartung steigt</td><td><b>Stagnation</b> („Stillstand“)</td></tr>
+ <tr><td><b>Urne</b></td><td>immer weniger Kinder; hohe Lebenserwartung; mehr Ältere als Kinder</td><td>Bevölkerungs<b>rückgang</b></td></tr></table>
+ <h3>Altersgruppen</h3>
+ <ul><li><b>0–14 J.</b>: Kinder und Jugendliche</li><li><b>15–64 J.</b>: Erwerbsfähige</li><li><b>65+ J.</b>: ältere Bevölkerung</li></ul>
+ <h3>Auswerten in 4 Schritten</h3>
+ <ol><li><b>Sich orientieren:</b> Land und Jahr? x-Achse: absolute Zahlen oder Prozent? Gesamtbevölkerung?</li>
+ <li><b>Ablesen und Berechnen:</b> Anteile 0–14 / 15–64 / 65+; Geschlechter (mehr Männer oder Frauen?)</li>
+ <li><b>Beschreiben:</b> Gliederung, Besonderheiten, Abweichungen; einer <b>Grundform zuordnen</b></li>
+ <li><b>Schlussfolgern:</b> Entwicklung (Wachstum/Stagnation/Schrumpfung) + Folgen (Nahrung, Schulen, Arbeitsplätze, Seniorenheime, Versorgung Nicht-Erwerbstätiger, Gesundheits- und Sozialsystem)</li></ol>
+ <h3>Formulierungshilfen (Hefter)</h3>
+ <div class="box"><b>Beschreibung:</b> In (Land) sind im Jahr … etwa zwei Drittel der Bevölkerung im erwerbsfähigen Alter. Das Bevölkerungsdiagramm macht deutlich, dass … Es lässt vor allem erkennen, dass … Insgesamt zeigt sich ein Überschuss …<br><br>
+ <b>Schlussfolgerung:</b> Angesichts der Grundform ist mit einer steigenden/stagnierenden/schrumpfenden Bevölkerung zu rechnen. Dafür spricht auch … Ein weiter starkes Wachstum / anhaltendes Schrumpfen könnte zu Problemen wie … führen.</div>
+ <h3>Beispiel Indien 2021</h3>
+ <div class="svgwrap"><figure>${popSVG("ind",170,190)}<figcaption>Indien 2021 (vereinfacht)</figcaption></figure></div>
+ <ul><li>Gesamtbevölkerung: <b>1 393 409 032</b>; x-Achse in <b>Prozent</b>; y-Achse in Fünfjahresschritten</li>
+ <li>Aus deiner Tabelle: 0–4: 8,4 %, 5–9: 8,4 %, 10–14: 9,0 % → <b>0–14 J. ≈ 25,8 %</b></li>
+ <li>${W} 65+ ca. 7 % → 15–64 J. ca. 67 % (etwa zwei Drittel)</li>
+ <li>${W} Form: Pyramide, unten schon etwas schmaler → Übergang zum Bienenkorb; leichter Männerüberschuss</li>
+ <li>Schluss: Bevölkerung wächst weiter, aber langsamer; großer Bedarf an Schulen und Arbeitsplätzen</li></ul>
+ <h3>China: Veränderung der Altersstruktur 1990–2020</h3>
+ <ul><li>Anteil 0–14 J. deutlich gesunken (knapp 30 % → unter 20 %)</li><li>Anteil 65+ gestiegen</li><li>Tendenz Richtung <b>Urne</b></li>
+ <li><b>Deine Schlussfolgerung:</b> Es wird mehr alte Menschen geben, die Geburtenrate sinkt → mehr Seniorenheime nötig, weniger Schulen und Kindergärten.</li></ul>`,
+
+ bv:`<h2>🗺️ Bevölkerungsverteilung in China</h2>
+ <p>Die Bevölkerung Chinas ist sehr <b>ungleich</b> verteilt: Der <b>Osten</b> ist dicht besiedelt, der <b>Westen</b> nur dünn.</p>
+ <h3>Einflussfaktoren (AB 03 – richtige Lösung)</h3>
+ <table><tr><th>Faktor</th><th>Osten</th><th>Westen</th></tr>
+ <tr><td colspan="3"><i>naturräumliche Voraussetzungen</i></td></tr>
+ <tr><td><b>Relief</b></td><td>Tiefland, Bergland, Becken mit geringer Höhenlage</td><td>ausgedehntes Hochland und Gebirge</td></tr>
+ <tr><td><b>Niederschlag & Gewässernetz</b></td><td>vergleichsweise hohe Jahresniederschläge, breite Ströme</td><td>vergleichsweise geringe Jahresniederschläge, Quellgebiet von Flüssen</td></tr>
+ <tr><td colspan="3"><i>menschliche Nutzung und Besiedlung</i></td></tr>
+ <tr><td><b>Landwirtschaft</b></td><td>Ackerland, Bewässerungsland</td><td>landwirtschaftlich kaum nutzbare Flächen</td></tr>
+ <tr><td><b>Städte & Wirtschaft</b></td><td>Konzentration vieler Großstädte und Ballungsräume; Konzentration von Arbeitsplätzen in Industrie und Dienstleistungen</td><td>–</td></tr></table>
+ <div class="box">⚠️ <b>Achtung, Hefter-Check:</b> Auf deinem AB sind bei <i>Landwirtschaft</i> und <i>Städte</i> die Kreuze vertauscht (Ackerland bei Westen, kaum nutzbare Flächen bei Osten, Großstädte bei Westen). Richtig ist: Ackerland, Großstädte und Arbeitsplätze → <b>Osten</b>; kaum nutzbare Flächen → <b>Westen</b>.</div>
+ <h3>Schlussfolgerung</h3>
+ <div class="box">Die Bevölkerungsverteilung Chinas wird sowohl durch <b>naturräumliche</b> Voraussetzungen als auch durch die <b>wirtschaftliche</b> Entwicklung beeinflusst.</div>
+ <h3>Zusammenfassung (mit den 2 fehlenden Begriffen)</h3>
+ <div class="box">Die <b>ungleiche</b> Bevölkerungsverteilung Chinas ist auf das Zusammenwirken mehrerer Faktoren zurückzuführen. Relief und Wasserverfügbarkeit (durch Niederschlag oder das Gewässernetz) beeinflussen die Möglichkeiten der landwirtschaftlichen Nutzung und damit die <b>Siedlungsentwicklung</b>. Wirtschaftliche Faktoren wie das <b>Arbeitsplatzangebot</b> fördern zusätzlich die Konzentration der Bevölkerung in Städten.</div>
+ <h3>Zusatzwissen ${W}</h3>
+ <ul><li><b>Hu-Linie</b> (Heihe–Tengchong): östlich davon leben ca. <b>94 %</b> der Menschen auf nur ca. <b>43 %</b> der Fläche.</li>
+ <li>Ballungsräume: Peking–Tianjin, Shanghai/Jangtsekiang-Delta, Perlflussdelta (Guangzhou, Shenzhen, Hongkong)</li>
+ <li>Westen: Hochland von Tibet, Wüsten (Taklamakan, Gobi) – kalt bzw. trocken</li>
+ <li>Osten: Sommermonsun bringt viel Regen; Küste mit Häfen → Handel und Industrie</li>
+ <li>2025 lebten ca. <b>68 %</b> der Chinesen in Städten (2005: ca. 43 %)</li></ul>`
+};
+
+/* =========================================================
+   APP-LOGIK
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const store={get(k,d){try{const v=localStorage.getItem("chinaLB_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("chinaLB_"+k,JSON.stringify(v))}catch(e){}}};
+let active=new Set(store.get("topics",["hh","be","bs","bv"]));
+let prog=store.get("prog",{});   // id -> {r,w}
+const settings=Object.assign({n:20,order:"mix",pool:"all",dir:"qa",retry:true},store.get("settings",{}));
+
+function saveProg(){store.set("prog",prog)}
+function mark(id,ok){const p=prog[id]||{r:0,w:0};ok?p.r++:p.w++;p.last=ok?1:0;prog[id]=p;saveProg()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1400)}
+function tag(t){return `<span class="tag" style="background:${TOPICS[t].color}">${TOPICS[t].ic} ${TOPICS[t].name}</span>`}
+function srcTag(it){return it.src==="w"?W:""}
+function inTopics(list){return list.filter(x=>active.has(x.t))}
+function norm(s){return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9,]+/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function fuzzyHas(input,kw){
+  const I=norm(input),K=norm(kw);if(!K)return false;
+  if(I.includes(K))return true;
+  if(K.replace(/ /g,"")&&I.replace(/ /g,"").includes(K.replace(/ /g,"")))return true;
+  const tol=K.length>=9?2:K.length>=5?1:0; if(!tol)return false;
+  const iw=I.split(" "),kn=K.split(" ").length;
+  for(let i=0;i+kn<=iw.length;i++){const chunk=iw.slice(i,i+kn).join(" ");
+    if(lev(chunk,K)<=tol)return true;
+    if(chunk.length>K.length&&lev(chunk.slice(0,K.length),K)<=tol)return true;}
+  return false;
+}
+function checkAnswer(input,k){
+  if(!k)return {ok:false,part:0,total:1};
+  const groups=Array.isArray(k[0])?k:[k];
+  let hit=0;groups.forEach(g=>{if(g.some(w=>fuzzyHas(input,w)))hit++});
+  return {ok:hit===groups.length,part:hit,total:groups.length};
+}
+
+/* ---------- Header chips ---------- */
+function renderChips(){
+  const c=$("#chips");c.innerHTML="";
+  Object.entries(TOPICS).forEach(([k,v])=>{
+    const b=document.createElement("button");b.className="chip"+(active.has(k)?"":" off");
+    b.innerHTML=`<span class="sw" style="background:${v.color}"></span>${v.ic} ${v.name}`;
+    b.onclick=()=>{if(active.has(k)){if(active.size===1){toast("Mindestens ein Thema");return}active.delete(k)}else active.add(k);store.set("topics",[...active]);renderChips();if(current==="home")home()};
+    c.appendChild(b)});
+}
+let current="home";
+$("#homeBtn").onclick=()=>home();
+$("#statBtn").onclick=()=>stats();
+
+/* ---------- Startseite ---------- */
+const MODES=[
+ {k:"notes",ic:"📖",n:"Lernzettel",d:"Alles Wichtige zum Durchlesen – mit Grafiken & Musterlösungen"},
+ {k:"flip",ic:"🃏",n:"Karteikarten – umdrehen",d:"Frage sehen, im Kopf antworten, umdrehen, selbst bewerten"},
+ {k:"type",ic:"⌨️",n:"Karteikarten – eintippen",d:"Antwort tippen, wird automatisch geprüft"},
+ {k:"mc",ic:"🔘",n:"Multiple Choice",d:"4 Antworten, eine ist richtig"},
+ {k:"tf",ic:"✅",n:"Richtig oder Falsch",d:"Schnell entscheiden – mit Erklärung"},
+ {k:"gap",ic:"✏️",n:"Lückentexte",d:"Tippen, Wörter antippen oder aufdecken"},
+ {k:"match",ic:"🔗",n:"Zuordnen",d:"Begriff und Erklärung verbinden"},
+ {k:"order",ic:"🔢",n:"Reihenfolge",d:"Abläufe & Zeitleisten ordnen"},
+ {k:"sort",ic:"🧺",n:"Sortieren",d:"Osten/Westen, Pyramide/Urne …"},
+ {k:"diag",ic:"📊",n:"Diagramm erkennen",d:"Welche Form? Welche Entwicklung?"},
+ {k:"test",ic:"📝",n:"Probetest",d:"Gemischte Fragen mit Punktzahl & Note"},
+ {k:"hard",ic:"🔥",n:"Schwierige Karten",d:"Nur das, was du noch falsch hattest"}
+];
+function home(){
+  current="home";window.scrollTo(0,0);
+  const nC=inTopics(CARDS).length,nM=inTopics(MC).length,nT=inTopics(TF).length;
+  const hard=CARDS.filter(c=>active.has(c.t)&&prog[c.id]&&prog[c.id].last===0).length;
+  app.innerHTML=`<h1>China 🇨🇳 – Lernbank</h1>
+  <p class="sub">Huang He · Bevölkerungsentwicklung · Bevölkerungsstruktur · Bevölkerungsverteilung<br>
+  <span class="small">Oben Themen an-/abwählen. Inhalte aus deinem Hefter; ${W} = aus dem Internet ergänzt.</span></p>
+  <div class="grid">${MODES.map(m=>`<button class="tile" data-m="${m.k}"><div class="ic">${m.ic}</div><b>${m.n}</b><span>${m.d}</span>
+   ${m.k==="flip"||m.k==="type"?`<span>${nC} Karten</span>`:m.k==="mc"?`<span>${nM} Fragen</span>`:m.k==="tf"?`<span>${nT} Aussagen</span>`:m.k==="hard"?`<span>${hard} offen</span>`:""}</button>`).join("")}</div>`;
+  app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+    ({notes,flip:()=>setup("flip"),type:()=>setup("type"),mc:()=>setup("mc"),tf:()=>setup("tf"),gap:()=>pickList("gap"),match:()=>pickList("match"),order:()=>pickList("order"),sort:()=>pickList("sort"),diag:diagQuiz,test:testSetup,hard:hardMode})[m]()});
+}
+
+/* ---------- Lernzettel ---------- */
+function notes(){
+  current="notes";window.scrollTo(0,0);
+  const keys=Object.keys(TOPICS).filter(k=>active.has(k));
+  app.innerHTML=`<h1>📖 Lernzettel</h1><div class="toc">${keys.map(k=>`<button class="btn sec" data-j="${k}">${TOPICS[k].ic} ${TOPICS[k].name}</button>`).join("")}</div>
+  <div class="notes">${keys.map(k=>`<section id="n_${k}">${NOTES[k]}</section>`).join("<hr style='border:none;border-top:1px solid var(--line);margin:28px 0'>")}</div>
+  <div class="row c" style="margin-top:24px"><button class="btn" onclick="setup('flip')">Jetzt mit Karteikarten üben →</button></div>`;
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>document.getElementById("n_"+b.dataset.j).scrollIntoView({behavior:"smooth"}));
+}
+
+/* ---------- Einstellungen vor einer Runde ---------- */
+function seg(name,opts,val){return `<div class="seg" data-s="${name}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(val)===String(v)?"on":""}">${l}</button>`).join("")}</div>`}
+function setup(mode){
+  current="setup";window.scrollTo(0,0);
+  const title={flip:"🃏 Karteikarten – umdrehen",type:"⌨️ Karteikarten – eintippen",mc:"🔘 Multiple Choice",tf:"✅ Richtig oder Falsch"}[mode];
+  app.innerHTML=`<h1>${title}</h1><div class="card">
+  <div class="setrow"><label>Anzahl</label>${seg("n",[[10,"10"],[20,"20"],[999,"Alle"]],settings.n)}</div>
+  <div class="setrow"><label>Reihenfolge</label>${seg("order",[["mix","Gemischt"],["seq","Der Reihe nach"]],settings.order)}</div>
+  <div class="setrow"><label>Auswahl</label>${seg("pool",[["all","Alle"],["new","Noch nie geübt"],["wrong","Zuletzt falsch"],["h","Nur Hefter"]],settings.pool)}</div>
+  ${mode==="flip"?`<div class="setrow"><label>Richtung</label>${seg("dir",[["qa","Frage → Antwort"],["aq","Antwort → Frage"],["rnd","Zufällig"]],settings.dir)}</div>`:""}
+  ${mode==="flip"||mode==="type"?`<div class="setrow"><label>Falsche Karten</label>${seg("retry",[[true,"Später nochmal zeigen"],[false,"Nicht wiederholen"]],settings.retry)}</div>`:""}
+  ${mode==="type"?`<p class="small">Tipp: Es reicht, die wichtigsten Stichworte zu schreiben. Kleine Tippfehler werden erkannt. Wenn die Prüfung dich falsch bewertet, kannst du es mit „Ich hatte recht“ korrigieren.</p>`:""}
+  <div class="row" style="margin-top:14px"><button class="btn big" id="go">Los geht's</button></div></div>`;
+  app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    let v=b.dataset.v;if(v==="true")v=true;else if(v==="false")v=false;else if(!isNaN(v))v=+v;
+    settings[s.dataset.s]=v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+  $("#go").onclick=()=>{
+    let src=mode==="mc"?MC:mode==="tf"?TF:CARDS;
+    let pool=inTopics(src);
+    if(mode==="type")pool=pool.filter(c=>c.k);
+    if(settings.pool==="new")pool=pool.filter(c=>!prog[c.id]);
+    if(settings.pool==="wrong")pool=pool.filter(c=>prog[c.id]&&prog[c.id].last===0);
+    if(settings.pool==="h")pool=pool.filter(c=>c.src==="h");
+    if(!pool.length){toast("Keine passenden Karten – andere Auswahl wählen");return}
+    if(settings.order==="mix")pool=shuffle(pool);
+    pool=pool.slice(0,settings.n);
+    runSession(mode,pool);
+  };
+}
+function hardMode(){
+  const pool=inTopics(CARDS).filter(c=>prog[c.id]&&prog[c.id].last===0);
+  if(!pool.length){toast("Super – gerade keine schwierigen Karten! 🎉");return}
+  runSession("flip",shuffle(pool));
+}
+
+/* ---------- Session-Steuerung ---------- */
+function runSession(mode,queue){
+  current="session";
+  const S={mode,queue:queue.slice(),total:queue.length,done:0,right:0,wrongIds:new Set(),log:[]};
+  next();
+  function next(){
+    window.scrollTo(0,0);
+    if(!S.queue.length)return summary();
+    const it=S.queue.shift();
+    const head=`<div class="meta"><span>${tag(it.t)} ${srcTag(it)}</span><span>${S.done}/${S.total} · ✓ ${S.right}</span></div>
+      <div class="progress"><div style="width:${S.done/S.total*100}%"></div></div>`;
+    const done=(ok,{requeue=true}={})=>{
+      mark(it.id,ok);S.log.push({it,ok});
+      if(ok){S.done++;S.right+= S.wrongIds.has(it.id)?0:1}
+      else{S.wrongIds.add(it.id);
+        if((mode==="flip"||mode==="type")&&settings.retry&&requeue){S.queue.splice(Math.min(3,S.queue.length),0,it)}else S.done++;}
+      next();
+    };
+    if(mode==="flip")flipCard(it,head,done);
+    if(mode==="type")typeCard(it,head,done);
+    if(mode==="mc")mcCard(it,head,done);
+    if(mode==="tf")tfCard(it,head,done);
+  }
+  function summary(){
+    const wrong=[...S.wrongIds];const firstTry=S.total-wrong.length;
+    const pct=Math.round(firstTry/S.total*100);
+    app.innerHTML=`<h1>${pct>=80?"🎉":pct>=50?"👍":"💪"} Geschafft!</h1>
+    <div class="card center"><div style="font-size:44px;font-weight:800">${pct} %</div><p>${firstTry} von ${S.total} beim ersten Versuch richtig</p></div>
+    ${wrong.length?`<h3>Noch üben:</h3>${wrong.map(id=>{const it=[...CARDS,...MC,...TF].find(x=>x.id===id);return `<div class="card"><b>${esc(it.q||it.s)}</b><br><span class="small">${esc(it.a||it.e||"")}</span></div>`}).join("")}`:""}
+    <div class="row">${wrong.length?`<button class="btn big" id="again">Nur die Falschen nochmal</button>`:""}<button class="btn sec big" id="redo">Neue Runde</button><button class="btn sec big" id="hm">Start</button></div>`;
+    if(wrong.length)$("#again").onclick=()=>{const src=[...CARDS,...MC,...TF];runSession(mode,shuffle(wrong.map(id=>src.find(x=>x.id===id))))};
+    $("#redo").onclick=()=>setup(mode);$("#hm").onclick=home;
+  }
+}
+
+/* ---------- Karteikarte umdrehen ---------- */
+function flipCard(it,head,done){
+  let rev=settings.dir==="aq"||(settings.dir==="rnd"&&Math.random()<.5);
+  const front=rev?it.a:it.q, back=rev?it.q:it.a;
+  app.innerHTML=head+`<div class="scene"><div class="flip" id="fc">
+   <div class="face"><span class="lbl">${rev?"Antwort – was ist die Frage?":"Frage"}</span><div class="q">${esc(front)}</div><span class="hint">Antippen zum Umdrehen</span></div>
+   <div class="face back"><span class="lbl">${rev?"Frage":"Antwort"}</span><div class="a">${esc(back)}</div></div></div></div>
+   <div id="rate" class="row" style="visibility:hidden">
+    <button class="btn bad big" data-r="0">✗ Falsch</button><button class="btn mid big" data-r="2">~ Halb</button><button class="btn ok big" data-r="1">✓ Richtig</button></div>
+   <p class="small center">„Halb“ zählt als falsch – die Karte kommt dann nochmal.</p>`;
+  const fc=$("#fc");
+  const fit=()=>{const faces=fc.querySelectorAll(".face");let h=300;faces.forEach(f=>{f.style.position="relative";h=Math.max(h,f.scrollHeight);f.style.position=""});fc.style.minHeight=h+"px"};fit();
+  fc.onclick=()=>{fc.classList.toggle("turned");$("#rate").style.visibility="visible"};
+  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>done(b.dataset.r==="1"));
+}
+
+/* ---------- Eintippen ---------- */
+function typeCard(it,head,done){
+  let hintLvl=0;
+  app.innerHTML=head+`<div class="card"><div style="font-size:21px;font-weight:700">${esc(it.q)}</div></div>
+   <input type="text" id="inp" placeholder="Deine Antwort …" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <div class="row" style="margin-top:10px"><button class="btn big" id="chk">Prüfen</button><button class="btn sec" id="hint">💡 Tipp</button><button class="btn sec" id="skip">Weiß nicht</button></div>
+   <div id="hintbox" class="small" style="margin-top:8px"></div><div id="res"></div>`;
+  const inp=$("#inp");setTimeout(()=>inp.focus(),50);
+  const firstKw=()=>{const k=Array.isArray(it.k[0])?it.k[0][0]:it.k[0];return k};
+  $("#hint").onclick=()=>{hintLvl++;const k=firstKw();const shown=k.slice(0,Math.min(k.length,hintLvl*2));
+    $("#hintbox").innerHTML=`Stichwort beginnt mit: <span class="kbd">${esc(shown)}…</span>`+(Array.isArray(it.k[0])?` · Es werden ${it.k.length} Stichworte erwartet.`:"")};
+  const show=(r)=>{
+    const cls=r.ok?"ok":r.part?"mid":"bad";
+    const msg=r.ok?"✓ Richtig!":r.part?`Teilweise (${r.part}/${r.total} Stichworte)`:"✗ Leider nicht";
+    $("#res").innerHTML=`<div class="fb ${cls}"><b>${msg}</b><br>Musterantwort: ${esc(it.a)}</div>
+     <div class="row">${r.ok?`<button class="btn sec" id="ovr">Doch falsch</button>`:`<button class="btn sec" id="ovr">Ich hatte recht ✓</button>`}<button class="btn big" id="nx">Weiter →</button></div>`;
+    $("#chk").disabled=true;$("#skip").disabled=true;
+    let final=r.ok;
+    $("#ovr").onclick=()=>{final=!final;$("#ovr").textContent=final?"✓ als richtig gewertet":"✗ als falsch gewertet";$("#ovr").disabled=true};
+    $("#nx").onclick=()=>done(final);
+    $("#nx").focus();
+  };
+  $("#chk").onclick=()=>{if(!inp.value.trim()){toast("Erst etwas eintippen");return}show(checkAnswer(inp.value,it.k))};
+  $("#skip").onclick=()=>show({ok:false,part:0,total:1});
+  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!$("#chk").disabled)$("#chk").click();else $("#nx")&&$("#nx").click()}};
+}
+
+/* ---------- Multiple Choice ---------- */
+function mcCard(it,head,done){
+  const opts=shuffle(it.o.map((t,i)=>({t,ok:i===0})));
+  app.innerHTML=head+`<div class="card"><div style="font-size:21px;font-weight:700">${esc(it.q)}</div></div>
+   ${opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${esc(o.t)}</button>`).join("")}<div id="res"></div>`;
+  let answered=false;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
+    const o=opts[b.dataset.i];
+    app.querySelectorAll(".opt").forEach(x=>{if(opts[x.dataset.i].ok)x.classList.add("right")});
+    if(!o.ok)b.classList.add("wrong");
+    $("#res").innerHTML=`<div class="fb ${o.ok?"ok":"bad"}"><b>${o.ok?"✓ Richtig!":"✗ Falsch"}</b> ${esc(it.e||"")}</div><div class="row"><button class="btn big" id="nx">Weiter →</button></div>`;
+    $("#nx").onclick=()=>done(o.ok)});
+}
+
+/* ---------- Richtig/Falsch ---------- */
+function tfCard(it,head,done){
+  app.innerHTML=head+`<div class="card sortcard">${esc(it.s)}</div>
+   <div class="row"><button class="btn ok big" data-v="1">Richtig</button><button class="btn bad big" data-v="0">Falsch</button></div><div id="res"></div>`;
+  let answered=false;
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
+    const ok=(b.dataset.v==="1")===it.v;
+    $("#res").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Stimmt!":"✗ Daneben"}</b><br>${esc(it.e)}</div><div class="row"><button class="btn big" id="nx">Weiter →</button></div>`;
+    $("#nx").onclick=()=>done(ok)});
+}
+
+/* ---------- Listen-Auswahl für Lücken/Zuordnen/Reihenfolge/Sortieren ---------- */
+function pickList(kind){
+  current="pick";window.scrollTo(0,0);
+  const src={gap:GAPS,match:MATCHES,order:ORDERS,sort:SORTS}[kind];
+  const title={gap:"✏️ Lückentexte",match:"🔗 Zuordnen",order:"🔢 Reihenfolge",sort:"🧺 Sortieren"}[kind];
+  const list=inTopics(src);
+  app.innerHTML=`<h1>${title}</h1>
+   ${kind==="gap"?`<div class="card"><div class="setrow"><label>Wie willst du die Lücken füllen?</label>${seg("gapmode",[["type","Eintippen"],["bank","Wörter antippen"],["reveal","Aufdecken (im Kopf)"]],settings.gapmode||"bank")}</div></div>`:""}
+   ${list.map(x=>`<button class="tile" style="width:100%;min-height:0;margin:8px 0" data-id="${x.id}">${tag(x.t)} ${srcTag(x)}<b>${esc(x.title)}</b>${prog["L_"+x.id]?`<span>Bestes Ergebnis: ${prog["L_"+x.id].best}%</span>`:""}</button>`).join("")||"<p>Für die gewählten Themen gibt es hier nichts.</p>"}`;
+  app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings[s.dataset.s]=b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+  app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=src.find(y=>y.id===b.dataset.id);
+    ({gap:gapRun,match:matchRun,order:orderRun,sort:sortRun})[kind](x)});
+}
+function saveBest(id,pct){const k="L_"+id;const p=prog[k]||{best:0};p.best=Math.max(p.best,pct);prog[k]=p;saveProg()}
+function backBar(kind){return `<div class="row" style="margin-top:16px"><button class="btn sec" onclick="pickList('${kind}')">← Andere Übung</button><button class="btn sec" onclick="home()">Start</button></div>`}
+
+/* ---------- Lückentext ---------- */
+function gapRun(g){
+  window.scrollTo(0,0);
+  const mode=settings.gapmode||"bank";
+  const answers=[];let html=esc(g.text).replace(/\{\{(.+?)\}\}/g,(m,inner)=>{const alts=inner.split("|");answers.push(alts);const i=answers.length-1;
+    if(mode==="type")return `<input class="gap input" data-i="${i}" size="${Math.max(6,alts[0].length+1)}" autocapitalize="off" autocomplete="off" spellcheck="false">`;
+    if(mode==="reveal")return `<span class="gap reveal" data-i="${i}">${esc(alts[0])}</span>`;
+    return `<span class="gap slot" data-i="${i}">&nbsp;</span>`;});
+  app.innerHTML=`<h2>${esc(g.title)}</h2>${tag(g.t)} ${srcTag(g)}
+   <p class="small">${mode==="type"?"Tippe die fehlenden Wörter ein, dann „Prüfen“.":mode==="bank"?"Tippe eine Lücke an und dann das passende Wort unten (oder einfach Wort für Wort von vorn).":"Überlege dir das Wort und tippe die Lücke zum Aufdecken an. Danach bewertest du dich selbst."}</p>
+   <div class="card gaptext">${html}</div>
+   ${mode==="bank"?`<div class="bank" id="bank">${shuffle(answers.map((a,i)=>({w:a[0],i}))).map(x=>`<button class="word" data-w="${esc(x.w)}">${esc(x.w)}</button>`).join("")}</div>`:""}
+   <div class="row">${mode==="reveal"?`<button class="btn sec" id="all">Alle aufdecken</button>`:`<button class="btn big" id="chk">Prüfen</button>`}<button class="btn sec" id="rst">Neu starten</button></div>
+   <div id="res"></div>${backBar("gap")}`;
+  $("#rst").onclick=()=>gapRun(g);
+  if(mode==="reveal"){
+    const gaps=app.querySelectorAll(".gap.reveal");
+    const upd=()=>{const shown=app.querySelectorAll(".gap.reveal.shown").length;if(shown===gaps.length&&!$("#selfr"))$("#res").innerHTML=`<div class="fb mid" id="selfr">Wie viele Lücken hattest du richtig im Kopf?<div class="row" style="margin-top:8px">${[0,.25,.5,.75,1].map(f=>`<button class="btn sec" data-f="${f}">${f===1?"alle":f===0?"keine":Math.round(f*100)+" %"}</button>`).join("")}</div></div>`,
+      $("#res").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{saveBest(g.id,Math.round(b.dataset.f*100));toast("Gespeichert");$("#res").innerHTML=`<div class="fb ok">Gespeichert: ${Math.round(b.dataset.f*100)} %</div>`})};
+    gaps.forEach(x=>x.onclick=()=>{x.classList.add("shown");upd()});
+    $("#all").onclick=()=>{gaps.forEach(x=>x.classList.add("shown"));upd()};
+    return;
+  }
+  if(mode==="bank"){
+    let act=null;const slots=[...app.querySelectorAll(".gap.slot")];
+    const setAct=s=>{slots.forEach(x=>x.classList.remove("active"));act=s;if(s)s.classList.add("active")};
+    const firstEmpty=()=>slots.find(s=>!s.dataset.w);
+    setAct(firstEmpty());
+    slots.forEach(s=>s.onclick=()=>{if(s.dataset.w){const w=app.querySelector(`.word.used[data-uid="${s.dataset.uid}"]`);if(w){w.classList.remove("used")}s.dataset.w="";s.innerHTML="&nbsp;";s.classList.remove("right","wrong")}setAct(s)});
+    let uid=0;
+    app.querySelectorAll(".word").forEach(w=>w.onclick=()=>{if(w.classList.contains("used"))return;const s=act&&!act.dataset.w?act:firstEmpty();if(!s)return;
+      uid++;s.dataset.w=w.dataset.w;s.dataset.uid=uid;w.dataset.uid=uid;s.textContent=w.dataset.w;w.classList.add("used");setAct(firstEmpty())});
+  }
+  $("#chk").onclick=()=>{
+    let ok=0;const els=app.querySelectorAll(".gap");
+    els.forEach(el=>{const a=answers[el.dataset.i];const v=mode==="type"?el.value:(el.dataset.w||"");
+      const good=a.some(x=>norm(x)===norm(v)||(norm(x).length>=6&&lev(norm(x),norm(v))<=1));
+      el.classList.toggle("right",good);el.classList.toggle("wrong",!good);if(good)ok++;
+      if(!good&&mode==="type"){el.title=a[0]}});
+    const pct=Math.round(ok/answers.length*100);saveBest(g.id,pct);
+    const wrongList=[...els].filter(e=>e.classList.contains("wrong")).map(e=>answers[e.dataset.i][0]);
+    $("#res").innerHTML=`<div class="fb ${pct===100?"ok":pct>=60?"mid":"bad"}"><b>${ok}/${answers.length} richtig (${pct} %)</b>${wrongList.length?`<br>Richtig wären: ${wrongList.map(esc).join(" · ")}`:" 🎉"}</div>`;
+  };
+}
+
+/* ---------- Zuordnen ---------- */
+function matchRun(m){
+  window.scrollTo(0,0);
+  const pairs=m.pairs.map((p,i)=>({l:p[0],r:p[1],i}));
+  const L=shuffle(pairs),R=shuffle(pairs);let sel=null,errors=0,found=0;
+  app.innerHTML=`<h2>${esc(m.title)}</h2>${tag(m.t)} <p class="small">Tippe links einen Begriff und rechts die passende Erklärung an.</p>
+  <div class="meta"><span id="mst">0/${pairs.length}</span><span id="mer">Fehler: 0</span></div>
+  <div class="mgrid"><div>${L.map(p=>`<button class="mi" style="width:100%;margin:5px 0" data-s="l" data-i="${p.i}"><b>${esc(p.l)}</b></button>`).join("")}</div>
+  <div>${R.map(p=>`<button class="mi" style="width:100%;margin:5px 0" data-s="r" data-i="${p.i}">${esc(p.r)}</button>`).join("")}</div></div>
+  <div id="res"></div><div class="row"><button class="btn sec" id="rst">Neu mischen</button></div>${backBar("match")}`;
+  $("#rst").onclick=()=>matchRun(m);
+  app.querySelectorAll(".mi").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("done"))return;
+    if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");found++;sel=null;
+      $("#mst").textContent=found+"/"+pairs.length;
+      if(found===pairs.length){const pct=Math.max(0,Math.round((pairs.length-errors)/pairs.length*100));saveBest(m.id,pct);
+        $("#res").innerHTML=`<div class="fb ${errors===0?"ok":"mid"}"><b>Fertig!</b> ${errors} Fehler – ${pct} %</div>`}}
+    else{errors++;$("#mer").textContent="Fehler: "+errors;[sel,b].forEach(x=>{x.classList.add("shake");setTimeout(()=>x.classList.remove("shake"),350)});sel.classList.remove("sel");sel=null}
+  });
+}
+
+/* ---------- Reihenfolge ---------- */
+function orderRun(o){
+  window.scrollTo(0,0);
+  let cur=shuffle(o.items.map((t,i)=>({t,i})));
+  if(cur.every((x,k)=>x.i===k))cur.reverse();
+  const draw=(checked)=>{
+    app.innerHTML=`<h2>${esc(o.title)}</h2>${tag(o.t)} ${srcTag(o)}<p class="small">Mit ▲ ▼ verschieben, dann „Prüfen“.</p>
+    <div id="ol">${cur.map((x,k)=>`<div class="oi ${checked?(x.i===k?"right":"wrong"):""}"><span class="n">${k+1}.</span><span class="t">${esc(x.t)}</span><span class="mv"><button data-u="${k}">▲</button><button data-d="${k}">▼</button></span></div>`).join("")}</div>
+    <div class="row"><button class="btn big" id="chk">Prüfen</button><button class="btn sec" id="sol">Lösung zeigen</button><button class="btn sec" id="rst">Neu mischen</button></div><div id="res"></div>${backBar("order")}`;
+    app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const k=+b.dataset.u;if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw()}});
+    app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=+b.dataset.d;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw()}});
+    $("#chk").onclick=()=>{const ok=cur.filter((x,k)=>x.i===k).length;const pct=Math.round(ok/cur.length*100);saveBest(o.id,pct);draw(true);
+      $("#res").innerHTML=`<div class="fb ${pct===100?"ok":"mid"}"><b>${ok}/${cur.length} an der richtigen Stelle</b>${pct===100?" 🎉":" – grün = richtig, rot = noch verschieben"}</div>`};
+    $("#sol").onclick=()=>{cur=o.items.map((t,i)=>({t,i}));draw(true)};
+    $("#rst").onclick=()=>orderRun(o);
+  };draw();
+}
+
+/* ---------- Sortieren ---------- */
+function sortRun(s){
+  window.scrollTo(0,0);
+  const items=shuffle(s.items);let k=0,ok=0;const wrong=[];
+  const step=()=>{
+    if(k>=items.length){const pct=Math.round(ok/items.length*100);saveBest(s.id,pct);
+      app.innerHTML=`<h2>${esc(s.title)}</h2><div class="card center"><div style="font-size:40px;font-weight:800">${pct} %</div>${ok}/${items.length} richtig</div>
+      ${wrong.length?`<h3>Das war falsch:</h3>${wrong.map(([t,c])=>`<div class="card">${esc(t)} → <b>${esc(s.cats[c])}</b></div>`).join("")}`:""}
+      <div class="row"><button class="btn big" id="again">Nochmal</button></div>${backBar("sort")}`;$("#again").onclick=()=>sortRun(s);return}
+    const [t,c]=items[k];
+    app.innerHTML=`<h2>${esc(s.title)}</h2><div class="meta"><span>${tag(s.t)}</span><span>${k+1}/${items.length} · ✓ ${ok}</span></div>
+    <div class="progress"><div style="width:${k/items.length*100}%"></div></div>
+    <div class="card sortcard">${esc(t)}</div>
+    <div class="row">${s.cats.map((n,i)=>`<button class="btn sec big" data-c="${i}">${esc(n)}</button>`).join("")}</div><div id="res"></div>${backBar("sort")}`;
+    let done=false;
+    app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(done)return;done=true;const g=+b.dataset.c===c;if(g)ok++;else wrong.push([t,c]);
+      b.classList.remove("sec");b.classList.add(g?"ok":"bad");
+      if(!g)app.querySelector(`[data-c="${c}"]`).classList.replace("sec","ok");
+      setTimeout(()=>{k++;step()},g?550:1400)});
+  };step();
+}
+
+/* ---------- Diagramm erkennen ---------- */
+function diagQuiz(){
+  if(!active.has("bs")){toast("Thema „Bev.-struktur“ ist abgewählt");}
+  current="diag";
+  const forms=[["pyr","Pyramide","Bevölkerungswachstum"],["bie","Bienenkorb","Stagnation"],["urn","Urne","Bevölkerungsrückgang"]];
+  let round=0,score=0;const N=8;
+  const q=()=>{
+    window.scrollTo(0,0);
+    if(round>=N){app.innerHTML=`<h1>📊 Ergebnis</h1><div class="card center"><div style="font-size:40px;font-weight:800">${score}/${N}</div></div><div class="row"><button class="btn big" onclick="diagQuiz()">Nochmal</button><button class="btn sec big" onclick="home()">Start</button></div>`;return}
+    const f=forms[Math.floor(Math.random()*3)];const askDev=Math.random()<.5;
+    const opts=askDev?shuffle(forms.map(x=>x[2])):shuffle(forms.map(x=>x[1]));const right=askDev?f[2]:f[1];
+    const w=170+Math.round(Math.random()*30),h=180+Math.round(Math.random()*20);
+    app.innerHTML=`<h2>📊 Diagramm erkennen</h2><div class="meta"><span>Frage ${round+1}/${N}</span><span>✓ ${score}</span></div>
+    <div class="progress"><div style="width:${round/N*100}%"></div></div>
+    <div class="card center">${popSVG(f[0],w,h)}<p style="font-weight:700;font-size:19px">${askDev?"Welche Entwicklung zeigt dieses Diagramm?":"Wie heißt diese Grundform?"}</p></div>
+    ${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}<div id="res"></div>`;
+    let ans=false;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const ok=b.dataset.o===right;if(ok)score++;
+      app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===right)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+      $("#res").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${f[1]} → ${f[2]}</b></div><div class="row"><button class="btn big" id="nx">Weiter →</button></div>`;
+      $("#nx").onclick=()=>{round++;q()}});
+  };q();
+}
+
+/* ---------- Probetest ---------- */
+function testSetup(){
+  current="test";window.scrollTo(0,0);
+  app.innerHTML=`<h1>📝 Probetest</h1><div class="card"><p>Gemischte Aufgaben (Multiple Choice, Richtig/Falsch, Eintippen, Sortieren) aus den gewählten Themen. Erst am Ende siehst du die Auswertung – wie in einer echten Kontrolle.</p>
+  <div class="setrow"><label>Anzahl Aufgaben</label>${seg("tn",[[10,"10"],[15,"15"],[25,"25"]],settings.tn||15)}</div>
+  <div class="row"><button class="btn big" id="go">Test starten</button></div></div>`;
+  app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings.tn=+b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+  $("#go").onclick=()=>{
+    const pool=[...inTopics(MC).map(x=>({k:"mc",x})),...inTopics(TF).map(x=>({k:"tf",x})),...inTopics(CARDS).filter(c=>c.k).map(x=>({k:"type",x})),
+      ...inTopics(SORTS).flatMap(s=>s.items.map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.title,id:"S_"+s.id+t}})))];
+    testRun(shuffle(pool).slice(0,settings.tn||15));
+  };
+}
+function testRun(list){
+  let i=0;const res=[];
+  const nextQ=()=>{
+    window.scrollTo(0,0);
+    if(i>=list.length)return testEnd(res);
+    const {k,x}=list[i];
+    const head=`<div class="meta"><span>${tag(x.t)}</span><span>Aufgabe ${i+1}/${list.length}</span></div><div class="progress"><div style="width:${i/list.length*100}%"></div></div>`;
+    const rec=(ok,given)=>{res.push({k,x,ok,given});i++;nextQ()};
+    if(k==="mc"){const opts=shuffle(x.o);app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b></div>${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}`;
+      app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>rec(b.dataset.o===x.o[0],b.dataset.o))}
+    if(k==="tf"){app.innerHTML=head+`<div class="card sortcard">${esc(x.s)}</div><div class="row"><button class="btn ok big" data-v="1">Richtig</button><button class="btn bad big" data-v="0">Falsch</button></div>`;
+      app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>rec((b.dataset.v==="1")===x.v,b.dataset.v==="1"?"Richtig":"Falsch"))}
+    if(k==="type"){app.innerHTML=head+`<div class="card"><b style="font-size:20px">${esc(x.q)}</b></div><input type="text" id="inp" placeholder="Antwort …" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:10px"><button class="btn big" id="ok">Abgeben →</button></div>`;
+      const inp=$("#inp");setTimeout(()=>inp.focus(),50);const go=()=>rec(checkAnswer(inp.value,x.k).ok,inp.value);$("#ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()}}
+    if(k==="sort"){app.innerHTML=head+`<p class="small">${esc(x.title)}</p><div class="card sortcard">${esc(x.q)}</div><div class="row">${x.cats.map((n,j)=>`<button class="btn sec big" data-c="${j}">${esc(n)}</button>`).join("")}</div>`;
+      app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>rec(+b.dataset.c===x.c,x.cats[+b.dataset.c]))}
+  };nextQ();
+}
+function testEnd(res){
+  window.scrollTo(0,0);
+  const ok=res.filter(r=>r.ok).length,pct=Math.round(ok/res.length*100);
+  const note=pct>=92?1:pct>=81?2:pct>=67?3:pct>=50?4:pct>=30?5:6;
+  res.forEach(r=>{if(r.x.id&&r.k!=="sort")mark(r.x.id,r.ok)});
+  const corr=r=>r.k==="mc"?r.x.o[0]:r.k==="tf"?(r.x.v?"Richtig":"Falsch")+" – "+r.x.e:r.k==="type"?r.x.a:r.x.cats[r.x.c];
+  app.innerHTML=`<h1>📝 Auswertung</h1><div class="card center"><div style="font-size:46px;font-weight:800">${ok}/${res.length}</div><div>${pct} % · ungefähre Note: <b>${note}</b></div><p class="small">Notenschlüssel nur geschätzt – dein Lehrer kann anders bewerten.</p></div>
+  ${res.filter(r=>!r.ok).map(r=>`<div class="card"><b>${esc(r.x.q||r.x.s)}</b><br><span style="color:var(--bad)">Deine Antwort: ${esc(r.given||"–")}</span><br><span style="color:var(--ok)">Richtig: ${esc(corr(r))}</span></div>`).join("")}
+  <div class="row"><button class="btn big" onclick="testSetup()">Neuer Test</button><button class="btn sec big" onclick="home()">Start</button></div>`;
+}
+
+/* ---------- Statistik ---------- */
+function stats(){
+  current="stats";window.scrollTo(0,0);
+  const all=[...CARDS,...MC,...TF];
+  const rows=Object.entries(TOPICS).map(([k,v])=>{const items=all.filter(x=>x.t===k);const seen=items.filter(x=>prog[x.id]);const good=items.filter(x=>prog[x.id]&&prog[x.id].last===1);
+    return `<div class="statbar"><span class="lab">${v.ic} ${v.name}</span><div class="bar"><div style="width:${good.length/items.length*100}%;background:var(--ok)"></div><div style="width:${(seen.length-good.length)/items.length*100}%;background:var(--bad)"></div></div><span class="small">${good.length}/${items.length}</span></div>`}).join("");
+  app.innerHTML=`<h1>📊 Dein Fortschritt</h1><div class="card">${rows}<p class="small">Grün = zuletzt richtig · Rot = zuletzt falsch · Grau = noch nicht geübt</p></div>
+  <div class="row"><button class="btn" onclick="hardMode()">🔥 Schwierige Karten üben</button><button class="btn sec" id="reset">Fortschritt zurücksetzen</button></div>
+  <p class="small">Der Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</p>`;
+  $("#reset").onclick=()=>{if(confirm("Wirklich den ganzen Fortschritt löschen?")){prog={};saveProg();stats()}};
+}
+
+renderChips();home();
+</script>
+</body>
+</html>
