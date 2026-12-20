@@ -137,7 +137,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--acc2)}
     <button class="iconbtn" id="homeBtn" aria-label="Start">🏠</button>
     <div class="logo"><div class="dot">中</div>China – Lernbank</div>
     <div class="spacer"></div>
-    <button class="iconbtn" id="xBtn">🌐</button>
+    <button class="iconbtn" id="xBtn">🔢</button>
     <button class="iconbtn" id="statBtn">📊</button>
   </div>
   <div class="chips" id="chips"></div>
@@ -163,12 +163,12 @@ const TOPICS = {
 const CARDS = [
  // ===== HUANG HE =====
  {id:"hh1",t:"hh",src:"h",q:"Wie lautet die deutsche Übersetzung des chinesischen Flussnamens „Huang He“?",a:"Gelber Fluss",k:["gelber fluss"]},
- {id:"hh2",t:"hh",src:"h",q:"Der Huang He wird oft mit einem Fabeltier verglichen. Wie lautet dieser Beiname („Gelber …“)?",a:"„Gelber Drache“",k:["drache"]},
- {id:"hh3",t:"hh",src:"w",q:"Der Huang He hat einen Beinamen, der auf seine vielen Überschwemmungskatastrophen hinweist. Wie lautet er?",a:"„Kummer Chinas“ – wegen der vielen verheerenden Überschwemmungen",k:["kummer"]},
+ {id:"hh2",ex:1,t:"hh",src:"h",q:"Der Huang He wird oft mit einem Fabeltier verglichen. Wie lautet dieser Beiname („Gelber …“)?",a:"„Gelber Drache“",k:["drache"]},
+ {id:"hh3",ex:1,t:"hh",src:"w",q:"Der Huang He hat einen Beinamen, der auf seine vielen Überschwemmungskatastrophen hinweist. Wie lautet er?",a:"„Kummer Chinas“ – wegen der vielen verheerenden Überschwemmungen",k:["kummer"]},
  {id:"hh4",t:"hh",src:"h",q:"Erkläre, warum das Wasser des Huang He gelb ist.",a:"Er transportiert riesige Mengen feiner Lössteilchen (Schwebstoffe), die er im Lössbergland abträgt.",k:["loess"]},
- {id:"hh5",t:"hh",src:"w",q:"Wie lang ist der Huang He ungefähr (in km)?",a:"ca. 5 464 km – der zweitlängste Fluss Chinas (nach dem Jangtsekiang)",k:["5464","5 464","5500","5 500"]},
- {id:"hh6",t:"hh",src:"w",q:"In welchem Hochland entspringt der Huang He?",a:"Im Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai), in über 4 000 m Höhe",k:["tibet","qinghai","bayan"]},
- {id:"hh7",t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",a:"In das Bohai-Meer (Golf von Bohai, Teil des Gelben Meeres) in der Provinz Shandong",k:["bohai","gelbe meer","gelbes meer"]},
+ {id:"hh5",ex:1,t:"hh",src:"w",q:"Wie lang ist der Huang He ungefähr (in km)?",a:"ca. 5 464 km – der zweitlängste Fluss Chinas (nach dem Jangtsekiang)",k:["5464","5 464","5500","5 500"]},
+ {id:"hh6",ex:1,t:"hh",src:"w",q:"In welchem Hochland entspringt der Huang He?",a:"Im Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai), in über 4 000 m Höhe",k:["tibet","qinghai","bayan"]},
+ {id:"hh7",ex:1,t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",a:"In das Bohai-Meer (Golf von Bohai, Teil des Gelben Meeres) in der Provinz Shandong",k:["bohai","gelbe meer","gelbes meer"]},
  {id:"hh8",t:"hh",src:"w",q:"Erkläre den Begriff Löss: Was für ein Material ist das und welche Eigenschaft hat es?",a:"Feines, gelbliches, sehr fruchtbares Lockermaterial (Gesteinsstaub), das vom Wind herangeweht und abgelagert wurde",k:["staub","feines","fein"]},
  {id:"hh9",t:"hh",src:"h",q:"Erkläre den Begriff Fluglöss: Wodurch wurde er transportiert und abgelagert, und woher stammt er?",a:"Löss, den der Wind aus den Wüsten und Steppen Zentralasiens (z. B. Gobi) herangeweht und abgelagert hat – so ist das Lössbergland entstanden",k:["wind","geweht","weht"]},
  {id:"hh10",t:"hh",src:"h",q:"Erkläre den Begriff Schwemmlöss: Wodurch wurde er transportiert und was ist danach mit ihm passiert?",a:"Löss, den der Fluss abgetragen, mitgeführt und im Unterlauf wieder abgelagert (angeschwemmt) hat",k:[["fluss","wasser","geschwemmt","schwemm"],["abgelagert","ablager","angeschwemmt","abgesetzt"]]},
@@ -179,31 +179,31 @@ const CARDS = [
  {id:"hh15",t:"hh",src:"h",q:"Erkläre, warum das Flussbett des Huang He im Unterlauf jedes Jahr weiter ansteigt.",a:"Weil sich jedes Jahr Schwemmlöss im Flussbett ablagert.",k:["ablager","schwemmloess","abgelagert"]},
  {id:"hh16",t:"hh",src:"h",q:"Erkläre, warum die Menschen am Unterlauf des Huang He ihre Dämme immer weiter erhöhen müssen.",a:"Weil das Flussbett durch Ablagerungen ständig ansteigt – sie wollen sich vor Überschwemmungen schützen.",k:["ueberschwemm","hochwasser","flussbett"]},
  {id:"hh17",t:"hh",src:"h",q:"Was passiert, wenn am Huang He bei Hochwasser die Dämme brechen? Nenne mehrere Folgen.",a:"Große Überschwemmungen: Felder und Dörfer werden zerstört, viele Menschen sterben, der Fluss verlagert oft seinen Lauf. Gleichzeitig wird Schwemmlöss auf großer Fläche abgelagert.",k:["ueberschwemm","flut"]},
- {id:"hh18",t:"hh",src:"w",q:"Nenne die drei großen Landschaften, die der Huang He von der Quelle bis zur Mündung durchfließt – in der richtigen Reihenfolge.",a:"Hochland von Tibet → Lössbergland (Lössplateau) → Große Ebene (Nordchinesische Tiefebene) → Bohai-Meer",k:[["tibet"],["loess"],["ebene","tiefebene","tiefland"]]},
- {id:"hh19",t:"hh",src:"w",q:"Begründe, warum am Huang He schon sehr früh Siedlungen und Ackerbau entstanden („Wiege der chinesischen Kultur“).",a:"Die fruchtbaren Lössböden und das Flusswasser ermöglichten schon sehr früh Ackerbau – hier entstanden frühe chinesische Siedlungen und Reiche.",k:["fruchtbar","ackerbau","landwirtschaft"]},
- {id:"hh20",t:"hh",src:"w",q:"Hat der Huang He im Laufe der Geschichte immer an derselben Stelle ins Meer gemündet? Begründe deine Antwort.",a:"Nein. Durch Dammbrüche hat er seinen Unterlauf oft verlagert; die Mündung lag mal nördlich, mal südlich der Halbinsel Shandong (letzte große Verlagerung 1855).",k:["nein","verlager"]},
+ {id:"hh18",ex:1,t:"hh",src:"w",q:"Nenne die drei großen Landschaften, die der Huang He von der Quelle bis zur Mündung durchfließt – in der richtigen Reihenfolge.",a:"Hochland von Tibet → Lössbergland (Lössplateau) → Große Ebene (Nordchinesische Tiefebene) → Bohai-Meer",k:[["tibet"],["loess"],["ebene","tiefebene","tiefland"]]},
+ {id:"hh19",ex:1,t:"hh",src:"w",q:"Begründe, warum am Huang He schon sehr früh Siedlungen und Ackerbau entstanden („Wiege der chinesischen Kultur“).",a:"Die fruchtbaren Lössböden und das Flusswasser ermöglichten schon sehr früh Ackerbau – hier entstanden frühe chinesische Siedlungen und Reiche.",k:["fruchtbar","ackerbau","landwirtschaft"]},
+ {id:"hh20",ex:1,t:"hh",src:"w",q:"Hat der Huang He im Laufe der Geschichte immer an derselben Stelle ins Meer gemündet? Begründe deine Antwort.",a:"Nein. Durch Dammbrüche hat er seinen Unterlauf oft verlagert; die Mündung lag mal nördlich, mal südlich der Halbinsel Shandong (letzte große Verlagerung 1855).",k:["nein","verlager"]},
 
  // ===== BEVÖLKERUNGSENTWICKLUNG =====
- {id:"be1",t:"be",src:"h",q:"In welchem Jahr wurde die Volksrepublik China gegründet?",a:"1949",k:["1949"]},
+ {id:"be1",ex:1,t:"be",src:"h",q:"In welchem Jahr wurde die Volksrepublik China gegründet?",a:"1949",k:["1949"]},
  {id:"be2",t:"be",src:"h",q:"Erkläre, warum die Bevölkerung Chinas nach 1949 sehr schnell wuchs. Gehe dabei auf Geburtenrate und Sterberate ein.",a:"Mit der wirtschaftlichen Entwicklung verbesserten sich medizinische Versorgung und Ernährung → Sterberate sank, Geburtenrate blieb hoch, Lebenserwartung stieg.",k:[["sterbe"],["geburt"]]},
- {id:"be3",t:"be",src:"h",q:"Um das Jahr 1960 stieg in China die Sterberate plötzlich stark an und die Geburtenrate fiel. Was war die Ursache?",a:"Eine große Hungersnot: Die Sterberate stieg stark an, die Geburtenrate fiel. Danach stieg die Geburtenrate wieder stark an.",k:["hunger"]},
- {id:"be4",t:"be",src:"w",q:"Durch welche politische Kampagne unter Mao Zedong kam es zur Hungersnot von 1959–1961?",a:"Der „Große Sprung nach vorn“ (unter Mao Zedong)",k:["grosse sprung","sprung"]},
- {id:"be5",t:"be",src:"h",q:"In welchem Jahr führte China die Ein-Kind-Politik ein?",a:"1980 (laut deinem Hefter; teils wird auch 1979 genannt)",k:["1980","1979"]},
+ {id:"be3",ex:1,t:"be",src:"h",q:"Um das Jahr 1960 stieg in China die Sterberate plötzlich stark an und die Geburtenrate fiel. Was war die Ursache?",a:"Eine große Hungersnot: Die Sterberate stieg stark an, die Geburtenrate fiel. Danach stieg die Geburtenrate wieder stark an.",k:["hunger"]},
+ {id:"be4",ex:1,t:"be",src:"w",q:"Durch welche politische Kampagne unter Mao Zedong kam es zur Hungersnot von 1959–1961?",a:"Der „Große Sprung nach vorn“ (unter Mao Zedong)",k:["grosse sprung","sprung"]},
+ {id:"be5",ex:1,t:"be",src:"h",q:"In welchem Jahr führte China die Ein-Kind-Politik ein?",a:"1980 (laut deinem Hefter; teils wird auch 1979 genannt)",k:["1980","1979"]},
  {id:"be6",t:"be",src:"h",q:"Mit welcher Begründung führte China die Ein-Kind-Politik ein?",a:"Man befürchtete, dass die Zunahme der Bevölkerung die Entwicklung des Landes und die verbesserten Lebensverhältnisse gefährden könnte.",k:["entwicklung","lebensverhaeltnis","wachstum","zunahme"]},
  {id:"be7",t:"be",src:"h",q:"Nenne mindestens drei Vergünstigungen (Vorteile), die Paare mit nur einem Kind während der Ein-Kind-Politik bekamen.",a:"Kostenlose medizinische Betreuung, höhere Altersversorgung, Prämien, Bevorzugung bei Wohnungen sowie bei Kindergarten- und Schulplätzen",k:["medizin","praemie","wohnung","alters","schul","kindergarten"]},
  {id:"be8",t:"be",src:"h",q:"Nenne die drei Probleme, die in China durch die Ein-Kind-Politik entstanden sind.",a:"Überalterung, Belastung des Rentensystems, Veränderung der Bevölkerungsstruktur",k:[["ueberalter","alter"],["rente"],["struktur"]]},
- {id:"be9",t:"be",src:"h",q:"In welchem Jahr führte China die Zwei-Kind-Politik ein, und wie entwickelte sich danach die Geburtenrate?",a:"2016. Nach einem kurzen Anstieg fiel die Geburtenrate weiter.",k:["2016"]},
- {id:"be10",t:"be",src:"h",q:"Was erlaubt die Drei-Kind-Politik, seit wann gilt sie und welches Ziel verfolgt die Regierung damit?",a:"Seit 2021 dürfen verheiratete Paare drei Kinder bekommen; frühere Beschränkungen wurden per Gesetz aufgehoben. Ziel: die viel zu niedrige Geburtenrate anheben. Ob es hilft, ist ungewiss.",k:["2021","drei"]},
+ {id:"be9",ex:1,t:"be",src:"h",q:"In welchem Jahr führte China die Zwei-Kind-Politik ein, und wie entwickelte sich danach die Geburtenrate?",a:"2016. Nach einem kurzen Anstieg fiel die Geburtenrate weiter.",k:["2016"]},
+ {id:"be10",ex:1,t:"be",src:"h",q:"Was erlaubt die Drei-Kind-Politik, seit wann gilt sie und welches Ziel verfolgt die Regierung damit?",a:"Seit 2021 dürfen verheiratete Paare drei Kinder bekommen; frühere Beschränkungen wurden per Gesetz aufgehoben. Ziel: die viel zu niedrige Geburtenrate anheben. Ob es hilft, ist ungewiss.",k:["2021","drei"]},
  {id:"be11",t:"be",src:"h",q:"Nenne vier Gründe, warum viele Familien in China heute nur ein Kind möchten, obwohl mehr Kinder erlaubt wären.",a:"Zeitaufwand, finanzielle Belastung (Ernährung, Kleidung, Bildung), Wohnraum (wenig Platz, hohe Kosten), Lebensstandard (eigenen halten + Kind gute Chancen geben)",k:[["zeit"],["finanz","kosten","geld"],["wohn"],["lebensstandard","standard"]]},
  {id:"be12",t:"be",src:"w",q:"Erkläre den Begriff Geburtenrate.",a:"Zahl der Lebendgeborenen pro 1 000 Einwohner in einem Jahr (in ‰)",k:["1000","1 000","promille"]},
  {id:"be13",t:"be",src:"w",q:"Erkläre den Begriff Sterberate.",a:"Zahl der Gestorbenen pro 1 000 Einwohner in einem Jahr (in ‰)",k:["1000","1 000","promille"]},
  {id:"be14",t:"be",src:"w",q:"Wie berechnet man das natürliche Bevölkerungswachstum eines Landes?",a:"Geburtenrate minus Sterberate",k:[["geburt"],["sterbe"]]},
- {id:"be15",t:"be",src:"w",q:"Wie viele Einwohner hatte China ungefähr Ende 2025?",a:"rund 1,405 Milliarden (ca. 3,4 Mio. weniger als im Vorjahr)",k:["1,4","1.4","1,405","1405","14 milliarden","1 4"]},
- {id:"be16",t:"be",src:"w",q:"Seit welchem Jahr nimmt die Einwohnerzahl Chinas ab?",a:"Seit 2022 (2025 war das vierte Jahr in Folge mit Rückgang)",k:["2022"]},
- {id:"be17",t:"be",src:"w",q:"Welches Land hat China im Jahr 2023 als bevölkerungsreichstes Land der Welt überholt?",a:"Indien",k:["indien"]},
- {id:"be18",t:"be",src:"w",q:"Wie hoch war Chinas Geburtenrate im Jahr 2025 (Geburten je 1 000 Einwohner)?",a:"5,63 Geburten je 1 000 Einwohner – der niedrigste Wert seit 1949 (nur 7,92 Mio. Geburten, aber 11,31 Mio. Sterbefälle)",k:["5,63","5.63","5 63","563"]},
+ {id:"be15",ex:1,t:"be",src:"w",q:"Wie viele Einwohner hatte China ungefähr Ende 2025?",a:"rund 1,405 Milliarden (ca. 3,4 Mio. weniger als im Vorjahr)",k:["1,4","1.4","1,405","1405","14 milliarden","1 4"]},
+ {id:"be16",ex:1,t:"be",src:"w",q:"Seit welchem Jahr nimmt die Einwohnerzahl Chinas ab?",a:"Seit 2022 (2025 war das vierte Jahr in Folge mit Rückgang)",k:["2022"]},
+ {id:"be17",ex:1,t:"be",src:"w",q:"Welches Land hat China im Jahr 2023 als bevölkerungsreichstes Land der Welt überholt?",a:"Indien",k:["indien"]},
+ {id:"be18",ex:1,t:"be",src:"w",q:"Wie hoch war Chinas Geburtenrate im Jahr 2025 (Geburten je 1 000 Einwohner)?",a:"5,63 Geburten je 1 000 Einwohner – der niedrigste Wert seit 1949 (nur 7,92 Mio. Geburten, aber 11,31 Mio. Sterbefälle)",k:["5,63","5.63","5 63","563"]},
  {id:"be19",t:"be",src:"h",q:"Erkläre den Begriff Überalterung.",a:"Der Anteil älterer Menschen an der Bevölkerung wird immer größer, der Anteil junger Menschen immer kleiner.",k:[["aelter","alte","senior"],["anteil","mehr","groesser"]]},
- {id:"be20",t:"be",src:"w",q:"Mit welcher Maßnahme versucht China, sein Rentensystem zu entlasten?",a:"Das Renteneintrittsalter wird schrittweise angehoben (für Männer z. B. von 60 auf 63 Jahre).",k:["rentenalter","renteneintritt","anheben","angehoben","laenger arbeiten"]},
+ {id:"be20",ex:1,t:"be",src:"w",q:"Mit welcher Maßnahme versucht China, sein Rentensystem zu entlasten?",a:"Das Renteneintrittsalter wird schrittweise angehoben (für Männer z. B. von 60 auf 63 Jahre).",k:["rentenalter","renteneintritt","anheben","angehoben","laenger arbeiten"]},
 
  // ===== BEVÖLKERUNGSSTRUKTUR =====
  {id:"bs1",t:"bs",src:"h",q:"Was zeigt ein Bevölkerungsdiagramm? Nenne, wonach die Bevölkerung darin aufgeteilt ist.",a:"Den Altersaufbau einer Bevölkerung, getrennt nach Männern und Frauen. Es spiegelt auch geschichtliche Ereignisse und ermöglicht Prognosen für die Zukunft.",k:[["alter"],["mann","maenner","geschlecht","frau"]]},
@@ -220,11 +220,11 @@ const CARDS = [
  {id:"bs12",t:"bs",src:"h",q:"Der 4. Schritt beim Auswerten eines Bevölkerungsdiagramms heißt „Schlussfolgern“. Was leitest du in diesem Schritt ab, und was zeigst du auf?",a:"Ableiten, wie sich die Bevölkerung entwickelt (Wachstum, Stagnation, Schrumpfung) und Folgen der Altersstruktur aufzeigen (Nahrung, Schulen, Arbeitsplätze, Seniorenheime, Sozial- und Gesundheitssystem …)",k:[["wachstum","stagnation","schrumpf","entwick"],["folge","schul","arbeit","senior","rente"]]},
  {id:"bs13",t:"bs",src:"h",q:"Was ist in einem Bevölkerungsdiagramm auf der waagerechten x-Achse dargestellt und was auf der senkrechten y-Achse?",a:"x-Achse: Anzahl bzw. Anteil der Menschen (absolute Zahlen oder Prozent), links Männer, rechts Frauen. y-Achse: Altersstufen (meist in Fünfjahresschritten)",k:[["anzahl","anteil","prozent","absolut"],["alter"]]},
  {id:"bs14",t:"bs",src:"h",q:"Die Altersstruktur einer Bevölkerung hat Folgen für ein Land. Nenne mindestens drei Bereiche, auf die sie sich auswirkt.",a:"Versorgung mit Nahrungsmitteln, Bedarf an Schulen und Arbeitsplätzen, Seniorenheime, Versorgung der Nicht-Erwerbstätigen, Auswirkungen auf Gesundheits- und Sozialsystem",k:["schul","arbeitsplae","senior","nahrung","rente","gesundheit","sozial"]},
- {id:"bs15",t:"bs",src:"h",q:"Im Unterricht habt ihr ein Bevölkerungsdiagramm von Indien ausgewertet. Aus welchem Jahr stammt es, und wie viele Einwohner hatte Indien damals ungefähr?",a:"Indien, 2021, Gesamtbevölkerung 1 393 409 032 (≈ 1,39 Mrd.)",k:["1,39","1.39","1393","1 393","1,4","1.4"]},
- {id:"bs16",t:"bs",src:"h",q:"In Indien (2021) sind 8,4 % der Menschen 0–4 Jahre alt, 8,4 % sind 5–9 Jahre und 9,0 % sind 10–14 Jahre alt. Berechne den Anteil der Kinder und Jugendlichen (0–14 Jahre) an der Bevölkerung.",a:"8,4 % + 8,4 % + 9,0 % = 25,8 % (gut ein Viertel)",k:["25,8","25.8","258","26","viertel"]},
- {id:"bs17",t:"bs",src:"w",q:"Welcher Grundform ähnelt das Bevölkerungsdiagramm von Indien (2021), und was bedeutet das für die Bevölkerungsentwicklung Indiens?",a:"Pyramide – die untersten Altersgruppen (0–9 J.) sind aber schon etwas schmaler als die 10–24-Jährigen → Übergang zum Bienenkorb. Bevölkerung wächst noch, aber langsamer.",k:["pyramide"]},
+ {id:"bs15",ex:1,t:"bs",src:"h",q:"Im Unterricht habt ihr ein Bevölkerungsdiagramm von Indien ausgewertet. Aus welchem Jahr stammt es, und wie viele Einwohner hatte Indien damals ungefähr?",a:"Indien, 2021, Gesamtbevölkerung 1 393 409 032 (≈ 1,39 Mrd.)",k:["1,39","1.39","1393","1 393","1,4","1.4"]},
+ {id:"bs16",ex:1,t:"bs",src:"h",q:"In Indien (2021) sind 8,4 % der Menschen 0–4 Jahre alt, 8,4 % sind 5–9 Jahre und 9,0 % sind 10–14 Jahre alt. Berechne den Anteil der Kinder und Jugendlichen (0–14 Jahre) an der Bevölkerung.",a:"8,4 % + 8,4 % + 9,0 % = 25,8 % (gut ein Viertel)",k:["25,8","25.8","258","26","viertel"]},
+ {id:"bs17",ex:1,t:"bs",src:"w",q:"Welcher Grundform ähnelt das Bevölkerungsdiagramm von Indien (2021), und was bedeutet das für die Bevölkerungsentwicklung Indiens?",a:"Pyramide – die untersten Altersgruppen (0–9 J.) sind aber schon etwas schmaler als die 10–24-Jährigen → Übergang zum Bienenkorb. Bevölkerung wächst noch, aber langsamer.",k:["pyramide"]},
  {id:"bs18",t:"bs",src:"h",q:"In einem Land gibt es immer mehr ältere Menschen und immer weniger Kinder. Welche Folgen hat das für Einrichtungen wie Schulen, Kindergärten und Seniorenheime?",a:"Mehr alte Menschen, weniger Geburten → es werden mehr Seniorenheime gebraucht, aber weniger Schulen und Kindergärten; Rentensystem wird stärker belastet.",k:["senior","schul","kindergarten","rente","pflege"]},
- {id:"bs19",t:"bs",src:"h",q:"Wie haben sich in China von 1990 bis 2020 der Anteil der Kinder (0–14 J.) und der Anteil der Älteren (65+ J.) verändert? Zu welcher Grundform entwickelt sich Chinas Bevölkerungsdiagramm dadurch?",a:"Der Anteil der 0–14-Jährigen ist deutlich gesunken (von knapp 30 % auf unter 20 %), der Anteil der über 65-Jährigen ist gestiegen. China entwickelt sich Richtung Urnenform.",k:[["kinder","0","14","jung"],["alt","65","senior","gestiegen","steigt"]]},
+ {id:"bs19",ex:1,t:"bs",src:"h",q:"Wie haben sich in China von 1990 bis 2020 der Anteil der Kinder (0–14 J.) und der Anteil der Älteren (65+ J.) verändert? Zu welcher Grundform entwickelt sich Chinas Bevölkerungsdiagramm dadurch?",a:"Der Anteil der 0–14-Jährigen ist deutlich gesunken (von knapp 30 % auf unter 20 %), der Anteil der über 65-Jährigen ist gestiegen. China entwickelt sich Richtung Urnenform.",k:[["kinder","0","14","jung"],["alt","65","senior","gestiegen","steigt"]]},
  {id:"bs20",t:"bs",src:"h",q:"Warum ist es für ein Land wichtig, seine Altersstruktur zu kennen? Nenne Beispiele für Planungen.",a:"Für Planungen: Müssen weitere Schulen gebaut werden? Braucht man mehr altersgerechte Wohnungen? Reichen die Arbeitsplätze für alle?",k:["schul","wohnung","arbeitsplae","plan"]},
 
  // ===== BEVÖLKERUNGSVERTEILUNG =====
@@ -238,10 +238,10 @@ const CARDS = [
  {id:"bv8",t:"bv",src:"h",q:"In welchem Teil Chinas konzentrieren sich Großstädte, Ballungsräume und Arbeitsplätze?",a:"Im Osten (besonders an der Küste)",k:["osten","ost","kueste"]},
  {id:"bv9",t:"bv",src:"h",q:"Ergänze den Satz: „Relief und Wasserverfügbarkeit beeinflussen die Möglichkeiten der landwirtschaftlichen Nutzung und damit die ______.“",a:"Siedlungsentwicklung",k:["siedlungsentwicklung"]},
  {id:"bv10",t:"bv",src:"h",q:"Ergänze den Satz: „Wirtschaftliche Faktoren wie das ______ fördern zusätzlich die Konzentration der Bevölkerung in Städten.“",a:"Arbeitsplatzangebot",k:["arbeitsplatzangebot","arbeitsplatz"]},
- {id:"bv11",t:"bv",src:"w",q:"Was zeigt die Hu-Linie (Heihe-Tengchong-Linie) über die Bevölkerungsverteilung in China?",a:"Eine gedachte Linie von Heihe (Nordosten) nach Tengchong (Südwesten). Östlich davon leben ca. 94 % der Bevölkerung auf nur ca. 43 % der Fläche.",k:["heihe","tengchong","94","linie"]},
- {id:"bv12",t:"bv",src:"w",q:"Nenne drei große Ballungsräume (Großstadtregionen) im Osten Chinas.",a:"Z. B. Peking–Tianjin, Shanghai/Jangtsekiang-Delta, Perlflussdelta (Guangzhou, Shenzhen, Hongkong)",k:[["peking","beijing","shanghai","perlfluss","guangzhou","shenzhen","hongkong","tianjin"]]},
+ {id:"bv11",ex:1,t:"bv",src:"w",q:"Was zeigt die Hu-Linie (Heihe-Tengchong-Linie) über die Bevölkerungsverteilung in China?",a:"Eine gedachte Linie von Heihe (Nordosten) nach Tengchong (Südwesten). Östlich davon leben ca. 94 % der Bevölkerung auf nur ca. 43 % der Fläche.",k:["heihe","tengchong","94","linie"]},
+ {id:"bv12",ex:1,t:"bv",src:"w",q:"Nenne drei große Ballungsräume (Großstadtregionen) im Osten Chinas.",a:"Z. B. Peking–Tianjin, Shanghai/Jangtsekiang-Delta, Perlflussdelta (Guangzhou, Shenzhen, Hongkong)",k:[["peking","beijing","shanghai","perlfluss","guangzhou","shenzhen","hongkong","tianjin"]]},
  {id:"bv13",t:"bv",src:"w",q:"Begründe, warum der Westen Chinas nur dünn besiedelt ist.",a:"Hochgebirge und Hochland (Tibet), Wüsten (Taklamakan, Gobi), wenig Niederschlag, kalt bzw. trocken → kaum Landwirtschaft, wenige Arbeitsplätze",k:["hochland","gebirge","trocken","wueste","niederschlag","kalt"]},
- {id:"bv14",t:"bv",src:"w",q:"Wie viel Prozent der Menschen in China lebten 2025 ungefähr in Städten?",a:"Etwa 68 % (2005 waren es erst ca. 43 %)",k:["68"]},
+ {id:"bv14",ex:1,t:"bv",src:"w",q:"Wie viel Prozent der Menschen in China lebten 2025 ungefähr in Städten?",a:"Etwa 68 % (2005 waren es erst ca. 43 %)",k:["68"]},
  {id:"bv15",t:"bv",src:"w",q:"Wodurch erhält der Osten Chinas seine hohen Niederschläge?",a:"Vom Sommermonsun, der feuchte Luft vom Meer ins Land bringt",k:["monsun"]},
  {id:"bv16",t:"bv",src:"h",q:"Begründe in einem Satz, warum so viele Menschen im Osten Chinas leben. Nenne dabei einen natürlichen und einen wirtschaftlichen Grund.",a:"Flaches Land, viel Niederschlag und große Flüsse ermöglichen Landwirtschaft und Siedlungen; dazu kommen Großstädte mit vielen Arbeitsplätzen in Industrie und Dienstleistung.",k:[["flach","tiefland","niederschlag","fluss","wasser"],["arbeit","stadt","staedte","industrie"]]}
 ];
@@ -253,18 +253,18 @@ const MC = [
  {id:"m3",t:"hh",src:"h",q:"Wie nennt man Löss, der vom Wind abgelagert wurde?",o:["Fluglöss","Schwemmlöss","Windsand","Flusslöss"],e:"Fluglöss = vom Wind herangeweht. Schwemmlöss = vom Fluss angeschwemmt."},
  {id:"m4",t:"hh",src:"h",q:"Was ist ein Dammuferfluss?",o:["Ein Fluss, der höher als seine Umgebung zwischen Dämmen fließt","Ein Fluss, der in einem Stausee endet","Ein Fluss mit natürlichen Sandbänken","Ein Fluss, der unter der Erde fließt"],e:"Ablagerungen heben das Flussbett, die Menschen erhöhen die Dämme – der Fluss liegt schließlich über dem Umland."},
  {id:"m5",t:"hh",src:"h",q:"Warum lagert der Huang He im Unterlauf so viel ab?",o:["Geringes Gefälle – das Wasser fließt langsamer","Weil es dort mehr regnet","Weil das Wasser dort gefriert","Weil dort Staudämme fehlen"],e:"Weniger Gefälle → geringere Fließgeschwindigkeit → weniger Transportkraft → Ablagerung."},
- {id:"m6",t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",o:["Bohai-Meer (Gelbes Meer)","Südchinesisches Meer","Ostchinesisches Meer","Japanisches Meer"],e:"Er mündet in der Provinz Shandong in den Golf von Bohai."},
- {id:"m7",t:"hh",src:"w",q:"Wo entspringt der Huang He?",o:["Im Hochland von Tibet","In der Wüste Gobi","Im Himalaya in Nepal","In der Mongolei"],e:"Im Bayan-Har-Gebirge in der Provinz Qinghai (Hochland von Tibet)."},
+ {id:"m6",ex:1,t:"hh",src:"w",q:"In welches Meer mündet der Huang He?",o:["Bohai-Meer (Gelbes Meer)","Südchinesisches Meer","Ostchinesisches Meer","Japanisches Meer"],e:"Er mündet in der Provinz Shandong in den Golf von Bohai."},
+ {id:"m7",ex:1,t:"hh",src:"w",q:"Wo entspringt der Huang He?",o:["Im Hochland von Tibet","In der Wüste Gobi","Im Himalaya in Nepal","In der Mongolei"],e:"Im Bayan-Har-Gebirge in der Provinz Qinghai (Hochland von Tibet)."},
  {id:"m8",t:"hh",src:"h",q:"Wie entsteht eine Aufschüttungsebene?",o:["Durch Ablagerung von Flussmaterial über lange Zeit","Durch Hebung der Erdkruste","Durch Gletscher","Durch Vulkanausbrüche"],e:"Beim Huang He: Schwemmlöss wird bei Überschwemmungen großflächig abgelagert → Große Ebene."},
- {id:"m9",t:"hh",src:"w",q:"Welcher Beiname beschreibt die Gefahr des Huang He?",o:["Kummer Chinas","Stolz Chinas","Herz Chinas","Mutter des Meeres"],e:"Wegen der vielen Überschwemmungskatastrophen nennt man ihn „Kummer Chinas“."},
+ {id:"m9",ex:1,t:"hh",src:"w",q:"Welcher Beiname beschreibt die Gefahr des Huang He?",o:["Kummer Chinas","Stolz Chinas","Herz Chinas","Mutter des Meeres"],e:"Wegen der vielen Überschwemmungskatastrophen nennt man ihn „Kummer Chinas“."},
  {id:"m10",t:"be",src:"h",q:"Wie veränderte sich in China nach 1949 die Sterberate?",o:["Sie sank","Sie stieg stark","Sie blieb gleich","Sie wurde nicht erfasst"],e:"Bessere medizinische Versorgung und Ernährung → Sterberate sank (Ausnahme: Hungersnot um 1960)."},
- {id:"m11",t:"be",src:"h",q:"Wann wurde die Ein-Kind-Politik eingeführt?",o:["1980","1949","1960","2016"],e:"1980 laut Hefter (manche Quellen nennen 1979)."},
+ {id:"m11",ex:1,t:"be",src:"h",q:"Wann wurde die Ein-Kind-Politik eingeführt?",o:["1980","1949","1960","2016"],e:"1980 laut Hefter (manche Quellen nennen 1979)."},
  {id:"m12",t:"be",src:"h",q:"Welche der folgenden Leistungen war KEINE Vergünstigung für Ein-Kind-Familien in China?",o:["Ein kostenloses Auto","Kostenlose medizinische Betreuung","Höhere Altersversorgung","Bevorzugung bei Wohnungen"],e:"Vergünstigungen: medizinische Betreuung, Altersversorgung, Prämien, Wohnungen, Kindergarten- und Schulplätze."},
- {id:"m13",t:"be",src:"h",q:"Seit wann gilt die Drei-Kind-Politik?",o:["2021","2016","2010","1980"],e:"2016 kam die Zwei-Kind-Politik, 2021 die Drei-Kind-Politik."},
+ {id:"m13",ex:1,t:"be",src:"h",q:"Seit wann gilt die Drei-Kind-Politik?",o:["2021","2016","2010","1980"],e:"2016 kam die Zwei-Kind-Politik, 2021 die Drei-Kind-Politik."},
  {id:"m14",t:"be",src:"h",q:"Wie entwickelte sich Chinas Geburtenrate nach Einführung der Zwei-Kind-Politik im Jahr 2016?",o:["Kurzer Anstieg, dann fiel die Geburtenrate weiter","Die Geburtenrate verdoppelte sich","Die Bevölkerung halbierte sich","Nichts – sie wurde sofort abgeschafft"],e:"Nur kurzer Effekt – die Geburtenrate sank danach weiter."},
  {id:"m15",t:"be",src:"h",q:"Welches Problem ist eine Folge der Ein-Kind-Politik?",o:["Überalterung","Zu viele Schulen","Zu viele junge Arbeitskräfte","Zu hohe Geburtenrate"],e:"Probleme: Überalterung, Belastung des Rentensystems, veränderte Bevölkerungsstruktur."},
- {id:"m16",t:"be",src:"w",q:"Welches Land ist seit 2023 das bevölkerungsreichste der Welt?",o:["Indien","China","USA","Indonesien"],e:"Indien hat China 2023 überholt."},
- {id:"m17",t:"be",src:"w",q:"Wie entwickelt sich Chinas Einwohnerzahl seit 2022?",o:["Sie sinkt","Sie steigt stark","Sie bleibt genau gleich","Sie verdoppelt sich"],e:"2025 war das vierte Jahr in Folge mit Rückgang (ca. 1,405 Mrd.)."},
+ {id:"m16",ex:1,t:"be",src:"w",q:"Welches Land ist seit 2023 das bevölkerungsreichste der Welt?",o:["Indien","China","USA","Indonesien"],e:"Indien hat China 2023 überholt."},
+ {id:"m17",ex:1,t:"be",src:"w",q:"Wie entwickelt sich Chinas Einwohnerzahl seit 2022?",o:["Sie sinkt","Sie steigt stark","Sie bleibt genau gleich","Sie verdoppelt sich"],e:"2025 war das vierte Jahr in Folge mit Rückgang (ca. 1,405 Mrd.)."},
  {id:"m18",t:"be",src:"h",q:"Welcher der folgenden Punkte ist KEIN Grund, warum viele Familien in China heute nur ein Kind möchten?",o:["Ein-Kind-Gesetz gilt noch","Hohe Kosten für Bildung","Begrenzter Wohnraum","Zeitaufwand für Erziehung"],e:"Das Gesetz ist aufgehoben – Gründe sind Zeit, Geld, Wohnraum und Lebensstandard."},
  {id:"m19",t:"bs",src:"h",q:"Welche Grundform eines Bevölkerungsdiagramms zeigt ein Bevölkerungswachstum an?",o:["Pyramide","Urne","Bienenkorb","Säule"],e:"Breite Basis: jedes Jahr mehr Kinder."},
  {id:"m20",t:"bs",src:"h",q:"Welche Grundform eines Bevölkerungsdiagramms zeigt einen Bevölkerungsrückgang an?",o:["Urne","Pyramide","Bienenkorb","Dreieck"],e:"Schmale Basis: weniger Kinder, mehr Ältere."},
@@ -272,13 +272,13 @@ const MC = [
  {id:"m22",t:"bs",src:"h",q:"Welche Altersgruppe zählt man beim Auswerten von Bevölkerungsdiagrammen zu den Erwerbsfähigen?",o:["15–64 Jahre","0–14 Jahre","18–60 Jahre","65 Jahre und älter"],e:"0–14 Kinder/Jugendliche, 15–64 Erwerbsfähige, 65+ ältere Bevölkerung."},
  {id:"m23",t:"bs",src:"h",q:"Welcher ist der 1. Schritt beim Auswerten eines Bevölkerungsdiagramms?",o:["Sich orientieren","Schlussfolgern","Beschreiben","Ablesen und Berechnen"],e:"Orientieren → Ablesen/Berechnen → Beschreiben → Schlussfolgern."},
  {id:"m24",t:"bs",src:"h",q:"Was prüfst du beim Auswerten eines Bevölkerungsdiagramms an der x-Achse?",o:["Ob absolute Zahlen oder Prozent dargestellt sind","Die Altersstufen","Das Jahr","Den Namen des Landes"],e:"Die y-Achse zeigt die Altersstufen; die x-Achse Anzahl oder Anteil."},
- {id:"m25",t:"bs",src:"h",q:"Wie groß ist in Indien (2021) ungefähr der Anteil der Kinder und Jugendlichen (0–14 Jahre) an der Bevölkerung?",o:["ca. 26 %","ca. 10 %","ca. 50 %","ca. 67 %"],e:"8,4 + 8,4 + 9,0 = 25,8 %."},
+ {id:"m25",ex:1,t:"bs",src:"h",q:"Wie groß ist in Indien (2021) ungefähr der Anteil der Kinder und Jugendlichen (0–14 Jahre) an der Bevölkerung?",o:["ca. 26 %","ca. 10 %","ca. 50 %","ca. 67 %"],e:"8,4 + 8,4 + 9,0 = 25,8 %."},
  {id:"m26",t:"bs",src:"h",q:"In einem Land gibt es viel mehr ältere Menschen als Kinder. Welche Einrichtungen werden dort in Zukunft vor allem mehr gebraucht?",o:["Seniorenheime","Kindergärten","Grundschulen","Geburtskliniken"],e:"Urnenform → mehr Pflege und Seniorenheime, weniger Schulen und Kindergärten."},
  {id:"m27",t:"bv",src:"h",q:"Welcher Teil Chinas ist besonders dicht besiedelt?",o:["Der Osten","Der Westen","Der Norden","Das Zentrum Tibets"],e:"Tiefland, Niederschlag, Ackerland, Städte und Arbeitsplätze liegen im Osten."},
  {id:"m28",t:"bv",src:"h",q:"Welches Merkmal trifft auf den Westen Chinas zu?",o:["Ausgedehntes Hochland und Gebirge","Breite Ströme","Konzentration vieler Großstädte","Viel Bewässerungsland"],e:"Der Westen: Hochland/Gebirge, wenig Niederschlag, Quellgebiete, kaum nutzbare Flächen."},
  {id:"m29",t:"bv",src:"h",q:"Welcher Begriff fehlt in diesem Satz zur Bevölkerungsverteilung Chinas? „Relief und Wasserverfügbarkeit beeinflussen die landwirtschaftliche Nutzung und damit die ____.“",o:["Siedlungsentwicklung","Geburtenrate","Arbeitsplatzangebot","Industrie"],e:"Richtig ist Siedlungsentwicklung (AB 03)."},
  {id:"m30",t:"bv",src:"h",q:"Welcher Begriff fehlt in diesem Satz zur Bevölkerungsverteilung Chinas? „Wirtschaftliche Faktoren wie das ____ fördern die Konzentration der Bevölkerung in Städten.“",o:["Arbeitsplatzangebot","Relief","Niederschlag","Quellgebiet"],e:"Richtig ist Arbeitsplatzangebot (AB 03)."},
- {id:"m31",t:"bv",src:"w",q:"Die Hu-Linie teilt China in einen Ost- und einen Westteil. Wie viel Prozent der Bevölkerung leben östlich dieser Linie?",o:["ca. 94 %","ca. 50 %","ca. 25 %","ca. 70 %"],e:"Ca. 94 % der Menschen auf ca. 43 % der Fläche."},
+ {id:"m31",ex:1,t:"bv",src:"w",q:"Die Hu-Linie teilt China in einen Ost- und einen Westteil. Wie viel Prozent der Bevölkerung leben östlich dieser Linie?",o:["ca. 94 %","ca. 50 %","ca. 25 %","ca. 70 %"],e:"Ca. 94 % der Menschen auf ca. 43 % der Fläche."},
  {id:"m32",t:"bv",src:"h",q:"In welchem Teil Chinas liegen die Quellgebiete der großen Flüsse?",o:["Im Westen","Im Osten","An der Küste","In der Großen Ebene"],e:"Im Hochland des Westens (z. B. Tibet) – z. B. Huang He und Jangtsekiang."}
 ];
 
@@ -286,19 +286,19 @@ const MC = [
 const TF = [
  {id:"t1",t:"hh",src:"h",s:"Schwemmlöss ist Löss, den der Wind abgelagert hat.",v:false,e:"Falsch – das ist Fluglöss. Schwemmlöss wird vom Fluss angeschwemmt."},
  {id:"t2",t:"hh",src:"h",s:"Ein Dammuferfluss fließt höher als seine Umgebung.",v:true,e:"Richtig – zwischen Dämmen, über dem Umland."},
- {id:"t3",t:"hh",src:"w",s:"Der Huang He ist der längste Fluss Chinas.",v:false,e:"Falsch – er ist der zweitlängste, der längste ist der Jangtsekiang."},
+ {id:"t3",ex:1,t:"hh",src:"w",s:"Der Huang He ist der längste Fluss Chinas.",v:false,e:"Falsch – er ist der zweitlängste, der längste ist der Jangtsekiang."},
  {id:"t4",t:"hh",src:"h",s:"In seinem Unterlauf (in der Ebene) hat der Huang He ein starkes Gefälle.",v:false,e:"Falsch – das Gefälle ist gering, deshalb lagert er ab."},
  {id:"t5",t:"hh",src:"h",s:"Bei Dammbrüchen kann der Huang He seinen Lauf verlagern.",v:true,e:"Richtig – das ist in der Geschichte oft passiert."},
  {id:"t6",t:"hh",src:"w",s:"Das Delta des Huang He wächst durch Ablagerungen ins Meer hinaus.",v:true,e:"Richtig – im Mündungsgebiet entsteht ständig neues Land."},
  {id:"t7",t:"hh",src:"w",s:"Löss ist ein grober, unfruchtbarer Kies.",v:false,e:"Falsch – Löss ist sehr feiner, fruchtbarer Gesteinsstaub."},
  {id:"t8",t:"hh",src:"h",s:"Die Große Ebene ist eine Aufschüttungsebene.",v:true,e:"Richtig – aufgebaut aus Schwemmlöss des Huang He."},
  {id:"t9",t:"be",src:"h",s:"Chinas Bevölkerung wuchs nach 1949, weil die Geburtenrate stark sank.",v:false,e:"Falsch – die Sterberate sank, die Geburtenrate blieb hoch."},
- {id:"t10",t:"be",src:"h",s:"Um 1960 stieg die Sterberate wegen einer Hungersnot stark an.",v:true,e:"Richtig – danach stieg die Geburtenrate wieder stark an."},
+ {id:"t10",ex:1,t:"be",src:"h",s:"Um 1960 stieg die Sterberate wegen einer Hungersnot stark an.",v:true,e:"Richtig – danach stieg die Geburtenrate wieder stark an."},
  {id:"t11",t:"be",src:"h",s:"Ein-Kind-Familien wurden bei Kindergarten- und Schulplätzen bevorzugt.",v:true,e:"Richtig – auch bei Wohnungen, Altersversorgung, Prämien und Medizin."},
  {id:"t12",t:"be",src:"h",s:"Durch die Zwei-Kind-Politik stieg die Geburtenrate dauerhaft an.",v:false,e:"Falsch – nur kurzer Anstieg, dann fiel sie weiter."},
- {id:"t13",t:"be",src:"h",s:"Die Drei-Kind-Politik gilt seit 2021.",v:true,e:"Richtig."},
+ {id:"t13",ex:1,t:"be",src:"h",s:"Die Drei-Kind-Politik gilt seit 2021.",v:true,e:"Richtig."},
  {id:"t14",t:"be",src:"h",s:"Eine Folge der Ein-Kind-Politik ist die Belastung des Rentensystems.",v:true,e:"Richtig – immer weniger Junge müssen immer mehr Rentner versorgen."},
- {id:"t15",t:"be",src:"w",s:"Chinas Bevölkerung wächst seit 2022 wieder.",v:false,e:"Falsch – sie schrumpft seit 2022."},
+ {id:"t15",ex:1,t:"be",src:"w",s:"Chinas Bevölkerung wächst seit 2022 wieder.",v:false,e:"Falsch – sie schrumpft seit 2022."},
  {id:"t16",t:"be",src:"h",s:"Hohe Kosten für Bildung sind ein Grund, warum viele Familien in China heute nur ein Kind möchten.",v:true,e:"Richtig – finanzielle Belastung."},
  {id:"t17",t:"bs",src:"h",s:"Bei einem Bevölkerungsdiagramm in Urnenform gibt es mehr Kinder als ältere Menschen.",v:false,e:"Falsch – bei der Urne gibt es mehr Ältere als Kinder."},
  {id:"t18",t:"bs",src:"h",s:"Ein Bevölkerungsdiagramm in Pyramidenform zeigt eine geringe Lebenserwartung.",v:true,e:"Richtig – nach oben werden es immer weniger Menschen."},
@@ -306,7 +306,7 @@ const TF = [
  {id:"t20",t:"bs",src:"h",s:"Beim Auswerten von Bevölkerungsdiagrammen zählt man die 18- bis 60-Jährigen zu den Erwerbsfähigen.",v:false,e:"Falsch – im Unterricht: 15–64 Jahre."},
  {id:"t21",t:"bs",src:"h",s:"Beim Auswerten eines Bevölkerungsdiagramms ist „Schlussfolgern“ der letzte (4.) Schritt.",v:true,e:"Richtig – Schritt 4."},
  {id:"t22",t:"bs",src:"h",s:"Bevölkerungsdiagramme spiegeln auch geschichtliche Ereignisse wider.",v:true,e:"Richtig – z. B. Hungersnöte oder Kriege als „Einschnitte“."},
- {id:"t23",t:"bs",src:"h",s:"In China ist der Anteil der Kinder (0–14 J.) an der Bevölkerung von 1990 bis 2020 gestiegen.",v:false,e:"Falsch – er ist deutlich gesunken."},
+ {id:"t23",ex:1,t:"bs",src:"h",s:"In China ist der Anteil der Kinder (0–14 J.) an der Bevölkerung von 1990 bis 2020 gestiegen.",v:false,e:"Falsch – er ist deutlich gesunken."},
  {id:"t24",t:"bv",src:"h",s:"Ackerland und Bewässerungsland liegen überwiegend im Westen Chinas.",v:false,e:"Falsch – im Osten. Im Westen sind Flächen kaum landwirtschaftlich nutzbar."},
  {id:"t25",t:"bv",src:"h",s:"Im Osten Chinas gibt es vergleichsweise hohe Jahresniederschläge.",v:true,e:"Richtig – dazu breite Ströme."},
  {id:"t26",t:"bv",src:"h",s:"Großstädte und Ballungsräume konzentrieren sich im Westen Chinas.",v:false,e:"Falsch – im Osten."},
@@ -317,11 +317,11 @@ const TF = [
 /* ---------- Lückentexte: {{Lösung|Alternative}} ---------- */
 const GAPS = [
  {id:"g1",t:"hh",src:"h",title:"Entstehung der Aufschüttungsebene am Huang He (Musterlösung)",text:"Aus den Wüsten und Steppen Zentralasiens weht der Wind feinen Staub nach China. Dort lagert er sich als {{Fluglöss}} ab und bildet das Lössbergland. Der Huang He und seine Nebenflüsse tragen den lockeren Löss ab und transportieren ihn als Schwebstoffe – deshalb ist das Wasser {{gelb}}. Im Unterlauf hat der Fluss nur noch ein geringes {{Gefälle}}, er fließt langsamer und lagert den Löss als {{Schwemmlöss}} ab. Dadurch erhöht sich das Flussbett ständig. Die Menschen bauen immer höhere {{Dämme|Deiche}}, sodass der Fluss schließlich höher als seine Umgebung fließt – er wird zum {{Dammuferfluss}}. Brechen bei Hochwasser die Dämme, kommt es zu verheerenden {{Überschwemmungen|Überschwemmung}}; der Fluss verlagert oft seinen Lauf und lagert Schwemmlöss auf großen Flächen ab. Über Jahrtausende entsteht so eine {{Aufschüttungsebene}}, die Große Ebene. Im {{Mündungsgebiet}} am Bohai-Meer wächst durch die Ablagerungen ein Delta immer weiter ins Meer hinaus."},
- {id:"g2",t:"be",src:"h",title:"Bevölkerungsentwicklung in China (Hefter)",text:"Nach der Gründung der Volksrepublik China im Jahr {{1949}} wuchs die Einwohnerzahl schnell, da sich die medizinische Versorgung und die {{Ernährung}} verbesserten. Die {{Sterberate}} sank, während die {{Geburtenrate}} auf hohem Niveau blieb und die {{Lebenserwartung}} stieg. Um 1960 stieg die Sterberate wegen einer {{Hungersnot}} kurzzeitig stark an. {{1980}} führte China die {{Ein-Kind-Politik|Einkindpolitik|Ein Kind Politik}} ein. Paare mit nur einem Kind erhielten {{Vergünstigungen}} wie kostenlose medizinische Betreuung, eine höhere Altersversorgung und Prämien. Die Geburtenrate konnte gesenkt werden, doch es entstanden neue Probleme: {{Überalterung}}, Belastung des {{Rentensystems}} und eine Veränderung der Bevölkerungsstruktur. {{2016}} wurde die Zwei-Kind-Politik ausgerufen. Seit {{2021}} dürfen verheiratete Paare {{drei|3}} Kinder bekommen."},
+ {id:"g2",t:"be",src:"h",title:"Bevölkerungsentwicklung in China (Hefter)",text:"Nach der Gründung der Volksrepublik China im Jahr {{!1949}} wuchs die Einwohnerzahl schnell, da sich die medizinische Versorgung und die {{Ernährung}} verbesserten. Die {{Sterberate}} sank, während die {{Geburtenrate}} auf hohem Niveau blieb und die {{Lebenserwartung}} stieg. Um 1960 stieg die Sterberate wegen einer {{!Hungersnot}} kurzzeitig stark an. {{!1980}} führte China die {{Ein-Kind-Politik|Einkindpolitik|Ein Kind Politik}} ein. Paare mit nur einem Kind erhielten {{Vergünstigungen}} wie kostenlose medizinische Betreuung, eine höhere Altersversorgung und Prämien. Die Geburtenrate konnte gesenkt werden, doch es entstanden neue Probleme: {{Überalterung}}, Belastung des {{Rentensystems}} und eine Veränderung der Bevölkerungsstruktur. {{!2016}} wurde die Zwei-Kind-Politik ausgerufen. Seit {{!2021}} dürfen verheiratete Paare {{drei|3}} Kinder bekommen."},
  {id:"g3",t:"be",src:"h",title:"Warum heute nur ein Kind? (Hefter)",text:"Viele Familien in China möchten heute nur ein Kind. Gründe sind der {{Zeitaufwand}} für Betreuung und Erziehung, die {{finanzielle}} Belastung durch hohe Kosten für Ernährung, Kleidung und {{Bildung}}, der begrenzte {{Wohnraum}} mit hohen Wohnkosten und der Wunsch, den eigenen {{Lebensstandard}} zu erhalten."},
  {id:"g4",t:"bs",src:"h",title:"Grundformen von Bevölkerungsdiagrammen",text:"Die {{Pyramide}} steht für Bevölkerungswachstum: Jedes Jahr werden mehr Kinder geboren, die {{Lebenserwartung}} ist gering. Der {{Bienenkorb}} steht für {{Stagnation}}: Die Zahl der Geburten nimmt ab, der obere Teil ist breit und abgeflacht. Die {{Urne}} steht für Bevölkerungs{{rückgang}}: Es werden immer weniger Kinder geboren und es gibt mehr {{ältere}} Menschen als Kinder und Jugendliche."},
  {id:"g5",t:"bs",src:"h",title:"Schrittfolge: Bevölkerungsdiagramm auswerten",text:"1. Schritt: Sich {{orientieren}} – Land und {{Jahr}} feststellen, die x-Achse prüfen (absolute Zahlen oder {{Prozent}}). 2. Schritt: {{Ablesen}} und Berechnen – Anteile der Kinder und Jugendlichen (0–{{14}} Jahre), der Erwerbsfähigen (15–{{64}} Jahre) und der älteren Bevölkerung (über 65 Jahre); Anteil der {{Geschlechter}}. 3. Schritt: {{Beschreiben}} – Besonderheiten und Abweichungen erfassen, Diagramm einer {{Form|Grundform}} zuordnen. 4. Schritt: {{Schlussfolgern}} – Entwicklung ableiten (Wachstum, Stagnation, Schrumpfung) und Folgen der Altersstruktur aufzeigen."},
- {id:"g6",t:"bs",src:"h",title:"Indien 2021 – Orientierung (Hefter)",text:"Im Bevölkerungsdiagramm wird der Altersaufbau der Bevölkerung von {{Indien}} im Jahr {{2021}} gezeigt. Auf der x-Achse werden die {{relativen Anteile|Prozent|prozentualen Anteile}} der Bevölkerung nach Männern und Frauen aufgeteilt dargestellt. Die y-Achse bildet die Altersstufen in {{Fünfjahresschritten|5-Jahres-Schritten|Fünfjahresschritte}} ab. Der Anteil der Kinder und Jugendlichen beträgt etwa {{26|25,8}} %."},
+ {id:"g6",ex:1,t:"bs",src:"h",title:"Indien 2021 – Orientierung (Hefter)",text:"Im Bevölkerungsdiagramm wird der Altersaufbau der Bevölkerung von {{Indien}} im Jahr {{!2021}} gezeigt. Auf der x-Achse werden die {{relativen Anteile|Prozent|prozentualen Anteile}} der Bevölkerung nach Männern und Frauen aufgeteilt dargestellt. Die y-Achse bildet die Altersstufen in {{Fünfjahresschritten|5-Jahres-Schritten|Fünfjahresschritte}} ab. Der Anteil der Kinder und Jugendlichen beträgt etwa {{26|25,8}} %."},
  {id:"g7",t:"bv",src:"h",title:"Bevölkerungsverteilung – AB 03 (Schlussfolgerung + Zusammenfassung)",text:"Die Bevölkerungsverteilung Chinas wird sowohl durch {{naturräumliche}} Voraussetzungen als auch durch die {{wirtschaftliche}} Entwicklung beeinflusst. Die {{ungleiche|ungleichmäßige}} Bevölkerungsverteilung Chinas ist auf das Zusammenwirken mehrerer Faktoren zurückzuführen. Relief und Wasserverfügbarkeit (durch Niederschlag oder das Gewässernetz) beeinflussen die Möglichkeiten der landwirtschaftlichen Nutzung und damit die {{Siedlungsentwicklung}}. Wirtschaftliche Faktoren wie das {{Arbeitsplatzangebot}} fördern zusätzlich die Konzentration der Bevölkerung in Städten."},
  {id:"g8",t:"bv",src:"h",title:"Osten und Westen im Vergleich",text:"Im {{Osten}} Chinas findet man Tiefland, Bergland und Becken mit geringer Höhenlage, vergleichsweise hohe {{Niederschläge|Jahresniederschläge}} und breite {{Ströme}}. Hier gibt es viel {{Ackerland}} und Bewässerungsland sowie viele Großstädte und {{Ballungsräume}}. Im {{Westen}} liegen ausgedehntes {{Hochland}} und Gebirge, es fällt wenig Niederschlag und hier liegt das {{Quellgebiet}} vieler Flüsse. Große Flächen sind landwirtschaftlich kaum {{nutzbar}}."}
 ];
@@ -337,9 +337,9 @@ const ORDERS = [
   "Die Menschen erhöhen die Dämme – der Fluss wird zum Dammuferfluss.",
   "Dämme brechen – Überschwemmung, Schwemmlöss wird großflächig abgelagert.",
   "Über Jahrtausende entsteht die Aufschüttungsebene, im Mündungsgebiet wächst das Delta."]},
- {id:"o2",t:"hh",src:"w",title:"Der Weg des Huang He – von der Quelle bis zur Mündung",items:[
+ {id:"o2",ex:1,t:"hh",src:"w",title:"Der Weg des Huang He – von der Quelle bis zur Mündung",items:[
   "Quelle im Hochland von Tibet (Qinghai)","Lössbergland (Lössplateau)","Große Ebene (Nordchinesische Tiefebene)","Mündung ins Bohai-Meer (Shandong)"]},
- {id:"o3",t:"be",src:"h",title:"Zeitleiste der Bevölkerungsentwicklung",items:[
+ {id:"o3",ex:1,t:"be",src:"h",title:"Zeitleiste der Bevölkerungsentwicklung",items:[
   "1949 – Gründung der Volksrepublik China","um 1960 – Hungersnot, Sterberate steigt stark","1980 – Ein-Kind-Politik","2016 – Zwei-Kind-Politik","2021 – Drei-Kind-Politik","2022 – Bevölkerung beginnt zu schrumpfen 🌐","2023 – Indien überholt China 🌐"]},
  {id:"o4",t:"bs",src:"h",title:"Schrittfolge zum Auswerten von Bevölkerungsdiagrammen",items:[
   "Sich orientieren (Land, Jahr, x-Achse, Gesamtzahl)","Ablesen und Berechnen (Altersgruppen, Geschlechter)","Beschreiben (Besonderheiten, Grundform zuordnen)","Schlussfolgern (Entwicklung + Folgen)"]},
@@ -355,15 +355,15 @@ const SORTS = [
   ["Vergleichsweise geringe Jahresniederschläge",1],["Quellgebiet von Flüssen",1],
   ["Ackerland, Bewässerungsland",0],["Landwirtschaftlich kaum nutzbare Flächen",1],
   ["Konzentration vieler Großstädte und Ballungsräume",0],["Konzentration von Arbeitsplätzen in Industrie und Dienstleistungen",0],
-  ["Hochland von Tibet 🌐",1],["Wüste Taklamakan 🌐",1],["Shanghai und Peking 🌐",0],["Perlflussdelta 🌐",0],["Sommermonsun bringt viel Regen 🌐",0],["Sehr dünn besiedelt",1],["Große Ebene am Huang He",0]]},
+  ["Hochland von Tibet 🌐",1,1],["Wüste Taklamakan 🌐",1,1],["Shanghai und Peking 🌐",0,1],["Perlflussdelta 🌐",0,1],["Sommermonsun bringt viel Regen 🌐",0],["Sehr dünn besiedelt",1],["Große Ebene am Huang He",0,1]]},
  {id:"s2",ask:"Zu welcher Grundform eines Bevölkerungsdiagramms passt dieses Merkmal?",t:"bs",src:"h",title:"Pyramide, Bienenkorb oder Urne?",cats:["Pyramide","Bienenkorb","Urne"],items:[
   ["Jedes Jahr werden mehr Kinder geboren",0],["Geringe Lebenserwartung",0],["Bevölkerungswachstum",0],["Breite Basis, spitz nach oben",0],
   ["Stagnation („Stillstand“)",1],["Oberer Teil breit und abgeflacht",1],["Geburten gehen zurück, Lebenserwartung steigt",1],
-  ["Mehr ältere Menschen als Kinder und Jugendliche",2],["Bevölkerungsrückgang",2],["Schmale Basis, Bauch in der Mitte",2],["Hohe Lebenserwartung, sehr wenige Geburten",2],["Typisch für China heute (Tendenz) 🌐",2]]},
+  ["Mehr ältere Menschen als Kinder und Jugendliche",2],["Bevölkerungsrückgang",2],["Schmale Basis, Bauch in der Mitte",2],["Hohe Lebenserwartung, sehr wenige Geburten",2],["Typisch für China heute (Tendenz) 🌐",2,1]]},
  {id:"s3",ask:"In welchem Abschnitt des Huang He (Oberlauf, Mittellauf oder Unterlauf) findet man das?",t:"hh",src:"w",title:"Oberlauf, Mittellauf oder Unterlauf des Huang He?",cats:["Oberlauf","Mittellauf","Unterlauf"],items:[
-  ["Quelle im Hochland von Tibet",0],["Starkes Gefälle, tiefe Schluchten",0],
+  ["Quelle im Hochland von Tibet",0,1],["Starkes Gefälle, tiefe Schluchten",0],
   ["Fließt durch das Lössbergland",1],["Nimmt riesige Mengen Löss auf (Erosion)",1],
-  ["Geringes Gefälle",2],["Ablagerung von Schwemmlöss",2],["Dammuferfluss",2],["Große Ebene (Aufschüttungsebene)",2],["Delta am Bohai-Meer",2]]},
+  ["Geringes Gefälle",2],["Ablagerung von Schwemmlöss",2],["Dammuferfluss",2],["Große Ebene (Aufschüttungsebene)",2],["Delta am Bohai-Meer",2,1]]},
  {id:"s4",ask:"Ordne zu: Ist das ein Grund für das Bevölkerungswachstum nach 1949, eine Folge der Ein-Kind-Politik oder ein Grund, warum Familien heute nur ein Kind wollen?",t:"be",src:"h",title:"Wachstum nach 1949, Folge der Ein-Kind-Politik oder Grund für Einzelkinder heute?",cats:["Grund für Wachstum nach 1949","Folge der Ein-Kind-Politik","Grund für Einzelkinder heute"],items:[
   ["Bessere medizinische Versorgung",0],["Bessere Ernährung",0],["Sinkende Sterberate bei hoher Geburtenrate",0],
   ["Überalterung",1],["Belastung des Rentensystems",1],["Veränderung der Bevölkerungsstruktur",1],
@@ -374,7 +374,7 @@ const SORTS = [
 const MATCHES = [
  {id:"x1",t:"hh",src:"h",title:"Huang-He-Begriffe",pairs:[
   ["Fluglöss","vom Wind abgelagerter Löss"],["Schwemmlöss","vom Fluss abgelagerter Löss"],["Dammuferfluss","fließt zwischen Dämmen höher als die Umgebung"],["Aufschüttungsebene","Ebene aus abgelagertem Flussmaterial"],["Mündungsgebiet","Bereich, wo der Fluss ins Meer fließt – Delta wächst"],["Überschwemmung","entsteht, wenn bei Hochwasser Dämme brechen"],["Huang He","„Gelber Fluss“ / „Gelber Drache“"]]},
- {id:"x2",t:"be",src:"h",title:"Jahreszahlen",pairs:[
+ {id:"x2",ex:1,t:"be",src:"h",title:"Jahreszahlen",pairs:[
   ["1949","Gründung der Volksrepublik"],["um 1960","Hungersnot"],["1980","Ein-Kind-Politik"],["2016","Zwei-Kind-Politik"],["2021","Drei-Kind-Politik"],["2023","Indien überholt China 🌐"]]},
  {id:"x3",t:"bs",src:"h",title:"Formen & Altersgruppen",pairs:[
   ["Pyramide","Bevölkerungswachstum"],["Bienenkorb","Stagnation"],["Urne","Bevölkerungsrückgang"],["0–14 Jahre","Kinder und Jugendliche"],["15–64 Jahre","Erwerbsfähige"],["65+ Jahre","ältere Bevölkerung"]]},
@@ -425,8 +425,8 @@ const damSVG=`<svg viewBox="0 0 520 230" width="100%" style="max-width:560px" xm
 const NOTES = {
  hh:`<h2>🌊 Gelber Fluss – Huang He („Gelber Drache“)</h2>
  <div class="box"><b>Aufgabe aus deinem Hefter:</b> Erläutere die Entstehung einer Aufschüttungsebene am Beispiel des Huang He. Begriffe: <b>Fluglöss, Schwemmlöss, Mündungsgebiet, Dammuferfluss, Überschwemmung</b>.</div>
- <h3>Steckbrief ${W}</h3>
- <ul><li><b>Name:</b> Huang He = „Gelber Fluss“; Beinamen „Gelber Drache“ und „Kummer Chinas“</li>
+ <h3 class="ex">Steckbrief ${W}</h3>
+ <ul class="ex"><li><b>Name:</b> Huang He = „Gelber Fluss“; Beinamen „Gelber Drache“ und „Kummer Chinas“</li>
  <li><b>Länge:</b> ca. 5 464 km – zweitlängster Fluss Chinas (nach dem Jangtsekiang)</li>
  <li><b>Quelle:</b> Hochland von Tibet (Bayan-Har-Gebirge, Provinz Qinghai)</li>
  <li><b>Mündung:</b> Bohai-Meer (Teil des Gelben Meeres), Provinz Shandong</li>
@@ -463,7 +463,7 @@ const NOTES = {
  <ul><li>Die Sterberate ist stabil – außer um <b>1960</b>, da gab es eine <b>Hungersnot</b> (Sterberate stark erhöht).</li>
  <li>Die Bevölkerung steigt gleichmäßig an.</li>
  <li>Die Geburtenrate geht ständig auf und ab; besonders stark steigt sie nach der Hungersnot.</li>
- <li>${W} Die Hungersnot (1959–1961) war eine Folge des „Großen Sprungs nach vorn“ unter Mao Zedong.</li></ul>
+ <li class="ex">${W} Die Hungersnot (1959–1961) war eine Folge des „Großen Sprungs nach vorn“ unter Mao Zedong.</li></ul>
  <h3>1980: Ein-Kind-Politik</h3>
  <ul><li><b>Grund:</b> Man befürchtete, dass das Bevölkerungswachstum die Entwicklung des Landes und die verbesserten Lebensverhältnisse gefährdet.</li>
  <li><b>Vergünstigungen</b> für Ein-Kind-Familien: kostenlose medizinische Betreuung, höhere Altersversorgung, Prämien, Bevorzugung bei Wohnungen, Kindergarten- und Schulplätzen.</li>
@@ -475,8 +475,8 @@ const NOTES = {
  <ul><li><b>Zeitaufwand</b> für Betreuung und Erziehung</li><li><b>Finanzielle Belastung</b>: Ernährung, Kleidung, Bildung</li><li><b>Wohnraum</b>: wenig Platz, hohe Kosten</li><li><b>Lebensstandard</b>: eigenen halten, Kind gute Zukunftschancen geben</li></ul>
  <h3>2021: Drei-Kind-Politik</h3>
  <p>Verheiratete Paare dürfen drei Kinder bekommen; Beschränkungen per Gesetz aufgehoben. Ziel: die viel zu niedrige Geburtenrate anheben. Ob es hilft, ist ungewiss.</p>
- <h3>Aktuelle Zahlen ${W}</h3>
- <ul><li>Bevölkerung Ende 2025: ca. <b>1,405 Mrd.</b> – seit <b>2022</b> schrumpft sie (2025 viertes Jahr in Folge)</li>
+ <h3 class="ex">Aktuelle Zahlen ${W}</h3>
+ <ul class="ex"><li>Bevölkerung Ende 2025: ca. <b>1,405 Mrd.</b> – seit <b>2022</b> schrumpft sie (2025 viertes Jahr in Folge)</li>
  <li>2023 hat <b>Indien</b> China als bevölkerungsreichstes Land überholt</li>
  <li>2025: nur 7,92 Mio. Geburten, aber 11,31 Mio. Sterbefälle; Geburtenrate 5,63 ‰ = niedrigster Wert seit 1949</li>
  <li>Das Rentenalter wird schrittweise angehoben (Männer von 60 auf 63 Jahre)</li></ul>
@@ -507,15 +507,15 @@ const NOTES = {
  <h3>Formulierungshilfen (Hefter)</h3>
  <div class="box"><b>Beschreibung:</b> In (Land) sind im Jahr … etwa zwei Drittel der Bevölkerung im erwerbsfähigen Alter. Das Bevölkerungsdiagramm macht deutlich, dass … Es lässt vor allem erkennen, dass … Insgesamt zeigt sich ein Überschuss …<br><br>
  <b>Schlussfolgerung:</b> Angesichts der Grundform ist mit einer steigenden/stagnierenden/schrumpfenden Bevölkerung zu rechnen. Dafür spricht auch … Ein weiter starkes Wachstum / anhaltendes Schrumpfen könnte zu Problemen wie … führen.</div>
- <h3>Beispiel Indien 2021</h3>
- <div class="svgwrap"><figure>${popSVG("ind",170,190)}<figcaption>Indien 2021 (vereinfacht)</figcaption></figure></div>
- <ul><li>Gesamtbevölkerung: <b>1 393 409 032</b>; x-Achse in <b>Prozent</b>; y-Achse in Fünfjahresschritten</li>
+ <h3 class="ex">Beispiel Indien 2021</h3>
+ <div class="svgwrap ex"><figure>${popSVG("ind",170,190)}<figcaption>Indien 2021 (vereinfacht)</figcaption></figure></div>
+ <ul class="ex"><li>Gesamtbevölkerung: <b>1 393 409 032</b>; x-Achse in <b>Prozent</b>; y-Achse in Fünfjahresschritten</li>
  <li>Aus deiner Tabelle: 0–4: 8,4 %, 5–9: 8,4 %, 10–14: 9,0 % → <b>0–14 J. ≈ 25,8 %</b></li>
  <li>${W} 65+ ca. 7 % → 15–64 J. ca. 67 % (etwa zwei Drittel)</li>
  <li>${W} Form: Pyramide, unten schon etwas schmaler → Übergang zum Bienenkorb; leichter Männerüberschuss</li>
  <li>Schluss: Bevölkerung wächst weiter, aber langsamer; großer Bedarf an Schulen und Arbeitsplätzen</li></ul>
- <h3>China: Veränderung der Altersstruktur 1990–2020</h3>
- <ul><li>Anteil 0–14 J. deutlich gesunken (knapp 30 % → unter 20 %)</li><li>Anteil 65+ gestiegen</li><li>Tendenz Richtung <b>Urne</b></li>
+ <h3 class="ex">China: Veränderung der Altersstruktur 1990–2020</h3>
+ <ul class="ex"><li>Anteil 0–14 J. deutlich gesunken (knapp 30 % → unter 20 %)</li><li>Anteil 65+ gestiegen</li><li>Tendenz Richtung <b>Urne</b></li>
  <li><b>Deine Schlussfolgerung:</b> Es wird mehr alte Menschen geben, die Geburtenrate sinkt → mehr Seniorenheime nötig, weniger Schulen und Kindergärten.</li></ul>`,
 
  bv:`<h2>🗺️ Bevölkerungsverteilung in China</h2>
@@ -533,8 +533,8 @@ const NOTES = {
  <div class="box">Die Bevölkerungsverteilung Chinas wird sowohl durch <b>naturräumliche</b> Voraussetzungen als auch durch die <b>wirtschaftliche</b> Entwicklung beeinflusst.</div>
  <h3>Zusammenfassung (mit den 2 fehlenden Begriffen)</h3>
  <div class="box">Die <b>ungleiche</b> Bevölkerungsverteilung Chinas ist auf das Zusammenwirken mehrerer Faktoren zurückzuführen. Relief und Wasserverfügbarkeit (durch Niederschlag oder das Gewässernetz) beeinflussen die Möglichkeiten der landwirtschaftlichen Nutzung und damit die <b>Siedlungsentwicklung</b>. Wirtschaftliche Faktoren wie das <b>Arbeitsplatzangebot</b> fördern zusätzlich die Konzentration der Bevölkerung in Städten.</div>
- <h3>Zusatzwissen ${W}</h3>
- <ul><li><b>Hu-Linie</b> (Heihe–Tengchong): östlich davon leben ca. <b>94 %</b> der Menschen auf nur ca. <b>43 %</b> der Fläche.</li>
+ <h3 class="ex">Beispiele & Zahlen ${W}</h3>
+ <ul class="ex"><li><b>Hu-Linie</b> (Heihe–Tengchong): östlich davon leben ca. <b>94 %</b> der Menschen auf nur ca. <b>43 %</b> der Fläche.</li>
  <li>Ballungsräume: Peking–Tianjin, Shanghai/Jangtsekiang-Delta, Perlflussdelta (Guangzhou, Shenzhen, Hongkong)</li>
  <li>Westen: Hochland von Tibet, Wüsten (Taklamakan, Gobi) – kalt bzw. trocken</li>
  <li>Osten: Sommermonsun bringt viel Regen; Küste mit Häfen → Handel und Industrie</li>
@@ -558,29 +558,27 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1400)}
 function tag(t){return `<span class="tag" style="background:${TOPICS[t].color}">${TOPICS[t].ic} ${TOPICS[t].name}</span>`}
 function srcTag(it){return it.src==="w"?W:""}
-let extra=Object.assign({hh:true,be:true,bs:true,bv:true},store.get("extra",{}));
-function okItem(x){return active.has(x.t)&&(extra[x.t]||x.src!=="w")}
+let extra=Object.assign({hh:true,be:true,bs:true,bv:true},store.get("exOn",{}));  // true = mit Beispielen & Zahlen
+function okItem(x){return active.has(x.t)&&(extra[x.t]||!x.ex)}
 function inTopics(list){return list.filter(okItem)}
-const isWebStr=t=>String(t).includes("🌐");
-function keepStr(t,topic){return extra[topic]||!isWebStr(t)}
 function xMode(){const v=Object.values(extra);return v.every(Boolean)?"on":v.some(Boolean)?"mix":"off"}
-function xLabel(){return {on:"🌐 Mit Zusatzwissen",off:"📌 Nur Merkwissen (Hefter)",mix:"🔀 Gemischt"}[xMode()]}
+function xLabel(){return {on:"🔢 Mit Beispielen & Zahlen",off:"🧠 Nur Grundwissen",mix:"🔀 Gemischt"}[xMode()]}
 function extraPanelHTML(){
-  return `<div class="setrow" style="margin-top:0"><label>Lernumfang – für die ganze App</label>
-   <div class="seg" id="xglob"><button data-x="off" class="${xMode()==="off"?"on":""}">📌 Nur Merkwissen (Hefter)</button><button data-x="on" class="${xMode()==="on"?"on":""}">🌐 Mit Zusatzwissen</button></div>
-   <span class="small">„Nur Merkwissen“ = nur das, was in deinem Hefter steht und du für die LK können musst. „Zusatzwissen“ = zusätzlich die 🌐-Inhalte aus dem Internet (aktuelle Zahlen, Steckbrief, Hintergründe).</span></div>
-   <div class="setrow"><label>Zusatzwissen je Thema</label>
-   ${Object.entries(TOPICS).map(([k,v])=>`<div class="trow"><span>${v.ic} <b>${v.name}</b><br><span class="small">${extra[k]?"mit Zusatzwissen 🌐":"nur Merkwissen 📌"}</span></span><button class="sw2 ${extra[k]?"on":""}" data-xt="${k}" aria-label="Zusatzwissen ${v.name}"></button></div>`).join("")}</div>`;
+  return `<div class="setrow" style="margin-top:0"><label>Beispiele & Zahlen merken? – für die ganze App</label>
+   <div class="seg" id="xglob"><button data-x="on" class="${xMode()==="on"?"on":""}">🔢 Mit Beispielen & Zahlen</button><button data-x="off" class="${xMode()==="off"?"on":""}">🧠 Nur Grundwissen</button></div>
+   <span class="small">„Nur Grundwissen“ = Begriffe, Zusammenhänge und Methoden (z. B. wie man ein Bevölkerungsdiagramm ausliest). Konkrete Beispiele, Zahlen und Jahreszahlen (z. B. Einwohnerzahl Chinas, Indien-Werte, Länge des Huang He) werden dann weggelassen.</span></div>
+   <div class="setrow"><label>Je Thema einzeln</label>
+   ${Object.entries(TOPICS).map(([k,v])=>`<div class="trow"><span>${v.ic} <b>${v.name}</b><br><span class="small">${extra[k]?"mit Beispielen & Zahlen 🔢":"nur Grundwissen 🧠"}</span></span><button class="sw2 ${extra[k]?"on":""}" data-xt="${k}" aria-label="Beispiele ${v.name}"></button></div>`).join("")}</div>`;
 }
 function bindExtraPanel(root,rerender){
   root.querySelectorAll("#xglob [data-x]").forEach(b=>b.onclick=()=>{const v=b.dataset.x==="on";Object.keys(extra).forEach(k=>extra[k]=v);saveExtra();rerender()});
   root.querySelectorAll("[data-xt]").forEach(b=>b.onclick=()=>{extra[b.dataset.xt]=!extra[b.dataset.xt];saveExtra();rerender()});
 }
-function saveExtra(){store.set("extra",extra);updXBtn();toast(xLabel())}
-function updXBtn(){const b=$("#xBtn");b.textContent={on:"🌐 Zusatz",off:"📌 Hefter",mix:"🔀 Gemischt"}[xMode()]}
+function saveExtra(){store.set("exOn",extra);updXBtn();toast(xLabel())}
+function updXBtn(){const b=$("#xBtn");b.textContent={on:"🔢 Beispiele",off:"🧠 Grundwissen",mix:"🔀 Gemischt"}[xMode()]}
 function openExtra(){
   const m=document.createElement("div");m.className="modal";
-  const draw=()=>{m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Lernumfang</h2><button class="iconbtn" id="xclose">✕</button></div>${extraPanelHTML()}<p class="small">Gilt sofort für Karteikarten, Quiz, Lückentexte, Sortieren, Probetest und Lernzettel.</p></div>`;
+  const draw=()=>{m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Was willst du lernen?</h2><button class="iconbtn" id="xclose">✕</button></div>${extraPanelHTML()}<p class="small">Gilt sofort für Karteikarten, Quiz, Lückentexte, Sortieren, Probetest und Lernzettel.</p></div>`;
     bindExtraPanel(m,draw);m.querySelector("#xclose").onclick=close};
   const close=()=>{m.remove();if(current==="home")home();else if(current==="notes")notes()};
   m.onclick=e=>{if(e.target===m)close()};draw();document.body.appendChild(m);
@@ -640,7 +638,7 @@ function home(){
   const hard=inTopics(CARDS).filter(c=>prog[c.id]&&prog[c.id].last===0).length;
   app.innerHTML=`<h1>China 🇨🇳 – Lernbank</h1>
   <p class="sub">Huang He · Bevölkerungsentwicklung · Bevölkerungsstruktur · Bevölkerungsverteilung<br>
-  <span class="small">Oben Themen an-/abwählen. Inhalte aus deinem Hefter; ${W} = aus dem Internet ergänzt.</span></p>
+  <span class="small">Oben Themen an-/abwählen. ${W} = aus dem Internet ergänzt (nur zur Info).</span></p>
   <div class="card" id="xpanel">${extraPanelHTML()}</div>
   <div class="grid">${MODES.map(m=>`<button class="tile" data-m="${m.k}"><div class="ic">${m.ic}</div><b>${m.n}</b><span>${m.d}</span>
    ${m.k==="flip"||m.k==="type"?`<span>${nC} Karten</span>`:m.k==="mc"?`<span>${nM} Fragen</span>`:m.k==="tf"?`<span>${nT} Aussagen</span>`:m.k==="hard"?`<span>${hard} offen</span>`:""}</button>`).join("")}</div>`;
@@ -658,10 +656,8 @@ function notes(){
   <div class="row c" style="margin-top:24px"><button class="btn" onclick="setup('flip')">Jetzt mit Karteikarten üben →</button></div>`;
   app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>document.getElementById("n_"+b.dataset.j).scrollIntoView({behavior:"smooth"}));
   keys.forEach(k=>{if(extra[k])return;const sec=document.getElementById("n_"+k);
-    sec.querySelectorAll(".web").forEach(w=>{const p=w.parentElement;
-      if(p.tagName==="H3"){p.classList.add("xw-hide");let n=p.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){n.classList.add("xw-hide");n=n.nextElementSibling}}
-      else (w.closest("li,tr,p")||p).classList.add("xw-hide")});
-    sec.insertAdjacentHTML("afterbegin",`<p class="small" style="margin-top:14px">📌 Nur Merkwissen – Zusatzwissen ist für dieses Thema ausgeblendet.</p>`)});
+    sec.querySelectorAll(".ex").forEach(e=>e.classList.add("xw-hide"));
+    sec.insertAdjacentHTML("afterbegin",`<p class="small" style="margin-top:14px">🧠 Nur Grundwissen – Beispiele & Zahlen sind für dieses Thema ausgeblendet.</p>`)});
 }
 
 /* ---------- Einstellungen vor einer Runde ---------- */
@@ -822,7 +818,7 @@ function backBar(kind){return `<div class="row" style="margin-top:16px"><button 
 function gapRun(g){
   window.scrollTo(0,0);
   const mode=settings.gapmode||"bank";
-  const answers=[];let html=esc(g.text).replace(/\{\{(.+?)\}\}/g,(m,inner)=>{const alts=inner.split("|");answers.push(alts);const i=answers.length-1;
+  const answers=[];let html=esc(g.text).replace(/\{\{(.+?)\}\}/g,(m,inner)=>{if(inner[0]==="!"){inner=inner.slice(1);if(!extra[g.t])return `<b>${inner.split("|")[0]}</b>`}const alts=inner.split("|");answers.push(alts);const i=answers.length-1;
     if(mode==="type")return `<input class="gap input" data-i="${i}" size="${Math.max(6,alts[0].length+1)}" autocapitalize="off" autocomplete="off" spellcheck="false">`;
     if(mode==="reveal")return `<span class="gap reveal" data-i="${i}">${esc(alts[0])}</span>`;
     return `<span class="gap slot" data-i="${i}">&nbsp;</span>`;});
@@ -866,7 +862,7 @@ function gapRun(g){
 /* ---------- Zuordnen ---------- */
 function matchRun(m){
   window.scrollTo(0,0);
-  const pairs=m.pairs.filter(p=>keepStr(p[0]+p[1],m.t)).map((p,i)=>({l:p[0],r:p[1],i}));
+  const pairs=m.pairs.map((p,i)=>({l:p[0],r:p[1],i}));
   const L=shuffle(pairs),R=shuffle(pairs);let sel=null,errors=0,found=0;
   app.innerHTML=`<h2>${esc(m.title)}</h2>${tag(m.t)} <p class="small">Tippe links einen Begriff und rechts die passende Erklärung an.</p>
   <div class="meta"><span id="mst">0/${pairs.length}</span><span id="mer">Fehler: 0</span></div>
@@ -888,7 +884,7 @@ function matchRun(m){
 /* ---------- Reihenfolge ---------- */
 function orderRun(o){
   window.scrollTo(0,0);
-  const oItems=o.items.filter(t=>keepStr(t,o.t));let cur=shuffle(oItems.map((t,i)=>({t,i})));
+  const oItems=o.items;let cur=shuffle(oItems.map((t,i)=>({t,i})));
   if(cur.every((x,k)=>x.i===k))cur.reverse();
   const draw=(checked)=>{
     app.innerHTML=`<h2>${esc(o.title)}</h2>${tag(o.t)} ${srcTag(o)}<p class="small">Mit ▲ ▼ verschieben, dann „Prüfen“.</p>
@@ -906,7 +902,7 @@ function orderRun(o){
 /* ---------- Sortieren ---------- */
 function sortRun(s){
   window.scrollTo(0,0);
-  const items=shuffle(s.items.filter(([t])=>keepStr(t,s.t)));let k=0,ok=0;const wrong=[];
+  const items=shuffle(s.items.filter(it=>extra[s.t]||!it[2]));let k=0,ok=0;const wrong=[];
   const step=()=>{
     if(k>=items.length){const pct=Math.round(ok/items.length*100);saveBest(s.id,pct);
       app.innerHTML=`<h2>${esc(s.title)}</h2><div class="card center"><div style="font-size:40px;font-weight:800">${pct} %</div>${ok}/${items.length} richtig</div>
@@ -959,7 +955,7 @@ function testSetup(){
   app.querySelectorAll(".seg").forEach(s=>s.querySelectorAll("button").forEach(b=>b.onclick=()=>{settings.tn=+b.dataset.v;store.set("settings",settings);s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
   $("#go").onclick=()=>{
     const pool=[...inTopics(MC).map(x=>({k:"mc",x})),...inTopics(TF).map(x=>({k:"tf",x})),...inTopics(CARDS).filter(c=>c.k).map(x=>({k:"type",x})),
-      ...inTopics(SORTS).flatMap(s=>s.items.filter(([t])=>keepStr(t,s.t)).map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
+      ...inTopics(SORTS).flatMap(s=>s.items.filter(it=>extra[s.t]||!it[2]).map(([t,c])=>({k:"sort",x:{t:s.t,q:t,cats:s.cats,c,title:s.ask||s.title,id:"S_"+s.id+t}})))];
     testRun(shuffle(pool).slice(0,settings.tn||15));
   };
 }
@@ -995,7 +991,7 @@ function testEnd(res){
 /* ---------- Statistik ---------- */
 function stats(){
   current="stats";window.scrollTo(0,0);
-  const all=[...CARDS,...MC,...TF].filter(x=>extra[x.t]||x.src!=="w");
+  const all=[...CARDS,...MC,...TF].filter(x=>extra[x.t]||!x.ex);
   const rows=Object.entries(TOPICS).map(([k,v])=>{const items=all.filter(x=>x.t===k);const seen=items.filter(x=>prog[x.id]);const good=items.filter(x=>prog[x.id]&&prog[x.id].last===1);
     return `<div class="statbar"><span class="lab">${v.ic} ${v.name}</span><div class="bar"><div style="width:${good.length/items.length*100}%;background:var(--ok)"></div><div style="width:${(seen.length-good.length)/items.length*100}%;background:var(--bad)"></div></div><span class="small">${good.length}/${items.length}</span></div>`}).join("");
   app.innerHTML=`<h1>📊 Dein Fortschritt</h1><div class="card">${rows}<p class="small">Grün = zuletzt richtig · Rot = zuletzt falsch · Grau = noch nicht geübt</p></div>
